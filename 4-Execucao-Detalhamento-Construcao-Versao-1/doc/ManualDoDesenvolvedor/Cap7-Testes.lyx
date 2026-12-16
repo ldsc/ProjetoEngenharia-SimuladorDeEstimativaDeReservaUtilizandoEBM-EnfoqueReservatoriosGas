@@ -1,0 +1,652 @@
+#LyX 2.4 created this file. For more info see https://www.lyx.org/
+\lyxformat 620
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass book
+\begin_preamble
+\usepackage {graphicx}
+\usepackage {longtable}
+\usepackage {indentfirst}
+\renewenvironment{center}{\par\centering}{\par}
+\end_preamble
+\use_default_options false
+\master DocumentoMestre-GeoForense.lyx
+\maintain_unincluded_children no
+\language brazilian
+\language_package default
+\inputencoding utf8
+\fontencoding auto
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_roman_osf false
+\font_sans_osf false
+\font_typewriter_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\float_placement ph
+\paperfontsize 12
+\spacing onehalf
+\use_hyperref false
+\papersize a4
+\use_geometry true
+\use_package amsmath 1
+\use_package amssymb 1
+\use_package cancel 1
+\use_package esint 0
+\use_package mathdots 1
+\use_package mathtools 1
+\use_package mhchem 1
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 0
+\use_formatted_ref 0
+\use_minted 0
+\use_lineno 0
+\index Índice
+\shortcut idx
+\color #008000
+\end_index
+\paperwidth 210mm
+\paperheight 297mm
+\leftmargin 30mm
+\topmargin 25mm
+\rightmargin 20mm
+\bottommargin 20mm
+\secnumdepth 2
+\tocdepth 2
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle fancy
+\tablestyle default
+\tracking_changes false
+\output_changes false
+\change_bars false
+\postpone_fragile_content false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\docbook_table_output 0
+\docbook_mathml_prefix 1
+\end_header
+
+\begin_body
+
+\begin_layout Chapter
+Testes
+\end_layout
+
+\begin_layout Standard
+A validação do sistema foi feita de duas formas, em momentos diferentes do projeto. Nas primeiras fases, cada funcionalidade foi validada por programas descartáveis — pequenos executáveis QCoreApplication ou QApplication, escritos, compilados e rodados contra dado real (as 20 amostras de referência de Peters et al. 2005 sempre que possível, não valores sintéticos arbitrários) e removidos antes do commit que fechava a tarefa. A partir da auditoria de código de setembro de 2026, os casos que encontraram defeito passaram a ficar como testes automatizados permanentes, registrados no ctest na pasta 4-Execucao-Detalhamento-Construcao-Versao-1/test/ e descritos na Seção 7.7.
+\end_layout
+
+\begin_layout Standard
+A escolha por testes descartáveis nas primeiras fases foi deliberada: o modelo de domínio ainda mudava entre sessões (classes novas, schema ajustado), e testes descartáveis acompanhavam esse ritmo sem o custo de manter uma suíte sincronizada a cada mudança. Mais importante — usar dado real em vez de mocks revelou problemas que um teste isolado não revelaria: o caso mais direto está na Seção 7.5, em que a busca de correlação só quebrava contra as 20 amostras de referência de verdade, nunca contra dado sintético fabricado pra "passar". As Seções 7.1 a 7.6 documentam seis desses episódios como estudos de caso — não é uma lista exaustiva de tudo que foi validado no projeto, só uma amostra representativa da prática, incluindo casos em que o teste não encontrou problema nenhum (Seção 7.1) e casos em que encontrou e corrigiu um bug real (Seções 7.3 e 7.5).
+\end_layout
+
+\begin_layout Section
+Avaliação de fórmulas de razão diagnóstica
+\end_layout
+
+\begin_layout Standard
+Valida GeochemistryService::calculateRatio() (Fase 5) — resolve nomes de composto para sua área cadastrada e avalia a expressão aritmética resultante via ExpressionEvaluator, o parser recursivo-descendente próprio do projeto (+, -, *, /, parênteses). Um programa descartável cadastrava compostos sintéticos numa amostra e conferia três fórmulas: uma razão simples ("A/B"), uma composta ("A/(A+B)") e uma fórmula real da lista de sugestões, com espaço e soma no denominador ("Ts/(Ts + Tm)").
+\end_layout
+
+\begin_layout Standard
+GeochemistryService::calculateRatio():
+\end_layout
+
+\begin_layout Standard
+double GeochemistryService::calculateRatio(int oilId, const QString &formula)
+\end_layout
+
+\begin_layout Standard
+{
+\end_layout
+
+\begin_layout Standard
+double result = 0.0;
+\end_layout
+
+\begin_layout Standard
+if (!evaluateFormula(oilId, formula, result))
+\end_layout
+
+\begin_layout Standard
+return 0.0;
+\end_layout
+
+\begin_layout Standard
+return result;
+\end_layout
+
+\begin_layout Standard
+}
+\end_layout
+
+\begin_layout Standard
+As três fórmulas bateram com o valor calculado manualmente na primeira tentativa — nem todo teste descartável encontra um problema; este confirmou que o parser e a resolução de nomes já estavam corretos antes de a tela de perfil geoquímico existir.
+\end_layout
+
+\begin_layout Standard
+Detalhes completos no commit 02f38e4 ("Fase 5: implementa GeochemistryRepository + GeochemistryService"), no histórico do repositório.
+\end_layout
+
+\begin_layout Section
+Correlação por desvio padrão relativo
+\end_layout
+
+\begin_layout Standard
+Valida CorrelationService::findCorrelatedOils()/calculateRSD() (Fase 5). Um programa descartável cadastrava 4 amostras — uma base, uma candidata próxima (mesmos biomarcadores, RSD baixo esperado), uma distante com um composto ausente de propósito (RSD alto, mas só aquele biomarcador deveria ficar excluído, sem tirar a amostra do ranking) e uma sem nenhum dos biomarcadores escolhidos (deveria ficar fora do ranking inteiro).
+\end_layout
+
+\begin_layout Standard
+CorrelationService::calculateRSD():
+\end_layout
+
+\begin_layout Standard
+double CorrelationService::calculateRSD(const QVector<double> &values)
+\end_layout
+
+\begin_layout Standard
+{
+\end_layout
+
+\begin_layout Standard
+if (values.isEmpty())
+\end_layout
+
+\begin_layout Standard
+return 0.0;
+\end_layout
+
+\begin_layout Standard
+double sum = 0.0;
+\end_layout
+
+\begin_layout Standard
+for (double v : values)
+\end_layout
+
+\begin_layout Standard
+sum += v;
+\end_layout
+
+\begin_layout Standard
+const double mean = sum / values.size();
+\end_layout
+
+\begin_layout Standard
+if (mean == 0.0)
+\end_layout
+
+\begin_layout Standard
+return 0.0;  // sem base de comparação válida pra uma razão percentual
+\end_layout
+
+\begin_layout Standard
+double squaredDiffSum = 0.0;
+\end_layout
+
+\begin_layout Standard
+for (double v : values) {
+\end_layout
+
+\begin_layout Standard
+const double diff = v - mean;
+\end_layout
+
+\begin_layout Standard
+squaredDiffSum += diff * diff;
+\end_layout
+
+\begin_layout Standard
+}
+\end_layout
+
+\begin_layout Standard
+// Desvio padrão populacional (divide por N, não N-1) - CONVENCOES.md
+\end_layout
+
+\begin_layout Standard
+const double stdDev = std::sqrt(squaredDiffSum / values.size());
+\end_layout
+
+\begin_layout Standard
+return (stdDev / mean) * 100.0;
+\end_layout
+
+\begin_layout Standard
+}
+\end_layout
+
+\begin_layout Standard
+Os 11 casos conferidos passaram: RSD calculado bateu com a conta manual, ranking ordenado corretamente por RSD crescente, topN cortando no lugar certo, modo "razão" calculando na hora ("Ts/(Ts + Tm)" idêntica na candidata próxima resultou em RSD ~0), base inválida devolvendo lista vazia, e a amostra base nunca aparecendo como sua própria candidata.
+\end_layout
+
+\begin_layout Standard
+Detalhes completos no commit 95b46a1 ("Fase 5: implementa CorrelationService (fecha a Fase 5)"), no histórico do repositório.
+\end_layout
+
+\begin_layout Section
+Exportação de relatórios em PDF
+\end_layout
+
+\begin_layout Standard
+Valida ExportService::exportOilsToPDF()/exportComparisonReport()/exportStatisticalReport() (Fase 4), via QTextDocument::setHtml() + QPrinter. Um programa descartável gerou os três tipos de relatório e conferiu o PDF resultante com pdftotext/pdfinfo (18 checagens) — não só que o arquivo existe, mas que o texto real gerado contém os dados esperados: similaridade e classificação calculadas de verdade pelo ComparisonService (não um valor estático) no relatório de comparação, média/desvio calculados pelo StatisticsService no relatório estatístico, e paginação automática correta num lote de 83 amostras (18 páginas, confirmado via pdfinfo).
+\end_layout
+
+\begin_layout Standard
+ExportService::printHtmlToPdf():
+\end_layout
+
+\begin_layout Standard
+bool ExportService::printHtmlToPdf(const QString &html, const QString &path)
+\end_layout
+
+\begin_layout Standard
+{
+\end_layout
+
+\begin_layout Standard
+const QFileInfo pathInfo(path);
+\end_layout
+
+\begin_layout Standard
+if (!pathInfo.dir().exists()) {
+\end_layout
+
+\begin_layout Standard
+m_lastError = QStringLiteral("Diretório de destino não existe: %1")
+\end_layout
+
+\begin_layout Standard
+.arg(pathInfo.dir().path());
+\end_layout
+
+\begin_layout Standard
+return false;
+\end_layout
+
+\begin_layout Standard
+}
+\end_layout
+
+\begin_layout Standard
+QTextDocument document;
+\end_layout
+
+\begin_layout Standard
+document.setHtml(html);
+\end_layout
+
+\begin_layout Standard
+QPrinter printer;
+\end_layout
+
+\begin_layout Standard
+printer.setOutputFormat(QPrinter::PdfFormat);
+\end_layout
+
+\begin_layout Standard
+printer.setOutputFileName(path);
+\end_layout
+
+\begin_layout Standard
+document.print(&printer);
+\end_layout
+
+\begin_layout Standard
+// ... confere se o arquivo foi gerado (resultInfo.exists() && size() > 0)
+\end_layout
+
+\begin_layout Standard
+// antes de dar sucesso
+\end_layout
+
+\begin_layout Standard
+return true;
+\end_layout
+
+\begin_layout Standard
+}
+\end_layout
+
+\begin_layout Standard
+Um bug real de inicialização: QTextDocument::print()/QPrinter exigem QApplication — QCoreApplication não basta, resultando em segfault na inicialização de fontes mesmo exportando pra arquivo sem nenhuma janela aberta. Não afeta a MainWindow (já usa QApplication), mas vale registrar pra quem chamar essas funções de um contexto CLI/teste — documentado no checklist técnico do Planejamento.md.
+\end_layout
+
+\begin_layout Standard
+Detalhes completos no commit 2e38ef8 ("Fase 4: implementa ExportService (PDF/relatorios) via QPrintSupport"), no histórico do repositório.
+\end_layout
+
+\begin_layout Section
+CI — Qt/MSVC no runner Windows
+\end_layout
+
+\begin_layout Standard
+Não é um programa de teste local, mas o mesmo espírito: validação contra o ambiente real (o runner windows-latest do GitHub Actions), não uma suposição de que "deve funcionar". O job build-windows falhou duas vezes em sessões diferentes, com erros só visíveis no log de CI de verdade.
+\end_layout
+
+\begin_layout Standard
+.github/workflows/build.yml (job build-windows, versão corrigida):
+\end_layout
+
+\begin_layout Standard
+build-windows:
+\end_layout
+
+\begin_layout Standard
+runs-on: windows-latest
+\end_layout
+
+\begin_layout Standard
+steps:
+\end_layout
+
+\begin_layout Standard
+- uses: actions/checkout@v4
+\end_layout
+
+\begin_layout Standard
+- name: Install Qt6
+\end_layout
+
+\begin_layout Standard
+uses: jurplel/install-qt-action@v4
+\end_layout
+
+\begin_layout Standard
+with:
+\end_layout
+
+\begin_layout Standard
+version: '6.7.3'
+\end_layout
+
+\begin_layout Standard
+arch: 'win64_msvc2019_64'
+\end_layout
+
+\begin_layout Standard
+modules: 'qtcharts'
+\end_layout
+
+\begin_layout Standard
+- name: Setup MSVC dev environment
+\end_layout
+
+\begin_layout Standard
+uses: ilammy/msvc-dev-cmd@v1
+\end_layout
+
+\begin_layout Standard
+- name: Install Ninja
+\end_layout
+
+\begin_layout Standard
+uses: seanmiddleditch/gha-setup-ninja@master
+\end_layout
+
+\begin_layout Standard
+- name: Configure
+\end_layout
+
+\begin_layout Standard
+run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+\end_layout
+
+\begin_layout Standard
+- name: Build
+\end_layout
+
+\begin_layout Standard
+run: cmake --build build
+\end_layout
+
+\begin_layout Standard
+Primeiro erro: "could not find any instance of Visual Studio" com o gerador -G "Visual Studio 17 2022" — trocado pelo gerador Ninja (mais confiável nesse cenário), com setup do ambiente MSVC via ilammy/msvc-dev-cmd. Segundo erro, numa sessão posterior: "stdext: identifier not found" em qvarlengtharray.h ao compilar ClassificationService.cpp — Qt 6.5.3 era velho demais pro MSVC atual do runner (removeu um recurso legado que aquele Qt ainda usava); resolvido só atualizando pra Qt 6.7.3.
+\end_layout
+
+\begin_layout Standard
+Detalhes completos no commit 3742a48 / 6ff5ddc ("CI: troca gerador Visual Studio por Ninja + atualiza Qt6 para 6.7.3"), no histórico do repositório.
+\end_layout
+
+\begin_layout Section
+Correlação por razão contra as 20 amostras de referência
+\end_layout
+
+\begin_layout Standard
+Esta sessão revisitou CorrelationService::valueForRatio() (Fase 5) especificamente contra as 20 amostras de referência de Peters et al. 2005 — que têm razões diagnósticas publicadas (Pr/Ph, Rearr/Reg, CPI), mas nenhum composto bruto cadastrado, já que o artigo publica a razão final, não o cromatograma. Um programa descartável registrava essas razões via GeochemistryService::registerManualRatio() (sem nenhum CompoundMeasurement) e buscava correlação por "razão" a partir de uma amostra base.
+\end_layout
+
+\begin_layout Standard
+CorrelationService::valueForRatio() (versão corrigida):
+\end_layout
+
+\begin_layout Standard
+std::optional<double> CorrelationService::valueForRatio(int oilId, const QString &formula) const
+\end_layout
+
+\begin_layout Standard
+{
+\end_layout
+
+\begin_layout Standard
+// Prioridade pra uma OilRatio já registrada com essa fórmula - caso
+\end_layout
+
+\begin_layout Standard
+// comum quando o valor vem de uma fonte externa (ex.: literatura).
+\end_layout
+
+\begin_layout Standard
+for (const OilRatio &ratio : m_geochemistryService->getRatios(oilId)) {
+\end_layout
+
+\begin_layout Standard
+if (ratio.formula == formula)
+\end_layout
+
+\begin_layout Standard
+return ratio.value;
+\end_layout
+
+\begin_layout Standard
+}
+\end_layout
+
+\begin_layout Standard
+// Nenhuma razão registrada com essa fórmula - recalcula na hora a
+\end_layout
+
+\begin_layout Standard
+// partir dos compostos cadastrados.
+\end_layout
+
+\begin_layout Standard
+const double value = m_geochemistryService->calculateRatio(oilId, formula);
+\end_layout
+
+\begin_layout Standard
+if (!m_geochemistryService->lastError().isEmpty())
+\end_layout
+
+\begin_layout Standard
+return std::nullopt;
+\end_layout
+
+\begin_layout Standard
+return value;
+\end_layout
+
+\begin_layout Standard
+}
+\end_layout
+
+\begin_layout Standard
+Um bug real: valueForRatio() só chamava calculateRatio() (recalcula a partir de composto), nunca verificava GeochemistryService::getRatios() primeiro. Resultado sem o fix: 0 candidatas em qualquer busca por razão contra as 20 amostras reais — nenhuma tinha composto cadastrado pra recalcular. Com o fix (getRatios() primeiro, calculateRatio() só como recurso), a busca passou a devolver as 19 candidatas esperadas, ordenadas corretamente, e uma amostra real sem nenhum composto (Iran (1)) apareceu no resultado sem nenhum biomarcador excluído — prova direta de que a razão registrada estava sendo encontrada e usada.
+\end_layout
+
+\begin_layout Standard
+Detalhes completos no commit df17a52 ("Corrige CorrelationService::valueForRatio(): prioriza OilRatio registrada"), no histórico do repositório.
+\end_layout
+
+\begin_layout Section
+Escaping e fonte do Capítulo 6 desta monografia
+\end_layout
+
+\begin_layout Standard
+O último episódio é a validação do próprio Capítulo 6, quando a monografia ainda era um documento .docx (ela foi depois migrada para LyX, e o Capítulo 6 passou a inserir o código diretamente dos arquivos do repositório com \lstinputlisting, o que eliminou o problema descrito aqui) — escrito diretamente no XML do .docx (sem python-docx disponível no ambiente), com todo texto de código passando por escape() (&, <, > — o C++ usa os três o tempo todo em templates como QVector<std::shared_ptr<Oil>>). A validação comparou o texto extraído do documento antes/depois (só as linhas novas deveriam mudar) e renderizou o resultado inteiro em PDF via LibreOffice headless pra conferência visual.
+\end_layout
+
+\begin_layout Standard
+Validação (diff estrutural + descoberta de fonte):
+\end_layout
+
+\begin_layout Standard
+$ diff fresh_text.txt with_cap6_text.txt | head -3
+\end_layout
+
+\begin_layout Standard
+287a288,483
+\end_layout
+
+\begin_layout Standard
+> 00287: [STYLE=Heading1] Capítulo 6 — Código-Fonte
+\end_layout
+
+\begin_layout Standard
+> 00288: Apresenta-se neste capítulo uma amostra representativa...
+\end_layout
+
+\begin_layout Standard
+$ fc-match "Consolas"
+\end_layout
+
+\begin_layout Standard
+DejaVuSansMono.ttf: "DejaVu Sans Mono" "Book"   # não é o que o LibreOffice
+\end_layout
+
+\begin_layout Standard
+# de fato usa ao converter
+\end_layout
+
+\begin_layout Standard
+$ fc-match "Courier New"
+\end_layout
+
+\begin_layout Standard
+Cousine-Regular.ttf: "Cousine" "Regular"        # renderiza monoespaçada
+\end_layout
+
+\begin_layout Standard
+# de verdade (conferido
+\end_layout
+
+\begin_layout Standard
+# visualmente no PDF)
+\end_layout
+
+\begin_layout Standard
+"Consolas" (primeira opção pedida pro código monoespaçado) não tem substituto monoespaçado de verdade no ambiente de validação — o LibreOffice renderizava como fonte proporcional silenciosamente, sem erro nenhum, um problema que só apareceu olhando o PDF renderizado, não o XML. "Courier New" (segunda opção) renderizou corretamente. Sem essa checagem visual, o capítulo teria ido pro repositório com código "monoespaçado" apenas no nome do atributo XML, não na aparência real.
+\end_layout
+
+\begin_layout Standard
+Detalhes completos no commit 4d84a3d ("Monografia: adiciona Capítulo 6 (Código-Fonte)"), no histórico do repositório.
+\end_layout
+
+\begin_layout Section
+Suíte de testes automatizados
+\end_layout
+
+\begin_layout Standard
+A suíte fica em 4-Execucao-Detalhamento-Construcao-Versao-1/test/ e é registrada no ctest pelo CMakeLists.txt da pasta. São 15 executáveis Qt Test; os que abrem diálogos ou a janela principal forçam a plataforma gráfica offscreen, para rodar igual numa máquina sem tela. Cada um cria seu próprio banco temporário, sem tocar no banco do usuário. Os testes de regressão nasceram dos achados da auditoria de código: cada um falha quando a correção correspondente é revertida.
+\end_layout
+
+\begin_layout Itemize
+UserWorkflows: fluxos completos do usuário pela camada de serviço, a mesma usada pelas telas: cadastrar, editar, buscar e excluir com cascata; importar compostos com vírgula decimal e calcular razões; comparar; estatística; classificar; exportar em CSV, JSON e PDF; PCA e dendrograma; correlação por biomarcador; mesclar banco externo; grupos e fotos; exportar figuras em PNG, SVG e PDF.
+\end_layout
+
+\begin_layout Itemize
+ProfileIntegration: integração automática dos perfis: regras de n.d. e n.i. do catálogo de razões, normalização do nome do equipamento, integração de um FID sintético, compressão do sinal guardado no banco, reimportação sem duplicar, migração do schema 4 para 5 e o óleo combustível com 1-MP não detectado.
+\end_layout
+
+\begin_layout Itemize
+OriginSearch: biblioteca de referência do Biomarker Guide (53 folhas GeoMark e 65 amostras de tabelas dos dois volumes, conferidas, com os perfis gravados como fotos por sinal), correção dos óleos de Peters et al. (2005) já gravados com valores deslocados e busca de similaridade e origem.
+\end_layout
+
+\begin_layout Itemize
+OilChromatogramPersistence e AddOilDialogChromatogram: editar os dados de uma amostra não apaga mais os cromatogramas de FID e MS gravados — o primeiro na camada de persistência, o segundo no diálogo real, disparando o botão Salvar.
+\end_layout
+
+\begin_layout Itemize
+ChromatogramAttachCache: cromatograma anexado pelo Perfil Geoquímico não é mais apagado ao editar a amostra pela Biblioteca (cache do OilService relido após o anexo).
+\end_layout
+
+\begin_layout Itemize
+OilRatioUniqueness: recalcular uma razão atualiza a linha existente em vez de empilhar outra (índice UNIQUE do schema v2, com a migração que deduplica antes), e a PCA, o dendrograma e o ranking por RSD passam a usar o valor novo.
+\end_layout
+
+\begin_layout Itemize
+CompoundMeasurementIndex: índice das medições de composto por amostra (schema v3), em banco novo e por migração, conferindo pelo plano de execução do SQLite que a consulta real o usa.
+\end_layout
+
+\begin_layout Itemize
+OilDomain e AddOilDialogDomain: domínio de tipo e status: validação em Oil::isValid(), restrição CHECK do schema, migração que reconstrói a tabela sem perder registros filhos, recusa na mesclagem de banco externo, e o diálogo preservando o valor gravado ao salvar sem mexer no campo.
+\end_layout
+
+\begin_layout Itemize
+NonFiniteRatio: razão manual com valor NaN ou infinito é recusada antes de chegar ao banco, à padronização da matriz e ao agrupamento hierárquico.
+\end_layout
+
+\begin_layout Itemize
+AddOilDialogDiscoveryYear: ano de descoberta ausente aparece como "Não informado" e não é gravado como um ano inventado.
+\end_layout
+
+\begin_layout Itemize
+CountryCanonical: grafia canônica de país ("Brasil" e "Brazil" deixam de ser dois países nas estatísticas).
+\end_layout
+
+\begin_layout Itemize
+SingleCacheReload: uma única releitura completa do banco por cadastro, edição (pela ficha da amostra) ou exclusão de amostra, com a janela principal real e todas as abas, contando as consultas executadas no SQLite.
+\end_layout
+
+\begin_layout Itemize
+ClassificationWidget: a aba Classificação reorganizada mantém as regras: a sugestão pelo grau API nunca é aplicada sozinha, e salvar grava categoria e notas.
+\end_layout
+
+\begin_layout Standard
+Para rodar, depois de compilar o projeto: ctest na pasta de compilação. Na revisão deste capítulo (03/10/2026), os 15 testes passaram, em cerca de 21 segundos.
+\end_layout
+
+\end_body
+\end_document

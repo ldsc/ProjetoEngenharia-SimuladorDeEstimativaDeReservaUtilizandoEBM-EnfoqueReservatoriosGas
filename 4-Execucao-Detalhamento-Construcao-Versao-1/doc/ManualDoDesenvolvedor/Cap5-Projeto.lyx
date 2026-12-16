@@ -1,0 +1,284 @@
+#LyX 2.4 created this file. For more info see https://www.lyx.org/
+\lyxformat 620
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass book
+\begin_preamble
+\usepackage {graphicx}
+\usepackage {longtable}
+\usepackage {indentfirst}
+\renewenvironment{center}{\par\centering}{\par}
+\end_preamble
+\use_default_options false
+\master DocumentoMestre-GeoForense.lyx
+\maintain_unincluded_children no
+\language brazilian
+\language_package default
+\inputencoding utf8
+\fontencoding auto
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_roman_osf false
+\font_sans_osf false
+\font_typewriter_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\float_placement ph
+\paperfontsize 12
+\spacing onehalf
+\use_hyperref false
+\papersize a4
+\use_geometry true
+\use_package amsmath 1
+\use_package amssymb 1
+\use_package cancel 1
+\use_package esint 0
+\use_package mathdots 1
+\use_package mathtools 1
+\use_package mhchem 1
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 0
+\use_formatted_ref 0
+\use_minted 0
+\use_lineno 0
+\index Índice
+\shortcut idx
+\color #008000
+\end_index
+\paperwidth 210mm
+\paperheight 297mm
+\leftmargin 30mm
+\topmargin 25mm
+\rightmargin 20mm
+\bottommargin 20mm
+\secnumdepth 2
+\tocdepth 2
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle fancy
+\tablestyle default
+\tracking_changes false
+\output_changes false
+\change_bars false
+\postpone_fragile_content false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\docbook_table_output 0
+\docbook_mathml_prefix 1
+\end_header
+
+\begin_body
+
+\begin_layout Chapter
+Projeto
+\end_layout
+
+\begin_layout Section
+Projeto do sistema
+\end_layout
+
+\begin_layout Standard
+Consolidam-se nesta seção as principais decisões de projeto do sistema, tomadas a partir da análise realizada nos capítulos anteriores. O sistema mantém a arquitetura em camadas definida no Capítulo 3, com a interface gráfica restrita a se comunicar com o restante do sistema exclusivamente por meio dos serviços — nunca acessando o banco de dados diretamente. As decisões específicas de projeto identificadas até o momento são:
+\end_layout
+
+\begin_layout Itemize
+Armazenamento das imagens de referência dos cromatogramas (FID e MS), das fotos das amostras e do sinal da injeção escolhida de cada amostra como BLOB dentro do próprio banco SQLite, em vez de caminho de arquivo externo — garante que o banco exportado (Capítulo 1) permaneça um pacote único e portátil, sem deixar imagens para trás;
+\end_layout
+
+\begin_layout Itemize
+Estratégia de migração de schema no DatabaseManager: a versão do banco fica no próprio arquivo (PRAGMA user_version) e cada passo pendente roda em sequência, numa transação própria — inclusive a reconstrução da tabela oils quando muda o domínio de tipo e status, já que o SQLite não permite acrescentar restrição a uma tabela existente —, para que bancos .db já existentes continuem abrindo corretamente nas versões novas do programa; um banco criado por versão mais nova é recusado em vez de aberto parcialmente;
+\end_layout
+
+\begin_layout Itemize
+Política de exclusão em cascata: ao excluir uma amostra (OilService::deleteOil), os registros associados — medições de composto, razões, classificação, injeções, fotos e participação em grupos — são removidos junto, via ON DELETE CASCADE no schema, com as chaves estrangeiras reativadas a cada conexão aberta, evitando registros órfãos.
+\end_layout
+
+\begin_layout Section
+Projeto orientado a objeto — POO
+\end_layout
+
+\begin_layout Standard
+Detalham-se nesta seção as classes de interface de duas funcionalidades cujo projeto envolve decisões próprias: a visualização geográfica de origem das amostras e o registro do perfil geoquímico.
+\end_layout
+
+\begin_layout Standard
+Para a visualização em mapa, define-se uma interface MapView, implementada por duas classes concretas — StaticMapView, que desenha diretamente um contorno simplificado dos continentes e os marcadores das amostras, sem depender de imagem de mapa externa (funcionamento totalmente offline, e é o padrão), e WebMapView, que utiliza QWebEngineView para exibir um mapa interativo (requer conexão à internet). A escolha entre as duas implementações é feita em tempo de execução pela aba Mapa (MapWidget), conforme a disponibilidade de conexão; WebMapView só existe quando o programa é compilado com o QtWebEngine.
+\end_layout
+
+\begin_layout Standard
+Para o registro do perfil geoquímico, define-se a classe GeochemistryTableWidget, responsável por apresentar uma tabela editável para entrada dos compostos e áreas de uma amostra e por encaminhar os dados informados ao GeochemistryService.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename imagens/diagrama_classes_interface.png
+	width 90text%
+
+\end_inset
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:classes_interface"
+
+\end_inset
+
+Diagrama de classes de interface — mapa e perfil geoquímico
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Diagrama de componentes
+\end_layout
+
+\begin_layout Standard
+O diagrama de componentes a seguir apresenta a organização física do sistema em componentes, correspondentes aos pacotes definidos no Capítulo 3, e suas dependências. O componente Integração automática é o único que lê arquivos externos ao banco: as pastas .D gravadas pelo equipamento. Destaca-se a dependência opcional do componente Interface em relação ao Qt WebEngine, presente apenas quando a implementação WebMapView está disponível.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename imagens/diagrama_componentes.png
+	width 90text%
+
+\end_inset
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:componentes"
+
+\end_inset
+
+Diagrama de componentes
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Diagrama de execução
+\end_layout
+
+\begin_layout Standard
+O diagrama de execução (implantação) a seguir apresenta o ambiente de execução do sistema. O executável e o banco de dados residem inteiramente no computador do usuário; a única dependência externa opcional é a conexão com um servidor de mapas, utilizada exclusivamente quando a implementação WebMapView está ativa.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename imagens/diagrama_execucao.png
+	width 90text%
+
+\end_inset
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:execucao"
+
+\end_inset
+
+Diagrama de execução
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+
+\end_body
+\end_document

@@ -1,0 +1,16 @@
+@startuml
+skinparam backgroundColor white
+start
+:Usuário cola dados na tabela (Ctrl+V);
+:Sistema lê texto da área de transferência;
+while (Há mais linhas?) is (sim)
+  :Extrair composto e área da linha;
+  if (Formato válido?\n(trata vírgula decimal)) then (sim)
+    :Salvar CompoundMeasurement no banco;
+  else (não)
+    :Registrar linha com erro;
+  endif
+endwhile (não)
+:Exibir resumo\n(linhas importadas / com erro);
+stop
+@enduml

@@ -1,0 +1,30 @@
+m/z 191															
+Tr22/Tr21	Tr24/Tr23	Tet24/Tr26	Tr26/Tr25	Tr29/Tr28	Ts/(Ts + Tm)	NH28/H30	NH29/H30	H31(R)/H30	H31 S/(S + R)	H32 S/(S + R)	H35 S/H34 S	M30/H30	H29/H30	Tr23/H30	Gam/H30
+															
+															
+TPPs (mz 259)															
+TPP/Dia	TPP/(TPP+Dia)														
+															
+															
+															
+C27/C29	C28/C27	C28/C29	C29 20S / (20S + 20R)	C29αα 20S/ (20S + R)	C29ββ/ (C29ββ + αα)	C28 20S/ (20S + 20R)	C28αα 20S/ (20S + R)	C28ββ/ (C28ββ + αα)	C27 20S / (20S + 20R)	C27αα 20S/ (20S + R)	C27ββ/ (C27ββ + αα)	Dia27R/Dia 27S	Dia27/C27	Homopreg/Preg	Hop/Ste
+															
+															
+															
+															
+m/z 178	m/z 192														
+Ant/(Ant + Ph)	2MA/ΣMP														
+															
+															
+m/z 257															
+SC26/(RC26+SC27)	SC28/(RC26+SC27)	RC27/(RC26+SC27)	RC28/(RC26+SC27)	C20 TAS/C28 TAS 20R	C28 TAS 20S/C28 TAS 20R	C27 TAS 20R/C28 TAS 20R	C20 TAS/C30H	C28 TAS 20S/C30H	C20 TAS/C21 TAS	C20TAS/(C26R+C27S TAS)					
+															
+															
+															
+M/Z 198															
+DR-4-MDBT/1-MDBT															
+															
+															
+															
+m/z 191 de F2															
+C32/C33	C34/C32	C35/C32	C32/ΣBH	C33/ΣBH	C34/ΣBH	C35/ΣBH									

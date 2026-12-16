@@ -1,0 +1,205 @@
+#LyX 2.4 created this file. For more info see https://www.lyx.org/
+\lyxformat 620
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass book
+\begin_preamble
+\usepackage {graphicx}
+\usepackage {longtable}
+\usepackage {indentfirst}
+\renewenvironment{center}{\par\centering}{\par}
+\end_preamble
+\use_default_options false
+\master DocumentoMestre-GeoForense.lyx
+\maintain_unincluded_children no
+\language brazilian
+\language_package default
+\inputencoding utf8
+\fontencoding auto
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_roman_osf false
+\font_sans_osf false
+\font_typewriter_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\float_placement ph
+\paperfontsize 12
+\spacing onehalf
+\use_hyperref false
+\papersize a4
+\use_geometry true
+\use_package amsmath 1
+\use_package amssymb 1
+\use_package cancel 1
+\use_package esint 0
+\use_package mathdots 1
+\use_package mathtools 1
+\use_package mhchem 1
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 0
+\use_formatted_ref 0
+\use_minted 0
+\use_lineno 0
+\index Índice
+\shortcut idx
+\color #008000
+\end_index
+\paperwidth 210mm
+\paperheight 297mm
+\leftmargin 30mm
+\topmargin 25mm
+\rightmargin 20mm
+\bottommargin 20mm
+\secnumdepth 2
+\tocdepth 2
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle fancy
+\tablestyle default
+\tracking_changes false
+\output_changes false
+\change_bars false
+\postpone_fragile_content false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\docbook_table_output 0
+\docbook_mathml_prefix 1
+\end_header
+
+\begin_body
+
+\begin_layout Chapter
+Introdução
+\end_layout
+
+\begin_layout Standard
+No presente trabalho desenvolve-se um projeto de engenharia em linguagem orientada a objetos, utilizando o framework Qt/C++, que tem como principal objetivo o gerenciamento, a comparação e a classificação de informações de amostras de óleo a partir da construção de um banco de dados relacional. O programa, denominado GeoForense — Banco de Dados do Laboratório de Geoquímica Forense, destina-se ao Laboratório de Geoquímica do LENEP/UENF, com a finalidade de auxiliar pesquisadores e alunos no armazenamento, consulta, comparação, análise estatística, classificação, geração de relatórios e compartilhamento de dados sobre as amostras de óleo estudadas no laboratório.
+\end_layout
+
+\begin_layout Standard
+Nota: a partir da Fase 9 do desenvolvimento, o programa passou a ser identificado publicamente como GeoBanco Forense e, em outubro de 2026, como GeoForense (Forensic Petroleum Geochemistry), quando deixou de ser só um banco de dados e passou a integrar os cromatogramas, calcular razões e sugerir origem — nome adotado no selo, no ícone e na tela inicial do sistema. "BDLGQF", nome original do projeto ("Banco de Dados do Laboratório de Geoquímica Forense"), continua sendo o identificador técnico do repositório de código-fonte — usado no nome do executável compilado e nos nomes de arquivo do projeto — mantido por continuidade com a estrutura já estabelecida.
+\end_layout
+
+\begin_layout Section
+Escopo do Problema
+\end_layout
+
+\begin_layout Standard
+Bancos de dados são gerenciadores de grandes grupos de informações. Esse gerenciamento consiste em definir a estrutura para o armazenamento de informações e o fornecimento de mecanismos para manipulá-las, tarefa executada pelos Sistemas de Gerenciamento de Banco de Dados (SGBD), softwares que possuem recursos para efetuar esse tipo de manipulação.
+\end_layout
+
+\begin_layout Standard
+Amostras de óleo são caracterizadas por um conjunto de propriedades geológicas e físico-químicas que variam significativamente entre si — país de origem, bacia sedimentar, formação geológica, tipo (natural, derramado, combustível, extrato de rocha geradora ou outro), estado de conservação (fresco ou biodegradado), ano de descoberta, profundidade de ocorrência e grau API, entre outras. No contexto do Laboratório de Geoquímica Forense do LENEP, essas amostras são utilizadas por diversos pesquisadores e alunos — inclusive de outras instituições —, o que exige não apenas o armazenamento estruturado desses dados, mas também mecanismos simples de compartilhamento do banco de dados entre diferentes usuários e laboratórios.
+\end_layout
+
+\begin_layout Section
+Objetivos
+\end_layout
+
+\begin_layout Standard
+Os objetivos deste trabalho são:
+\end_layout
+
+\begin_layout Standard
+Objetivo geral:
+\end_layout
+
+\begin_layout Itemize
+Desenvolver um banco de dados dotado de interface gráfica, destinado ao Laboratório de Geoquímica do LENEP, para gerenciamento de informações de amostras de óleo.
+\end_layout
+
+\begin_layout Standard
+Objetivos específicos:
+\end_layout
+
+\begin_layout Itemize
+Possibilitar a inclusão de novas amostras de óleo com suas propriedades geológicas e físico-químicas;
+\end_layout
+
+\begin_layout Itemize
+Possibilitar o acesso e a consulta (com filtros) às informações armazenadas no banco de dados;
+\end_layout
+
+\begin_layout Itemize
+Possibilitar a comparação entre amostras de óleo;
+\end_layout
+
+\begin_layout Itemize
+Possibilitar a análise estatística do conjunto de amostras cadastradas;
+\end_layout
+
+\begin_layout Itemize
+Possibilitar a classificação das amostras segundo critérios definidos pelo próprio usuário;
+\end_layout
+
+\begin_layout Itemize
+Possibilitar a geração de relatórios a partir dos dados armazenados;
+\end_layout
+
+\begin_layout Itemize
+Possibilitar a exportação e a importação do banco de dados completo em arquivo portátil, viabilizando o compartilhamento dos dados entre diferentes laboratórios e pesquisadores;
+\end_layout
+
+\begin_layout Itemize
+Possibilitar a visualização geográfica da origem das amostras cadastradas, com funcionamento garantido mesmo sem conexão à internet;
+\end_layout
+
+\begin_layout Itemize
+Possibilitar o registro do perfil geoquímico de cada amostra — compostos e biomarcadores identificados nos cromatogramas de FID e de massas, com suas respectivas abundâncias, e o cálculo de razões diagnósticas entre compostos;
+\end_layout
+
+\begin_layout Itemize
+Possibilitar a correlação de uma amostra recém-cadastrada com as demais amostras do banco de dados, a partir do desvio padrão relativo de biomarcadores escolhidos pelo usuário, retornando as amostras mais consistentes como possíveis correlatas;
+\end_layout
+
+\begin_layout Itemize
+Possibilitar a análise multivariada das amostras — análise de componentes principais (PCA) e agrupamento hierárquico (dendrograma) — a partir das razões diagnósticas registradas;
+\end_layout
+
+\begin_layout Itemize
+Possibilitar a importação em lote dos cromatogramas gravados pelo equipamento (pastas .D do ChemStation), com integração automática dos picos de GC-FID e GC-MS e cálculo das razões diagnósticas, registrando cada injeção com seu operador e data;
+\end_layout
+
+\begin_layout Itemize
+Possibilitar a busca de similaridade e origem de uma amostra contra o banco inteiro, incluindo uma biblioteca de óleos de referência da literatura (Peters et al., 2005);
+\end_layout
+
+\begin_layout Itemize
+Projetar a camada de persistência de forma independente das camadas de negócio e apresentação.
+\end_layout
+
+
+\end_body
+\end_document

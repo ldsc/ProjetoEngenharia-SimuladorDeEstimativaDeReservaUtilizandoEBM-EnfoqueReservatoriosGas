@@ -1,0 +1,7 @@
+<RCC>
+    <qresource prefix="/">
+        <file>selo.svg</file>
+        <file>geoforense.svg</file>
+        <file alias="avisos-de-terceiros.md">../../../../licenses/AVISOS-DE-TERCEIROS.md</file>
+    </qresource>
+</RCC>

@@ -1,0 +1,3 @@
+Casos de teste do sistema (Capítulo 7 da monografia, Seção "Suíte de testes
+automatizados"). Cada tst_*.cpp é um executável Qt Test registrado no ctest
+pelo CMakeLists.txt desta pasta; rodar com ctest na pasta de compilação.

@@ -1,0 +1,18 @@
+@startuml
+skinparam backgroundColor white
+skinparam nodesep 60
+skinparam ranksep 60
+object "Usuário" as user
+object ":GeochemistryTableWidget" as widget
+object ":GeochemistryService" as service
+object ":GeochemistryRepository" as repo
+object ":DatabaseManager" as db
+
+user --> widget : 1: colar dados (Ctrl+V)
+widget --> service : 2: importFromClipboard()
+service --> service : 3: parse da linha\n(trata vírgula decimal)
+service --> repo : 4: saveCompound()
+repo --> db : 5: getDatabase()
+service --> widget : 6: nº de linhas importadas
+widget --> user : 7: atualiza tabela
+@enduml

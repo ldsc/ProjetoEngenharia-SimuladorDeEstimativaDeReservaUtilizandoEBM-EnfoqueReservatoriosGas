@@ -1,0 +1,376 @@
+#LyX 2.4 created this file. For more info see https://www.lyx.org/
+\lyxformat 620
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass book
+\begin_preamble
+\usepackage {graphicx}
+\usepackage {longtable}
+\usepackage {indentfirst}
+\renewenvironment{center}{\par\centering}{\par}
+\end_preamble
+\use_default_options false
+\master DocumentoMestre-GeoForense.lyx
+\maintain_unincluded_children no
+\language brazilian
+\language_package default
+\inputencoding utf8
+\fontencoding auto
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_roman_osf false
+\font_sans_osf false
+\font_typewriter_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\float_placement ph
+\paperfontsize 12
+\spacing onehalf
+\use_hyperref false
+\papersize a4
+\use_geometry true
+\use_package amsmath 1
+\use_package amssymb 1
+\use_package cancel 1
+\use_package esint 0
+\use_package mathdots 1
+\use_package mathtools 1
+\use_package mhchem 1
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 0
+\use_formatted_ref 0
+\use_minted 0
+\use_lineno 0
+\index Índice
+\shortcut idx
+\color #008000
+\end_index
+\paperwidth 210mm
+\paperheight 297mm
+\leftmargin 30mm
+\topmargin 25mm
+\rightmargin 20mm
+\bottommargin 20mm
+\secnumdepth 2
+\tocdepth 2
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle fancy
+\tablestyle default
+\tracking_changes false
+\output_changes false
+\change_bars false
+\postpone_fragile_content false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\docbook_table_output 0
+\docbook_mathml_prefix 1
+\end_header
+
+\begin_body
+
+\begin_layout Chapter
+Código-Fonte
+\end_layout
+
+\begin_layout Standard
+Apresenta-se neste capítulo uma amostra representativa do código-fonte do sistema, organizada segundo os pacotes definidos no Capítulo 3. Cada seção traz o código-fonte completo de uma ou duas classes centrais do pacote, inserido diretamente do arquivo real do repositório (não colado como texto) — evita o problema de fonte não-monoespaçada de versões anteriores desta monografia.
+\end_layout
+
+\begin_layout Section
+Pacote Óleo
+\end_layout
+
+\begin_layout Standard
+O pacote Óleo reúne a entidade de domínio (Oil) e o serviço responsável por seu ciclo de vida (OilService — cadastro, cache, consulta e notificação de mudanças via o sinal oilsChanged(), usado por toda a interface pra manter as abas sincronizadas sem precisar de reinício, ver Capítulo 4). A seguir, a declaração completa de Oil e a consulta com filtros de OilService.
+\end_layout
+
+\begin_layout Standard
+Oil.h — declaração completa da entidade de domínio:
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+lstset{language=C++} 
+\backslash
+lstinputlisting[ caption={Declaração da classe Oil (entidade de domínio).},
+ label={Oil-h},extendedchars=true,breaklines=true,basicstyle=
+\backslash
+footnotesize
+\backslash
+tt] {../../src/core/Oil.h}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+OilServiceQuery.cpp — getOilsFiltered(), consulta com filtros sobre o cache:
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+lstset{language=C++} 
+\backslash
+lstinputlisting[ caption={OilService::getOilsFiltered() — consulta com filtros.},
+ label={OilServiceQuery-cpp},extendedchars=true,breaklines=true,basicstyle=
+\backslash
+footnotesize
+\backslash
+tt] {../../src/core/OilServiceQuery.cpp}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Pacote Persistência
+\end_layout
+
+\begin_layout Standard
+O pacote Persistência converte operações sobre as entidades de domínio em comandos SQL, sempre via prepared statements (bindValue(), nunca concatenação de string) — nenhuma camada acima fala com QSqlQuery diretamente. A seguir, OilRepository completo, que ilustra o padrão usado por todos os outros repositórios do pacote.
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+lstset{language=C++} 
+\backslash
+lstinputlisting[ caption={OilRepository.cpp — acesso a dados da entidade Oil (CRUD via prepared statements).},
+ label={OilRepository-cpp},extendedchars=true,breaklines=true,basicstyle=
+\backslash
+footnotesize
+\backslash
+tt] {../../src/data/OilRepository.cpp}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Pacote Análise
+\end_layout
+
+\begin_layout Standard
+O pacote Análise reúne os serviços de comparação, estatística, classificação, correlação e análise multivariada (PCA e agrupamento hierárquico). A seguir, CorrelationService completo, que ilustra a regra mais característica do pacote: um biomarcador ausente numa amostra candidata fica de fora só da média daquela candidata, sem descartar a amostra inteira; ela só sai do ranking se não tiver nenhum biomarcador comparável.
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+lstset{language=C++} 
+\backslash
+lstinputlisting[ caption={CorrelationService.cpp — correlação por desvio padrão relativo (RSD) contra referências.},
+ label={CorrelationService-cpp},extendedchars=true,breaklines=true,basicstyle=
+\backslash
+footnotesize
+\backslash
+tt] {../../src/core/CorrelationService.cpp}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Pacote Integração automática
+\end_layout
+
+\begin_layout Standard
+O pacote Integração automática lê as pastas .D do equipamento, integra os cromatogramas de GC-FID e GC-MS com as mesmas regras dos scripts do artigo e grava compostos, injeções e razões numa transação só. A seguir, ProfileIntegrationService completo, que mostra a gravação em lote (reimportar não duplica nada e uma razão digitada pelo usuário nunca é sobrescrita), e OriginSearchService, que compara uma amostra com o banco inteiro (inclusive os óleos de referência do Biomarker Guide) pelo mesmo método de correlação do artigo.
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+lstset{language=C++} 
+\backslash
+lstinputlisting[ caption={ProfileIntegrationService.cpp — gravação da importação em lote numa transação.},
+ label={ProfileIntegrationService-cpp},extendedchars=true,breaklines=true,basicstyle=
+\backslash
+footnotesize
+\backslash
+tt] {../../src/core/ProfileIntegrationService.cpp}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+lstset{language=C++} 
+\backslash
+lstinputlisting[ caption={OriginSearchService.cpp — busca de similaridade e origem (z-score e r de Pearson).},
+ label={OriginSearchService-cpp},extendedchars=true,breaklines=true,basicstyle=
+\backslash
+footnotesize
+\backslash
+tt] {../../src/core/OriginSearchService.cpp}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Pacote Relatório
+\end_layout
+
+\begin_layout Standard
+O pacote Relatório concentra em ExportService a geração de arquivos a partir dos dados armazenados — CSV, JSON, PDF e texto simples.
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+lstset{language=C++} 
+\backslash
+lstinputlisting[ caption={ExportService.cpp — exportação de amostras para CSV/JSON/texto (PDF em ExportServicePdf.cpp, arquivo separado só por tamanho).},
+ label={ExportService-cpp},extendedchars=true,breaklines=true,basicstyle=
+\backslash
+footnotesize
+\backslash
+tt] {../../src/core/ExportService.cpp}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Pacote Interface
+\end_layout
+
+\begin_layout Standard
+O pacote Interface nunca acessa DatabaseManager ou SQL diretamente — toda comunicação passa por um Service. Os dois arquivos a seguir ilustram os dois padrões de uso mais comuns: um diálogo que grava uma amostra via OilService (AddOilDialog) e um widget que só lê e exibe dados agregados via um Service de análise (DashboardWidget). O AddOilDialog também aparece embutido na ficha da amostra (OilSheetDialog), que a Biblioteca abre para cadastrar, ver ou editar: abas Ficha, Cromatogramas (SampleRunsPanel, com SampleTraceView e o anexo de pastas .D ou arquivos FID/MS a esta amostra pelo ImportChromatogramsDialog), Perfis e fotos (SamplePhotosPanel) e Razões e compostos (SampleRatiosPanel).
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+lstset{language=C++} 
+\backslash
+lstinputlisting[ caption={AddOilDialog.cpp — formulário de cadastro/edição de amostra, grava via OilService.},
+ label={AddOilDialog-cpp},extendedchars=true,breaklines=true,basicstyle=
+\backslash
+footnotesize
+\backslash
+tt] {../../src/ui/AddOilDialog.cpp}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+lstset{language=C++} 
+\backslash
+lstinputlisting[ caption={DashboardWidget.cpp — consome StatisticsService e alimenta os cards/gráficos de resumo.},
+ label={DashboardWidget-cpp},extendedchars=true,breaklines=true,basicstyle=
+\backslash
+footnotesize
+\backslash
+tt] {../../src/ui/DashboardWidget.cpp}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+
+\end_body
+\end_document

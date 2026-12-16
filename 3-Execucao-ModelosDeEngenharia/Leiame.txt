@@ -1,0 +1,7 @@
+Pendente / opcional. No repositório de referência da disciplina, esta pasta
+contém exemplos genéricos de modelagem (não específicos do projeto) fornecidos
+pelo professor. O conteúdo específico do BDLGQF (Especificação, Elaboração,
+AOO, Projeto) já está consolidado em
+4-Execucao-Detalhamento-Construcao-Versao-1/doc/ManualDoDesenvolvedor/
+BDLGQF_Monografia.docx — não duplicamos aqui até confirmar com o professor
+se esta etapa é exigida separadamente.

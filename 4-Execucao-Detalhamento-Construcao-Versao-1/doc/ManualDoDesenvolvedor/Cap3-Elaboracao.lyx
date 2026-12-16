@@ -1,0 +1,294 @@
+#LyX 2.4 created this file. For more info see https://www.lyx.org/
+\lyxformat 620
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass book
+\begin_preamble
+\usepackage {graphicx}
+\usepackage {longtable}
+\usepackage {indentfirst}
+\renewenvironment{center}{\par\centering}{\par}
+\end_preamble
+\use_default_options false
+\master DocumentoMestre-GeoForense.lyx
+\maintain_unincluded_children no
+\language brazilian
+\language_package default
+\inputencoding utf8
+\fontencoding auto
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_roman_osf false
+\font_sans_osf false
+\font_typewriter_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\float_placement ph
+\paperfontsize 12
+\spacing onehalf
+\use_hyperref false
+\papersize a4
+\use_geometry true
+\use_package amsmath 1
+\use_package amssymb 1
+\use_package cancel 1
+\use_package esint 0
+\use_package mathdots 1
+\use_package mathtools 1
+\use_package mhchem 1
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 0
+\use_formatted_ref 0
+\use_minted 0
+\use_lineno 0
+\index Índice
+\shortcut idx
+\color #008000
+\end_index
+\paperwidth 210mm
+\paperheight 297mm
+\leftmargin 30mm
+\topmargin 25mm
+\rightmargin 20mm
+\bottommargin 20mm
+\secnumdepth 2
+\tocdepth 2
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle fancy
+\tablestyle default
+\tracking_changes false
+\output_changes false
+\change_bars false
+\postpone_fragile_content false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\docbook_table_output 0
+\docbook_mathml_prefix 1
+\end_header
+
+\begin_body
+
+\begin_layout Chapter
+Elaboração
+\end_layout
+
+\begin_layout Section
+Análise de Domínio
+\end_layout
+
+\begin_layout Standard
+Apresenta-se nesta seção uma análise do domínio da aplicação, contemplando tanto os conceitos gerais associados a bancos de dados quanto as particularidades do domínio de amostras de óleo estudado no Laboratório de Geoquímica Forense do LENEP.
+\end_layout
+
+\begin_layout Subsection
+Banco de dados
+\end_layout
+
+\begin_layout Standard
+Um Sistema de Gerenciamento de Banco de Dados (SGBD) deve oferecer um conjunto de garantias que justificam seu uso em substituição ao armazenamento de dados em arquivos avulsos. Entre as principais características desejadas estão:
+\end_layout
+
+\begin_layout Itemize
+Controle de redundância — evitar que a mesma informação seja armazenada mais de uma vez de forma inconsistente;
+\end_layout
+
+\begin_layout Itemize
+Restrição a acesso não autorizado — permitir controle sobre quem pode ler ou modificar os dados;
+\end_layout
+
+\begin_layout Itemize
+Armazenamento persistente — garantir que os dados permaneçam disponíveis entre execuções do programa;
+\end_layout
+
+\begin_layout Itemize
+Estruturas para consulta eficiente — permitir busca, inserção e atualização de forma rápida mesmo com grande volume de amostras;
+\end_layout
+
+\begin_layout Itemize
+Representação de relacionamentos complexos — amostras podem se relacionar entre si (comparações, classificações) sem duplicação de dados;
+\end_layout
+
+\begin_layout Itemize
+Backup e restauração — garantir a integridade dos dados mesmo em caso de falha, e permitir o compartilhamento do banco entre laboratórios;
+\end_layout
+
+\begin_layout Itemize
+Restrições de integridade — impedir a inserção de dados inconsistentes (ex.: tipo ou status de amostra fora dos valores permitidos).
+\end_layout
+
+\begin_layout Subsection
+Amostras de Óleo
+\end_layout
+
+\begin_layout Standard
+Amostras de óleo, no contexto da geoquímica forense, são caracterizadas por propriedades geológicas e físico-químicas que permitem sua identificação, comparação e rastreamento. Entre as principais propriedades armazenadas estão:
+\end_layout
+
+\begin_layout Itemize
+Origem geológica — país, bacia sedimentar e formação onde a amostra foi coletada;
+\end_layout
+
+\begin_layout Itemize
+Tipo — natural (amostra coletada diretamente de reservatório ou afloramento) ou derramado (amostra proveniente de vazamento/derramamento) — além de combustível, extrato de rocha geradora e outro, para as demais amostras analisadas no laboratório —, distinção central para a geoquímica forense, que frequentemente precisa diferenciar exsudação natural de contaminação antrópica;
+\end_layout
+
+\begin_layout Itemize
+Status de conservação — fresco ou biodegradado (ou pendente, enquanto a amostra ainda não foi avaliada). A biodegradação altera progressivamente a composição química do óleo (consumindo preferencialmente hidrocarbonetos mais leves), o que afeta diretamente as técnicas de comparação e correlação entre amostras;
+\end_layout
+
+\begin_layout Itemize
+Grau API — medida padrão da indústria do petróleo que classifica o óleo por densidade (leve, médio, pesado ou extrapesado);
+\end_layout
+
+\begin_layout Itemize
+Profundidade e ano de descoberta — contexto de ocorrência da amostra;
+\end_layout
+
+\begin_layout Itemize
+Localização geográfica (latitude/longitude) — permite o mapeamento da origem da amostra, de particular relevância para amostras do tipo derramado, possibilitando a correlação espacial com fontes conhecidas de contaminação.
+\end_layout
+
+\begin_layout Standard
+Essas propriedades são a base para as funcionalidades de comparação, análise estatística e classificação especificadas no Capítulo 2.
+\end_layout
+
+\begin_layout Subsection
+Perfil geoquímico
+\end_layout
+
+\begin_layout Standard
+Além das propriedades físicas gerais, cada amostra pode possuir um perfil geoquímico obtido por cromatografia — a técnica de separar e identificar os compostos presentes no óleo. Duas técnicas complementares são utilizadas: a cromatografia gasosa com detector de ionização de chama (FID), que identifica um número menor de compostos (majoritariamente n-alcanos e isoprenoides), e a cromatografia gasosa acoplada à espectrometria de massas (GC-MS), que permite identificar um número muito maior de biomarcadores — moléculas fósseis cuja presença e abundância relativa ajudam a indicar a origem do óleo.
+\end_layout
+
+\begin_layout Standard
+Para cada composto identificado, registra-se sua abundância (área do pico no cromatograma). A partir dessas áreas, calculam-se razões diagnósticas entre pares de compostos (por exemplo, a razão entre pristano e fitano), amplamente utilizadas na literatura de geoquímica do petróleo para inferir condições de deposição e maturidade do óleo.
+\end_layout
+
+\begin_layout Standard
+Um desafio específico do domínio, levantado pelo Laboratório, é que amostras de óleo derramado sofrem intemperismo — processo que degrada preferencialmente alguns compostos ao longo do tempo. Por esse motivo, não existe uma lista fixa de compostos esperados para toda amostra: cada análise pode identificar um conjunto diferente de compostos, e o sistema precisa acomodar essa variabilidade em vez de impor um formulário rígido.
+\end_layout
+
+\begin_layout Standard
+As áreas podem ser informadas manualmente ou obtidas diretamente dos arquivos gravados pelo equipamento (pastas .D do ChemStation): o sistema lê o sinal, integra automaticamente os picos de cada composto nos tempos de retenção de referência do laboratório e escolhe a melhor injeção de cada amostra, reproduzindo o procedimento dos scripts de integração utilizados no laboratório.
+\end_layout
+
+\begin_layout Standard
+Uma técnica de correlação entre amostras utilizada no domínio consiste em calcular o desvio padrão relativo (DPR) de um conjunto de biomarcadores escolhidos entre uma amostra de referência e cada amostra candidata do banco: quanto menor o desvio, maior a consistência entre os valores comparados, e maior a probabilidade de correlação entre as amostras. O sistema deve permitir ao usuário escolher os biomarcadores utilizados na comparação, bem como se a base de cálculo será as razões diagnósticas já registradas ou as áreas brutas dos compostos.
+\end_layout
+
+\begin_layout Section
+Identificação de pacotes
+\end_layout
+
+\begin_layout Standard
+Em UML, um pacote é um mecanismo de agrupamento genérico que contém elementos relacionados por um conceito comum. Identificam-se os seguintes pacotes para o sistema GeoForense:
+\end_layout
+
+\begin_layout Itemize
+Pacote Óleo — contém a entidade que representa a amostra de óleo, suas propriedades geológicas e físico-químicas, o serviço responsável por seu ciclo de vida (cadastro, cache e consulta) e o serviço responsável pelo perfil geoquímico (compostos, biomarcadores e razões);
+\end_layout
+
+\begin_layout Itemize
+Pacote Persistência — contém a estrutura responsável pelo armazenamento, consulta, exportação e importação dos dados das amostras e de seus perfis geoquímicos no banco SQLite;
+\end_layout
+
+\begin_layout Itemize
+Pacote Análise — contém a lógica de comparação, análise estatística, classificação, correlação por biomarcadores e análise multivariada (PCA e agrupamento hierárquico) das amostras;
+\end_layout
+
+\begin_layout Itemize
+Pacote Integração automática — contém a leitura dos arquivos do equipamento, a integração automática dos picos, o catálogo de razões diagnósticas, os grupos de amostras, a biblioteca de óleos de referência e a busca de similaridade e origem;
+\end_layout
+
+\begin_layout Itemize
+Pacote Relatório — contém a lógica de geração de relatórios a partir dos dados armazenados;
+\end_layout
+
+\begin_layout Itemize
+Pacote Interface — contém a estrutura da interface gráfica (janela principal, abas e diálogos).
+\end_layout
+
+\begin_layout Section
+Diagrama de pacotes
+\end_layout
+
+\begin_layout Standard
+Abaixo encontra-se o diagrama de pacotes do sistema, mostrando as dependências entre eles. O pacote Óleo não depende de nenhum outro, por ser o núcleo do domínio, enquanto o pacote Interface depende de todos os demais; o pacote Integração automática usa o Óleo e a Persistência.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename imagens/diagrama_pacotes.png
+	width 90text%
+
+\end_inset
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:pacotes"
+
+\end_inset
+
+Diagrama de pacotes
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+
+\end_body
+\end_document

@@ -1,0 +1,22 @@
+@startuml
+left to right direction
+skinparam backgroundColor white
+actor "Usuário" as user
+
+rectangle "BDLGQF" {
+  usecase "Exportar Banco\nde Dados" as UC10
+  usecase "Selecionar Local\nde Destino" as UC10a
+  usecase "Importar Banco\nde Dados" as UC11
+  usecase "Selecionar Arquivo\n.db" as UC11a
+  usecase "Validar Compatibilidade\ndo Arquivo" as UC11b
+  usecase "Exibir Erro\nde Importação" as UC11c
+}
+
+user --> UC10
+user --> UC11
+UC10 ..> UC10a : <<include>>
+UC11 ..> UC11a : <<include>>
+UC11 ..> UC11b : <<include>>
+UC11c .> UC11 : <<extend>>
+
+@enduml

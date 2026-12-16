@@ -1,0 +1,29 @@
+@startuml
+skinparam backgroundColor white
+package "BDLGQF" {
+  [Interface] as UI
+  [Análise] as An
+  [Óleo] as Ol
+  [Persistência] as Pe
+  [Relatório] as Re
+  [Integração automática] as In
+}
+database "SQLite\n(arquivo .db)" as DB
+[Qt WebEngine\n(opcional, requer internet)] as WE
+folder "Pastas .D do ChemStation\n(cromatogramas)" as CS
+
+UI --> An
+UI --> Ol
+UI --> Re
+UI --> In
+UI ..> WE : usa se disponível
+An --> Ol
+An --> Pe
+Re --> Ol
+Re --> Pe
+Ol --> Pe
+In --> Ol
+In --> Pe
+In ..> CS : lê
+Pe --> DB
+@enduml

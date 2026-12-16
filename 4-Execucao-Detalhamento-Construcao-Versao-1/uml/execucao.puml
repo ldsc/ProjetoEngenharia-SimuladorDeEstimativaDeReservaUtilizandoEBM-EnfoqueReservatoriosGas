@@ -1,0 +1,12 @@
+@startuml
+skinparam backgroundColor white
+node "Computador do Usuário" {
+  artifact "BDLGQF.exe" as exe
+  artifact "banco_dados.db" as db
+  exe ..> db : lê/grava
+}
+cloud "Internet (opcional)" {
+  node "Servidor de Mapas\n(OpenStreetMap)" as osm
+}
+exe ..> osm : requisita tiles de mapa\n(somente se WebMapView ativo)
+@enduml

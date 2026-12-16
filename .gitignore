@@ -1,0 +1,74 @@
+# ---- Build (CMake/Qt/C++) ----
+build/
+build-release/
+bdlgqf-build/
+# Pacotes gerados (empacotamento Linux - .deb via CPack, .AppImage via
+# linuxdeploy) - artefatos binarios grandes, gerados a partir do que ja
+# esta em installer/linux/ + CMakeLists.txt, nao versionados (mesmo
+# tratamento do instalador .exe do Windows, que vira artefato de CI em vez
+# de arquivo no repositorio).
+*.deb
+*.AppImage
+*.o
+*.obj
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+*_autogen/
+*.moc
+moc_*.cpp
+ui_*.h
+qrc_*.cpp
+
+# Qt Creator
+*.pro.user
+*.pro.user.*
+CMakeLists.txt.user
+
+# Banco de dados local (não versionar dados de teste)
+*.db
+*.sqlite
+
+# ---- LyX / LaTeX (Fase 13, doc/ManualDoDesenvolvedor e doc/ManualDoUsuario) ----
+# .tex e .synctex.gz sao gerados pelo proprio LyX na exportacao (lyx -e
+# pdf2/latex) - redundantes com o .lyx (fonte de verdade) e so gerariam
+# diff/conflito a toa. O .pdf final FICA versionado (e o entregavel) -
+# so os intermediarios de build sao ignorados aqui.
+*.lyx~
+*.org~
+*.bib~
+*.~
+*.tex
+*.synctex.gz
+*.aux
+*.lof
+*.log
+*.lot
+*.fls
+# .eps: lyx/pdflatex converte os .png de imagens/ pra .eps num pipeline
+# de fallback as vezes - o .png ja versionado (fonte de verdade) e o que
+# os insets Graphics referenciam de fato.
+**/imagens/*.eps
+*.out
+*.toc
+*.fmt
+*.fot
+*.cb
+*.cb2
+.*.lb
+*.dvi
+*.xdv
+*-converted-to.*
+.pdf
+*.bbl
+*.bcf
+*.blg
+*-blx.aux
+*-blx.bib
+*.run.xml
+
+# ---- SO ----
+.DS_Store
+Thumbs.db
+

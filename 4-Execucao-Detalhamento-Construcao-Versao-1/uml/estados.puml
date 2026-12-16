@@ -1,0 +1,12 @@
+@startuml
+skinparam backgroundColor white
+[*] --> Cadastrada : Cadastrar Amostra
+Cadastrada --> ComPerfilGeoquimico : Registrar Perfil\nGeoquímico
+Cadastrada --> Classificada : Classificar Amostra
+ComPerfilGeoquimico --> Classificada : Classificar Amostra
+Classificada --> Classificada : Reclassificar
+
+Cadastrada : entrada / dados físicos e\ngeológicos registrados
+ComPerfilGeoquimico : entrada / compostos e\nbiomarcadores registrados
+Classificada : entrada / categoria\nregistrada pelo usuário
+@enduml

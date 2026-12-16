@@ -1,0 +1,3 @@
+// Icone do executavel no Windows (Explorer, barra de tarefas, atalhos).
+// Gerado pelo CMake com o caminho absoluto do .ico (installer/icone).
+IDI_ICON1 ICON "@GEOFORENSE_ICO@"

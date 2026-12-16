@@ -1,0 +1,443 @@
+#LyX 2.4 created this file. For more info see https://www.lyx.org/
+\lyxformat 620
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass book
+\begin_preamble
+\usepackage {graphicx}
+\usepackage {longtable}
+\usepackage {indentfirst}
+\renewenvironment{center}{\par\centering}{\par}
+\end_preamble
+\use_default_options false
+\master DocumentoMestre-GeoForense.lyx
+\maintain_unincluded_children no
+\language brazilian
+\language_package default
+\inputencoding utf8
+\fontencoding auto
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_roman_osf false
+\font_sans_osf false
+\font_typewriter_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\float_placement ph
+\paperfontsize 12
+\spacing onehalf
+\use_hyperref false
+\papersize a4
+\use_geometry true
+\use_package amsmath 1
+\use_package amssymb 1
+\use_package cancel 1
+\use_package esint 0
+\use_package mathdots 1
+\use_package mathtools 1
+\use_package mhchem 1
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 0
+\use_formatted_ref 0
+\use_minted 0
+\use_lineno 0
+\index Índice
+\shortcut idx
+\color #008000
+\end_index
+\paperwidth 210mm
+\paperheight 297mm
+\leftmargin 30mm
+\topmargin 25mm
+\rightmargin 20mm
+\bottommargin 20mm
+\secnumdepth 2
+\tocdepth 2
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle fancy
+\tablestyle default
+\tracking_changes false
+\output_changes false
+\change_bars false
+\postpone_fragile_content false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\docbook_table_output 0
+\docbook_mathml_prefix 1
+\end_header
+
+\begin_body
+
+\begin_layout Chapter
+Especificação
+\end_layout
+
+\begin_layout Standard
+Apresenta-se neste capítulo a especificação do sistema a ser modelado e desenvolvido.
+\end_layout
+
+\begin_layout Section
+Especificação do programa
+\end_layout
+
+\begin_layout Standard
+Deseja-se desenvolver um projeto de engenharia com interface gráfica (Qt Widgets) que permita ao usuário ter acesso a um banco de dados de amostras de óleo, com diferentes propriedades geológicas e físico-químicas. O usuário poderá incluir, editar e excluir amostras de óleo no banco de dados, consultar e pesquisar amostras com filtros específicos, comparar amostras entre si, visualizar análises estatísticas do conjunto de dados, realizar análises multivariadas (PCA e dendrograma), importar em lote os cromatogramas gravados pelo equipamento, buscar a origem provável de uma amostra, classificar amostras segundo critérios próprios, visualizar a origem geográfica das amostras em um mapa e gerar relatórios. Adicionalmente, o usuário poderá exportar o banco de dados completo para um arquivo portátil e importar um arquivo recebido de outro pesquisador ou instituição, viabilizando o compartilhamento das amostras cadastradas.
+\end_layout
+
+\begin_layout Standard
+Para isso, o usuário terá acesso a uma janela principal organizada em abas: Dashboard, Biblioteca, Comparar, Estatísticas, Classificação, Relatórios, Perfil Geoquímico, Mapa, Análise Multivariada, Gráficos e Cromatogramas, além de diálogos específicos para cadastro/edição de amostras, gerenciamento de bancos/perfis, mesclagem de banco externo, importação de cromatogramas, grupos de amostras e busca de similaridade e origem.
+\end_layout
+
+\begin_layout Standard
+Por ser um software de apoio à pesquisa científica, o mesmo deve ser passível de modificações e extensões futuras. O banco de dados será desenvolvido em linguagem de programação orientada a objetos C++, com o framework Qt, persistência local em SQLite, e será utilizado no Laboratório de Geoquímica Forense do LENEP/CCT/UENF — Macaé-RJ, para fins de pesquisa e apoio a alunos.
+\end_layout
+
+\begin_layout Section
+Casos de uso do Programa
+\end_layout
+
+\begin_layout Standard
+Um caso de uso descreve um ou mais cenários de uso do software — como o sistema interage com o usuário (ator) — representando tanto o fluxo típico de uso quanto possíveis exceções.
+\end_layout
+
+\begin_layout Standard
+O ator principal do sistema é o Usuário (pesquisador ou aluno do laboratório). Identificam-se os seguintes casos de uso:
+\end_layout
+
+\begin_layout Itemize
+Cadastrar Amostra de Óleo
+\end_layout
+
+\begin_layout Itemize
+Editar Amostra de Óleo
+\end_layout
+
+\begin_layout Itemize
+Excluir Amostra de Óleo
+\end_layout
+
+\begin_layout Itemize
+Consultar/Listar Amostras
+\end_layout
+
+\begin_layout Itemize
+Pesquisar Amostras com Filtros
+\end_layout
+
+\begin_layout Itemize
+Comparar Amostras de Óleo
+\end_layout
+
+\begin_layout Itemize
+Visualizar Análise Estatística
+\end_layout
+
+\begin_layout Itemize
+Classificar Amostra de Óleo
+\end_layout
+
+\begin_layout Itemize
+Gerar Relatório
+\end_layout
+
+\begin_layout Itemize
+Exportar Banco de Dados
+\end_layout
+
+\begin_layout Itemize
+Importar Banco de Dados
+\end_layout
+
+\begin_layout Itemize
+Visualizar Mapa de Origens
+\end_layout
+
+\begin_layout Itemize
+Registrar Perfil Geoquímico da Amostra
+\end_layout
+
+\begin_layout Itemize
+Correlacionar Amostra por Biomarcadores
+\end_layout
+
+\begin_layout Itemize
+Importar Pasta de Cromatogramas
+\end_layout
+
+\begin_layout Itemize
+Realizar Análise Multivariada
+\end_layout
+
+\begin_layout Itemize
+Buscar Similaridade e Origem
+\end_layout
+
+\begin_layout Itemize
+Gerenciar Grupos de Amostras
+\end_layout
+
+\begin_layout Itemize
+Visualizar Gráficos e Cromatogramas
+\end_layout
+
+\begin_layout Itemize
+Mesclar Banco Externo
+\end_layout
+
+\begin_layout Section
+Diagrama de caso de uso geral
+\end_layout
+
+\begin_layout Standard
+Abaixo encontra-se o diagrama de caso de uso geral, que descreve a interação do usuário com o sistema GeoForense. Os casos de uso estão organizados em três grupos — Gerenciamento de Amostras, Análise e Relatórios/Compartilhamento — e relacionados por meio de dependências «include» (quando um caso de uso sempre reutiliza outro) e «extend» (quando representa uma extensão opcional).
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename imagens/diagrama_caso_uso_geral.png
+	height 80theight%
+	keepAspectRatio
+
+\end_inset
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:caso_uso_geral"
+
+\end_inset
+
+Diagrama de caso de uso geral
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Diagramas de caso de uso específicos
+\end_layout
+
+\begin_layout Standard
+Apresentam-se a seguir os diagramas de caso de uso específicos para os casos de uso considerados mais representativos do sistema: Cadastrar Amostra de Óleo, Comparar Amostras de Óleo, Classificar Amostra de Óleo e Exportar/Importar Banco de Dados.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename imagens/diagrama_caso_uso_cadastrar_amostra.png
+	width 90text%
+
+\end_inset
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:caso_uso_cadastrar_amostra"
+
+\end_inset
+
+Diagrama de caso de uso específico — Cadastrar Amostra de Óleo
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename imagens/diagrama_caso_uso_comparar_amostras.png
+	width 90text%
+
+\end_inset
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:caso_uso_comparar_amostras"
+
+\end_inset
+
+Diagrama de caso de uso específico — Comparar Amostras de Óleo
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename imagens/diagrama_caso_uso_classificar_amostra.png
+	width 90text%
+
+\end_inset
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:caso_uso_classificar_amostra"
+
+\end_inset
+
+Diagrama de caso de uso específico — Classificar Amostra de Óleo
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename imagens/diagrama_caso_uso_exportar_importar.png
+	width 90text%
+
+\end_inset
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:caso_uso_exportar_importar"
+
+\end_inset
+
+Diagrama de caso de uso específico — Exportar/Importar Banco de Dados
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+
+\end_body
+\end_document

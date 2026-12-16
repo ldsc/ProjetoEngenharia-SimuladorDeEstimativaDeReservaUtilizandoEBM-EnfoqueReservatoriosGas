@@ -1,0 +1,1542 @@
+#LyX 2.4 created this file. For more info see https://www.lyx.org/
+\lyxformat 620
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass book
+\begin_preamble
+\usepackage {graphicx}
+\usepackage {longtable}
+\usepackage {indentfirst}
+\renewenvironment{center}{\par\centering}{\par}
+% Cabecalho so com o capitulo: com secao a esquerda e capitulo a direita
+% (padrao do fancyhdr em oneside), titulo de secao longo encostava/passava
+% por cima do nome do capitulo. headheight 16pt tira o aviso
+% "\headheight is too small" do fancyhdr em 12pt (15pt
+% nao bastava: acento de letra maiuscula no nome do capitulo pede 15,05pt).
+\setlength{\headheight}{16pt}
+\fancyhead{}
+\fancyhead[R]{\slshape\leftmark}
+\end_preamble
+\use_default_options false
+\master ManualDoUsuario-GeoForense.lyx
+\maintain_unincluded_children no
+\language brazilian
+\language_package default
+\inputencoding utf8
+\fontencoding auto
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_roman_osf false
+\font_sans_osf false
+\font_typewriter_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\float_placement ph
+\paperfontsize 12
+\spacing onehalf
+\use_hyperref false
+\papersize a4
+\use_geometry true
+\use_package amsmath 1
+\use_package amssymb 1
+\use_package cancel 1
+\use_package esint 0
+\use_package mathdots 1
+\use_package mathtools 1
+\use_package mhchem 1
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 0
+\use_formatted_ref 0
+\use_minted 0
+\use_lineno 0
+\index Índice
+\shortcut idx
+\color #008000
+\end_index
+\paperwidth 210mm
+\paperheight 297mm
+\leftmargin 30mm
+\topmargin 25mm
+\rightmargin 20mm
+\bottommargin 20mm
+\secnumdepth 2
+\tocdepth 2
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle fancy
+\tablestyle default
+\tracking_changes false
+\output_changes false
+\change_bars false
+\postpone_fragile_content false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\docbook_table_output 0
+\docbook_mathml_prefix 1
+\end_header
+
+\begin_body
+
+\begin_layout Chapter
+Manual do Usuário
+\end_layout
+
+\begin_layout Standard
+Este manual apresenta o GeoForense para quem usa o programa no laboratório, com capturas de tela do programa em execução, na ordem em que as telas aparecem. As capturas foram feitas com um banco de demonstração: as amostras do artigo do MPB, importadas da pasta de cromatogramas do laboratório, e os 53 óleos de referência das folhas da GeoMark do Biomarker Guide (Peters et al., 2005). Na época das capturas os óleos de referência ainda não traziam coordenadas; para ilustrar o mapa, eles receberam coordenadas aproximadas das suas bacias.
+\end_layout
+
+\begin_layout Section
+Primeira execução e tela de boas-vindas
+\end_layout
+
+\begin_layout Standard
+Na primeira vez que o programa é aberto num computador, ele pergunta qual banco de dados usar.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename imagens/tela_primeira_execucao.png
+	width 70text%
+
+\end_inset
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Escolha do banco de dados na primeira execução
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+"Criar Banco Novo...": escolhe onde gravar um arquivo .db novo, vazio.
+\end_layout
+
+\begin_layout Itemize
+"Abrir Banco Existente...": abre um .db que já existe, por exemplo copiado de outro computador ou de um backup.
+\end_layout
+
+\begin_layout Itemize
+"Usar Banco Padrão (vazio)": usa o banco da pasta de dados do programa.
+\end_layout
+
+\begin_layout Itemize
+O banco escolhido passa a abrir automaticamente nas próximas vezes; para trocar depois, use "Arquivo > Novo banco de dados" ou "Arquivo > Abrir banco de dados". "Não perguntar novamente" desliga esta pergunta.
+\end_layout
+
+\begin_layout Standard
+Em seguida aparece a tela de splash enquanto o banco carrega e, depois, a tela de boas-vindas, com um resumo de cada aba.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename imagens/tela_splash.png
+	width 55text%
+
+\end_inset
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Tela de splash
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename imagens/tela_boas_vindas.png
+	width 65text%
+
+\end_inset
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Tela de boas-vindas
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+"Ir para Biblioteca" e "Comparar óleos": abrem a janela principal já na aba escolhida.
+\end_layout
+
+\begin_layout Itemize
+"Não mostrar novamente": a tela deixa de aparecer; ela volta pelo menu "Configurações > Mostrar tela de boas-vindas ao iniciar".
+\end_layout
+
+\begin_layout Itemize
+"Começar": fecha a tela e abre a janela principal.
+\end_layout
+
+\begin_layout Section
+Menus da janela principal
+\end_layout
+
+\begin_layout Subsection
+Arquivo
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename imagens/menu_arquivo.png
+	width 35text%
+
+\end_inset
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Menu Arquivo
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+"Novo banco de dados..." e "Abrir banco de dados...": criam ou abrem outro arquivo .db nesta janela. O banco escolhido passa a ser o que abre por padrão.
+\end_layout
+
+\begin_layout Itemize
+"Gerenciar Bancos/Perfis...": lista os bancos (perfis) usados no computador (Figura 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:perfis"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+).
+\end_layout
+
+\begin_layout Itemize
+"Mesclar Banco Externo...": traz amostras de outro banco para o banco aberto (Figura 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:mesclar"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+).
+\end_layout
+
+\begin_layout Itemize
+"Importar pasta de cromatogramas...": ver a Seção 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:importar"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+.
+\end_layout
+
+\begin_layout Itemize
+"Sair": fecha o programa.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename imagens/tela_perfis.png
+	width 60text%
+
+\end_inset
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:perfis"
+
+\end_inset
+
+Gerenciar Bancos/Perfis
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Cada perfil é um arquivo .db próprio. "Abrir" inicia outra janela com o perfil escolhido; esta janela continua com o banco atual.
+\end_layout
+
+\begin_layout Itemize
+"Novo Perfil" cria um banco vazio; "Importar..." acrescenta à lista um .db que veio de outro lugar.
+\end_layout
+
+\begin_layout Itemize
+"Exportar..." salva uma cópia do .db do perfil. É assim que o banco é enviado para outro laboratório: o arquivo é autocontido, com cromatogramas e fotos dentro dele.
+\end_layout
+
+\begin_layout Itemize
+"Remover" tira o perfil da lista e pergunta se o arquivo .db também deve ser apagado do disco.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename imagens/tela_mesclar.png
+	width 65text%
+
+\end_inset
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:mesclar"
+
+\end_inset
+
+Mesclar Banco Externo
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+"Selecionar arquivo .db..." escolhe o banco externo; a tabela lista as amostras dele (nome, país, bacia, tipo e status).
+\end_layout
+
+\begin_layout Itemize
+Marque as amostras desejadas ("Selecionar todos" e "Limpar seleção" ajudam) e clique em "Mesclar Selecionados".
+\end_layout
+
+\begin_layout Itemize
+Cada amostra vem com compostos, razões, classificação, injeções e fotos. Uma amostra cujo nome já existe no banco aberto entra renomeada, e o programa informa quais foram renomeadas.
+\end_layout
+
+\begin_layout Subsection
+Ferramentas
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename imagens/menu_ferramentas.png
+	width 45text%
+
+\end_inset
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Menu Ferramentas
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+"Buscar similaridade e origem...": ver a Seção 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:ferramentas"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+.
+\end_layout
+
+\begin_layout Subsection
+Configurações e Ajuda
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename imagens/menu_configuracoes.png
+	width 40text%
+
+\end_inset
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Menu Configurações
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+"Tema escuro": alterna entre o tema claro e o escuro.
+\end_layout
+
+\begin_layout Itemize
+"Mostrar tela de boas-vindas ao iniciar": liga ou desliga a tela de boas-vindas.
+\end_layout
+
+\begin_layout Itemize
+"Idioma": Português (Brasil), English ou Español. O programa reinicia para aplicar o idioma.
+\end_layout
+
+\begin_layout Itemize
+"Ajuda > Sobre o GeoForense...": versão, equipe e créditos.
+\end_layout
+
+\begin_layout Section
+Dashboard
+\end_layout
+
+\begin_layout Standard
+Primeira aba da janela principal: um resumo do banco aberto. Ela se atualiza sozinha sempre que uma amostra é cadastrada, editada ou excluída em qualquer aba, e quando o banco é trocado ou mesclado.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename imagens/tela_dashboard.png
+	width 90text%
+
+\end_inset
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Dashboard
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Cards de resumo: total de óleos, frescos e biodegradados, bacias catalogadas e formações identificadas; gráficos da distribuição por bacia (as menos frequentes somadas em "Outras") e por tipo.
+\end_layout
+
+\begin_layout Itemize
+"Coleção do laboratório": injeções registradas e integradas, operadores, amostras com FID, GC-MS F1 e F2, e alertas de qualidade, com gráficos das injeções por ano de análise e por operador.
+\end_layout
+
+\begin_layout Itemize
+Alertas: o que pede conferência na aba Cromatogramas, como deriva de linha de base alta, pico trocado na integração, perfil de óleo refinado ou amostra com FID e sem GC-MS.
+\end_layout
+
+\begin_layout Section
+Biblioteca de Amostras
+\end_layout
+
+\begin_layout Standard
+Lista as amostras cadastradas em cards, com busca e filtros. É também onde se cadastra, edita e exclui amostras.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename imagens/tela_biblioteca.png
+	width 90text%
+
+\end_inset
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Biblioteca de Amostras
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Busca livre (nome, país, bacia ou formação) e filtros por tipo, status, operador e ano de análise.
+\end_layout
+
+\begin_layout Itemize
+Cada card mostra país e bacia, nome, tipo (etiqueta colorida), formação e grau API; nas amostras importadas da pasta de cromatogramas, também operador, ano da análise e técnicas (FID, MS F1, MS F2).
+\end_layout
+
+\begin_layout Itemize
+"+ Nova Amostra" abre a ficha da amostra em branco (Figura 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:nova"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+); "Importar cromatogramas FID/MS (pastas ou arquivos)..." lê pastas .D ou arquivos do equipamento e reconhece cada amostra pelo nome gravado, como descrito na Seção 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:importar"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+.
+\end_layout
+
+\begin_layout Itemize
+Em cada card: "Ver detalhes" abre a ficha na aba Cromatogramas (Figura 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:detalhes"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+), "Editar" abre a mesma ficha na aba Ficha e "Excluir" que pede confirmação e apaga junto compostos, razões, classificação, injeções e fotos da amostra.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename imagens/tela_nova_amostra.png
+	width 75text%
+
+\end_inset
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:nova"
+
+\end_inset
+
+Ficha da amostra, aba Ficha: os dados do óleo
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+A ficha da amostra tem quatro abas e "Salvar ficha" grava os dados. Na aba Ficha, só o nome é obrigatório; país, bacia e formação são texto livre.
+\end_layout
+
+\begin_layout Itemize
+Tipo: Natural, Derramado, Combustível, Rocha geradora ou Outro. Status: Fresco ou Biodegradado; "Pendente" aparece ao editar uma amostra importada cujo status ainda não foi definido.
+\end_layout
+
+\begin_layout Itemize
+Ano de descoberta, profundidade e grau API são opcionais e mostram "Não informado" quando vazios. Latitude e longitude 0,0000 significam "sem localização": a amostra não aparece no mapa.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename imagens/tela_detalhes_amostra.png
+	width 75text%
+
+\end_inset
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:detalhes"
+
+\end_inset
+
+Ficha da amostra, aba Cromatogramas: perfil m/z 191 do Garoupa (Biomarker Guide)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Cromatogramas: "Anexar cromatogramas (pasta .D ou arquivos FID/MS)..." traz para esta amostra a pasta .D da injeção, uma pasta com várias .D ou os arquivos do equipamento (FID1A.ch, data.ms), qualquer que seja o nome gravado no equipamento; se a seleção tiver injeções de mais de uma amostra, o programa pergunta quais são desta. O "Sinal" mostra o cromatograma integrado (com os picos, se marcado) ou, sem cromatograma, o perfil anexado como imagem daquele sinal.
+\end_layout
+
+\begin_layout Itemize
+Injeções registradas (na mesma aba): arquivo, técnica, nome gravado no equipamento, operador, ano da análise, data no equipamento e método. A estrela marca a injeção escolhida e integrada de cada técnica.
+\end_layout
+
+\begin_layout Itemize
+Perfis e fotos: escolha o "Sinal da imagem" e "Anexar imagem..." — um perfil de cromatograma aparece naquele sinal, aqui e na aba Cromatogramas; foto de campo fica "Sem sinal". Duplo clique amplia. As imagens são reduzidas para 1600 pixels ao entrar no banco.
+\end_layout
+
+\begin_layout Itemize
+Razões e compostos: o que a integração calculou ou o que veio da biblioteca de referência, com finalidade e origem; a edição continua na aba Perfil Geoquímico.
+\end_layout
+
+\begin_layout Section
+Comparar
+\end_layout
+
+\begin_layout Standard
+Compara duas ou mais amostras lado a lado.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename imagens/tela_comparar.png
+	width 90text%
+
+\end_inset
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Comparar amostras
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Marque as amostras na lista ("Selecionar todos" e "Limpar seleção" ajudam) e clique em "Comparar".
+\end_layout
+
+\begin_layout Itemize
+A tabela tem uma coluna por amostra e uma linha por propriedade: país, bacia, formação, tipo, status, ano de descoberta, profundidade, grau API, latitude e longitude.
+\end_layout
+
+\begin_layout Itemize
+Com exatamente duas amostras marcadas, aparecem também o índice de similaridade com uma classificação em texto (por exemplo, "Muito Similares") e um gráfico de grau API e profundidade como percentual do maior valor entre as duas.
+\end_layout
+
+\begin_layout Itemize
+Para comparar muitas amostras pelo perfil geoquímico, use a Análise Multivariada ou a busca de similaridade (menu Ferramentas).
+\end_layout
+
+\begin_layout Section
+Estatísticas
+\end_layout
+
+\begin_layout Standard
+Estatísticas descritivas do conjunto de amostras, recalculadas sozinhas a cada mudança no banco.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename imagens/tela_estatisticas.png
+	width 90text%
+
+\end_inset
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Estatísticas
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Grau API e profundidade: média, desvio padrão (populacional, dividido por N), mínimo, máximo e quantas amostras têm o dado.
+\end_layout
+
+\begin_layout Itemize
+Distribuições por país, tipo e status, em texto e em gráfico; "(sem valor)" conta as amostras sem o campo preenchido.
+\end_layout
+
+\begin_layout Section
+Classificação
+\end_layout
+
+\begin_layout Standard
+Classificação manual de cada amostra. O programa sugere uma categoria pelo grau API, mas a decisão é sempre do usuário.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename imagens/tela_classificacao.png
+	width 90text%
+
+\end_inset
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Classificação
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Escolha a amostra no combo "Amostra"; o painel "Dados da amostra" mostra as propriedades e a classificação atual.
+\end_layout
+
+\begin_layout Itemize
+"Sugestão pelo grau API": Leve, Médio, Pesado ou Extra-Pesado, só como apoio à decisão.
+\end_layout
+
+\begin_layout Itemize
+Escolha a "Categoria final", escreva notas se quiser e clique em "Salvar Classificação".
+\end_layout
+
+\begin_layout Section
+Relatórios
+\end_layout
+
+\begin_layout Standard
+Exporta os dados em quatro formatos de relatório.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename imagens/tela_relatorios.png
+	width 90text%
+
+\end_inset
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Relatórios
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+"Tipo de relatório": Lista de Óleos (CSV), Lista de Óleos (JSON), Comparação entre Duas Amostras ou Estatístico do Conjunto. Os campos abaixo mudam conforme a escolha.
+\end_layout
+
+\begin_layout Itemize
+Lista: todas as amostras ou uma só. Comparação: Amostra A e Amostra B. Estatístico: todas as amostras.
+\end_layout
+
+\begin_layout Itemize
+"Salvar Relatório..." pergunta onde gravar o arquivo (CSV ou JSON para a lista, PDF para comparação e estatístico).
+\end_layout
+
+\begin_layout Section
+Perfil Geoquímico e Correlação
+\end_layout
+
+\begin_layout Standard
+Mostra e edita o perfil geoquímico de uma amostra (compostos dos cromatogramas de FID e GC-MS e razões diagnósticas) e a correlaciona com as demais amostras do banco.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename imagens/tela_perfil.png
+	width 90text%
+
+\end_inset
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Perfil Geoquímico
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+No topo: amostra, origem (FID ou MS) e categoria (texto livre, por exemplo "Terpanos").
+\end_layout
+
+\begin_layout Itemize
+Tabela de compostos: nome, tempo de retenção, área, número do pico, largura, início, fim, família e origem. "n.d." indica composto não detectado. A tabela aceita colar um bloco copiado de planilha (Ctrl+V), com vírgula ou ponto decimal.
+\end_layout
+
+\begin_layout Itemize
+Uma área corrigida à mão é gravada com "Salvar". Ao reimportar a pasta de cromatogramas, a integração automática substitui essa correção.
+\end_layout
+
+\begin_layout Itemize
+"Anexar imagem FID..." e "Anexar imagem MS..." guardam a imagem do cromatograma no banco.
+\end_layout
+
+\begin_layout Itemize
+Razões diagnósticas: o combo "Sugestões" preenche a fórmula, que pode ser editada; "Calcular" mostra o valor sem gravar; "Registrar razão" grava; "Recalcular razões do catálogo" refaz as razões do catálogo do artigo a partir das áreas atuais. A tabela abaixo lista fórmula, valor e finalidade.
+\end_layout
+
+\begin_layout Itemize
+"Correlacionar com outras amostras" abre o diálogo de correlação (Figura 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:correlacao"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+).
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename imagens/tela_correlacao.png
+	width 65text%
+
+\end_inset
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:correlacao"
+
+\end_inset
+
+Correlacionar com outras amostras
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Escolha a base do cálculo ("Razões" ou "Áreas brutas") e selecione um ou mais biomarcadores na lista.
+\end_layout
+
+\begin_layout Itemize
+"Top N" define quantas amostras candidatas mostrar; clique em "Buscar correlações".
+\end_layout
+
+\begin_layout Itemize
+As candidatas vêm ordenadas pelo desvio padrão relativo médio, da mais parecida para a menos parecida; "Biomarcadores Excluídos" indica os que faltavam em cada candidata.
+\end_layout
+
+\begin_layout Itemize
+O radar compara a amostra base com as candidatas, com cada eixo normalizado entre o mínimo e o máximo das amostras exibidas.
+\end_layout
+
+\begin_layout Section
+Mapa
+\end_layout
+
+\begin_layout Standard
+Mostra onde foram coletadas as amostras que têm latitude e longitude. O mapa offline é desenhado pelo próprio programa e funciona sem internet.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename imagens/tela_mapa.png
+	width 90text%
+
+\end_inset
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Mapa de origem das amostras (óleos de referência com coordenadas aproximadas das bacias, só para ilustração)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Cada ponto é uma amostra, colorido pelo tipo: verde para Natural, laranja para Derramado, vermelho para Combustível, marrom para Rocha geradora e cinza para Outro.
+\end_layout
+
+\begin_layout Itemize
+Amostras sem localização (latitude e longitude 0,0000) não aparecem.
+\end_layout
+
+\begin_layout Itemize
+Se o programa tiver sido compilado com o mapa online (QtWebEngine), aparece também um botão para alternar entre o mapa offline e o online. O programa escolhe sozinho conforme a conexão.
+\end_layout
+
+\begin_layout Section
+Análise Multivariada
+\end_layout
+
+\begin_layout Standard
+PCA e dendrograma das amostras marcadas, a partir das razões que elas têm em comum.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename imagens/tela_multivariada.png
+	width 90text%
+
+\end_inset
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Análise Multivariada (PCA)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Marque as amostras na lista; a seleção vale para as duas abas, PCA e Dendrograma.
+\end_layout
+
+\begin_layout Itemize
+"Razões em comum" lista só as razões presentes em todas as amostras marcadas; desmarque as que não devem entrar.
+\end_layout
+
+\begin_layout Itemize
+"Preencher valores ausentes com a média da coluna": inclui também as razões presentes em pelo menos 70% das amostras, preenchendo as falhas com a média, como no artigo.
+\end_layout
+
+\begin_layout Itemize
+Aba PCA: "Calcular PCA" desenha PC1 contra PC2, colorido pelo tipo, com a variância explicada e quantas amostras, razões e células preenchidas entraram no cálculo.
+\end_layout
+
+\begin_layout Itemize
+Aba Dendrograma: "Gerar Dendrograma" mostra o agrupamento hierárquico das mesmas amostras.
+\end_layout
+
+\begin_layout Section
+Importar pasta de cromatogramas
+
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:importar"
+
+\end_inset
+\end_layout
+
+\begin_layout Standard
+Lê de uma vez a pasta do computador do GC-FID e do GC-MS (pastas .D do ChemStation), integra os cromatogramas automaticamente com as mesmas regras do artigo e grava compostos, injeções e razões. Fica em "Arquivo > Importar pasta de cromatogramas" e no botão de mesmo nome da Biblioteca.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename imagens/tela_biblioteca_importacao.png
+	width 90text%
+
+\end_inset
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Biblioteca com operador, ano da análise e técnicas de cada amostra
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+A amostra é reconhecida pelo nome gravado no equipamento; brancos e varreduras completas (full scan) são ignorados.
+\end_layout
+
+\begin_layout Itemize
+Quando há várias injeções da mesma amostra, a melhor é escolhida pela regra do artigo (mais recente e, no FID, com menor deriva de linha de base); as outras ficam registradas na ficha da amostra.
+\end_layout
+
+\begin_layout Itemize
+Reimportar a mesma pasta atualiza o que já existe, sem duplicar. Atenção: uma área corrigida à mão no Perfil Geoquímico é substituída pela integração automática ao reimportar.
+\end_layout
+
+\begin_layout Itemize
+O ano da análise vem do nome do arquivo (…26.D = 2026), porque o relógio dos equipamentos está atrasado.
+\end_layout
+
+\begin_layout Itemize
+Amostra nova com perfil de óleo refinado (Ant/(Ant+P) > 0,05 e 2-MA/ΣMP > 0,04) já entra como Combustível; uma amostra já cadastrada com esse perfil ganha um alerta no Dashboard, e o tipo continua sendo escolha do usuário.
+\end_layout
+
+\begin_layout Section
+Gráficos
+\end_layout
+
+\begin_layout Standard
+Desenha as figuras do artigo para os grupos de amostras marcados: radares por grupo (Fig. 5), PCA (Fig. 6a), Trindade (Fig. 7), Martins S14, Pr/Ph × DBT/P, cru × refinado, Lima 2022, Yim, maturidade, Rc, ternário de esteranos e o modo livre razão × razão.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename imagens/tela_graficos.png
+	width 90text%
+
+\end_inset
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Aba Gráficos
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+"Gerenciar grupos": cria os grupos (nome, cor, se é referência e membros); há atalhos para criar um grupo por tipo de amostra ou por operador.
+\end_layout
+
+\begin_layout Itemize
+"Exportar figura": salva em PNG 300 dpi, SVG (editável no Inkscape) ou PDF.
+\end_layout
+
+\begin_layout Itemize
+No gráfico cru × refinado, um marcador vazado indica valor estimado: um metilfenantreno abaixo do limite de quantificação foi contado como zero na soma.
+\end_layout
+
+\begin_layout Section
+Cromatogramas e fotos
+\end_layout
+
+\begin_layout Standard
+Monta a grade de cromatogramas de um grupo, por íon ou do FID, como no suplementar do artigo, e a grade de fotos das amostras.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename imagens/tela_cromatogramas.png
+	width 90text%
+
+\end_inset
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Grade de cromatogramas m/z 191 com os picos integrados pintados
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+"Pintar picos integrados": mostra a área de cada pico integrado, para conferir a integração automática.
+\end_layout
+
+\begin_layout Itemize
+"Importar fotos de uma pasta": associa cada foto à amostra pelo nome do arquivo.
+\end_layout
+
+\begin_layout Itemize
+Na grade de fotos, o "Sinal" escolhe o perfil: uma foto cuja legenda começa com a marca do sinal, como "[FID]" ou "[F1 m/z 191]", aparece só nesse sinal, inteira. Os óleos de referência do Biomarker Guide já vêm com o GC de óleo total, o m/z 191 e o m/z 217 recortados das folhas da GeoMark (e dos apêndices do cap. 14 e da Fig. 7.27, nos óleos das tabelas). Uma amostra só com fotos sem marca mostra a primeira foto em qualquer sinal, como antes.
+\end_layout
+
+\begin_layout Section
+Ferramentas: busca de similaridade e origem
+
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:ferramentas"
+
+\end_inset
+\end_layout
+
+\begin_layout Standard
+Em "Ferramentas > Buscar similaridade e origem", escolhe-se uma amostra e o programa ordena as amostras do banco mais parecidas com ela, pelo mesmo método de correlação do artigo: cada razão de similaridade (terpanos e esteranos) é padronizada sobre todo o banco e a semelhança é o r de Pearson nas razões em comum (mínimo de 8).
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename imagens/tela_busca_origem.png
+	width 90text%
+
+\end_inset
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Busca de similaridade e origem
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+"Faixa de referência": escolhendo um grupo de referência (por exemplo, os óleos da Bacia de Campos), a faixa é a de todos os pares entre eles, e a coluna "Na faixa" mostra quem a alcança.
+\end_layout
+
+\begin_layout Itemize
+A origem só é sugerida quando a maioria das amostras de bacia conhecida mais parecidas (e dentro da faixa) é da mesma bacia; o texto fala em perfil compatível, nunca em atribuição.
+\end_layout
+
+\begin_layout Itemize
+Óleos de referência do Biomarker Guide: o programa já vem com os 118 óleos de referência do Biomarker Guide (Peters et al., 2005): as 53 folhas da GeoMark (v. 2, cap. 18), entre elas Garoupa (Bacia de Campos), Candeias (Recôncavo) e Curimã (Ceará), com profundidade, latitude e longitude da folha e os perfis (GC, m/z 191, m/z 217) como fotos da amostra, e as 65 amostras das tabelas com dados de óleos individuais dos dois volumes: Sable Island E-48 (Tab. 7.5), óleos do Smackover (Tab. 7.6), derrame de diesel do Lachine Canal (Tab. 10.7, gravado como Derramado e Combustível), óleos do Monterey na Bacia de Santa Maria (Tabs. 13.9 e 16.2) e da República Tcheca (Tabs. 14.1 e 14.2). Ao abrir o banco, o programa confere esses óleos e grava o que falta: um banco novo já abre com eles, um óleo de referência apagado volta e uma versão nova do programa atualiza os óleos sozinha. Os 20 óleos de Peters et al. (2005) importados antes, com valores deslocados de uma folha, são corrigidos, sem duplicar.
+\end_layout
+
+\end_body
+\end_document

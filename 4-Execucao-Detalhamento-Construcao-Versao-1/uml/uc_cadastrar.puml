@@ -1,0 +1,18 @@
+@startuml
+left to right direction
+skinparam backgroundColor white
+actor "Usuário" as user
+
+rectangle "BDLGQF" {
+  usecase "Cadastrar Amostra\nde Óleo" as UC1
+  usecase "Validar Dados\nde Entrada" as UC1a
+  usecase "Salvar no Banco\nde Dados" as UC1b
+  usecase "Exibir Erro\nde Validação" as UC1c
+}
+
+user --> UC1
+UC1 ..> UC1a : <<include>>
+UC1 ..> UC1b : <<include>>
+UC1c .> UC1 : <<extend>>
+
+@enduml

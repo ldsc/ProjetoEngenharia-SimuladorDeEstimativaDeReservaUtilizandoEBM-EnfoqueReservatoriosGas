@@ -1,0 +1,539 @@
+@startuml
+skinparam backgroundColor white
+skinparam classAttributeIconSize 0
+skinparam classFontSize 13
+skinparam packageFontSize 15
+left to right direction
+
+package "Óleo" {
+  class Oil {
+    -id: int
+    -name: QString
+    -country: QString
+    -basin: QString
+    -formation: QString
+    -type: QString
+    -status: QString
+    -discoveryYear: int
+    -depth: optional<double>
+    -apiGravity: optional<double>
+    -latitude: double
+    -longitude: double
+    -fidImage: QByteArray
+    -msImage: QByteArray
+    -createdAt: QDateTime
+    --
+    +isValid(): bool
+    +displayName(): QString
+    +getters/setters()
+    +{static} validTypes(): QStringList
+    +{static} validStatuses(): QStringList
+    +{static} pendingStatus(): QString
+    +{static} isValidType(type): bool
+    +{static} isValidStatus(status): bool
+  }
+
+  class OilFilter <<struct>> {
+    +country: QString
+    +type: QString
+    +status: QString
+    +minAPI: optional<double>
+    +maxAPI: optional<double>
+    +minYear: optional<int>
+    +maxYear: optional<int>
+    --
+    +isEmpty(): bool
+  }
+
+  class CompoundMeasurement <<struct>> {
+    +id: int
+    +oilId: int
+    +compoundName: QString
+    +category: QString
+    +source: QString
+    +area: double
+    +retentionTime: optional<double>
+    +peakNumber: optional<int>
+    +width: optional<double>
+    +startTime: optional<double>
+    +endTime: optional<double>
+  }
+
+  class OilRatio <<struct>> {
+    +id: int
+    +oilId: int
+    +name: QString
+    +formula: QString
+    +value: double
+    +isManual: bool
+  }
+
+  class GeochemistryService {
+    --
+    +addCompound(oilId, nome, categoria, origem, área): bool
+    +addCompoundMeasurement(measurement): bool
+    +importCompounds(oilId, origem, dados): int
+    +getCompounds(oilId, origem): QVector<CompoundMeasurement>
+    +calculateRatio(oilId, formula): double
+    +registerRatio(oilId, nome, formula, manual): bool
+    +registerManualRatio(oilId, nome, formula, valor): bool
+    +getRatios(oilId): QVector<OilRatio>
+    +deleteRatio(ratioId): bool
+    +getSuggestedRatios(): QVector<QString>
+    +setFidImage(oilId, caminho): bool
+    +setMsImage(oilId, caminho): bool
+  }
+
+  class OilService {
+    -repository: OilRepository*
+    -oilsCache: QVector<shared_ptr<Oil>>
+    -cacheLoaded: bool
+    -cacheIndexById: QMap<int,int>
+    -lastError: QString
+    --
+    +loadCache(): void
+    +refreshCache(): void
+    +reloadOil(id): bool
+    +addOil(oil): bool
+    +updateOil(oil): bool
+    +deleteOil(id): bool
+    +getOilById(id): shared_ptr<Oil>
+    +getAllOils(): QVector<shared_ptr<Oil>>
+    +searchOils(term): QVector<shared_ptr<Oil>>
+    +getOilsFiltered(filter): QVector<shared_ptr<Oil>>
+    +getAvailableCountries/Types/Statuses/Basins()
+    +canonicalCountry(country): QString
+    +oilsChanged()  {signal}
+  }
+}
+
+package "Persistência" {
+  class DatabaseManager {
+    -database: QSqlDatabase
+    -initialized: bool
+    -lastError: QString
+    +{static} kCurrentSchemaVersion: int = 5
+    --
+    +{static} instance(): DatabaseManager&
+    +initialize(dbPath): bool
+    +close(): void
+    +getDatabase(): QSqlDatabase
+    +isConnected(): bool
+    +lastError(): QString
+    +{static} createTablesIfNotExist(database): bool
+    +{static} enableForeignKeys(database): bool
+    +{static} migrateIfNeeded(database, errorMessage): bool
+    +{static} checkSchemaVersionReadOnly(database, errorMessage): bool
+    -{static} runMigrationStep(database, fromVersion, stepError): bool
+    -{static} migrateV1ToV2(database, stepError): bool
+    -{static} migrateV2ToV3(database, stepError): bool
+    -{static} migrateV3ToV4(database, stepError): bool
+    -{static} oilsTableSql(tableName): QString
+  }
+
+  class OilRepository {
+    -lastError: QString
+    --
+    +saveOil(oil): bool
+    +updateOil(oil): bool
+    +deleteOil(id): bool
+    +getOilById(id): Oil*
+    +getAllOils(): QVector<Oil*>
+    +getOilsByCountry(country): QVector<Oil*>
+    +getOilsByType(type): QVector<Oil*>
+    +getTotalCount(): int
+    +oilExists(id): bool
+  }
+
+  class GeochemistryRepository {
+    --
+    +saveCompound(measurement): bool
+    +getCompoundsByOil(oilId): QVector<CompoundMeasurement>
+    +deleteCompound(id): bool
+    +saveRatio(ratio): bool
+    +getRatiosByOil(oilId): QVector<OilRatio>
+    +deleteRatio(id): bool
+  }
+
+  class ClassificationRepository {
+    -lastError: QString
+    --
+    +saveClassification(oilId, category, notes, classifiedAt): bool
+    +getClassification(oilId): ClassificationResult
+  }
+
+  class DatabaseProfile <<struct>> {
+    +id: QString
+    +name: QString
+    +path: QString
+    +createdAt: QDateTime
+    +lastAccessedAt: QDateTime
+  }
+
+  class DatabaseProfileManager {
+    -lastError: QString
+    --
+    +criarPerfil(nome): QString
+    +importarPerfil(caminhoOrigem, nome): QString
+    +exportarPerfil(id, caminhoDestino): bool
+    +removerPerfil(id, apagarArquivo): bool
+    +listarPerfis(): QVector<DatabaseProfile>
+  }
+  DatabaseProfileManager ..> DatabaseProfile : cria/retorna
+  DatabaseProfileManager ..> DatabaseManager : reaproveita schema
+
+  class MergeOilPreview <<struct>> {
+    +id: int
+    +name: QString
+    +country: QString
+    +basin: QString
+    +formation: QString
+    +type: QString
+    +status: QString
+  }
+
+  class MergeResult <<struct>> {
+    +mergedCount: int
+    +renamed: QMap<QString,QString>
+  }
+
+  class MergeService {
+    -lastError: QString
+    --
+    +previewOils(caminhoExterno): QVector<MergeOilPreview>
+    +mergeOils(caminhoExterno, idsEscolhidos): MergeResult
+  }
+  MergeService ..> MergeOilPreview : cria/retorna
+  MergeService ..> MergeResult : cria/retorna
+  MergeService ..> DatabaseManager : usa (banco atual)
+}
+
+package "Análise" {
+  class ComparisonService {
+    +compareOils(o1, o2): ComparisonResult
+    +findSimilarOils(base, limit): QVector<shared_ptr<Oil>>
+    +calculateSimilarityScore(o1, o2): double
+    +calculatePropertyDifferences(o1, o2): QMap
+  }
+  class ComparisonResult <<struct>> {
+    +similarity: double
+    +differences: QMap<QString,double>
+    +classification: QString
+  }
+  ComparisonService ..> ComparisonResult : cria
+  ComparisonService ..> OilService : usa
+
+  class StatisticsService {
+    +calculateAPIGravityStats(oils): StatisticsData
+    +calculateDepthStats(oils): StatisticsData
+    +getCountryDistribution(oils): QMap
+    +getTypeDistribution(oils): QMap
+    +getStatusDistribution(oils): QMap
+    +generateStatisticalReport(oils): QJsonObject
+  }
+  class StatisticsData <<struct>> {
+    +mean: double
+    +stdDev: double
+    +min: double
+    +max: double
+    +count: int
+  }
+  StatisticsService ..> StatisticsData : cria
+
+  class ClassificationService {
+    +getAvailableCategories(): QVector<QString>
+    +suggestCategory(oil): QString
+    +classifyOil(id, category, notes): bool
+    +getClassification(id): ClassificationResult
+  }
+  class ClassificationResult <<struct>> {
+    +category: QString
+    +notes: QString
+    +classifiedAt: QDateTime
+  }
+  ClassificationService ..> ClassificationResult : cria
+
+  class CorrelationService {
+    +findCorrelatedOils(baseOilId, biomarcadores, base, topN): QVector<CorrelationResult>
+    +calculateRSD(valores): double
+    +valuesForOil(oilId, biomarcadores, base): QMap<QString,double>
+  }
+  class CorrelationResult <<struct>> {
+    +oilId: int
+    +averageRSD: double
+    +perBiomarkerRSD: QMap<QString,double>
+    +perBiomarkerValue: QMap<QString,double>
+    +excludedBiomarkers: QVector<QString>
+  }
+  CorrelationService ..> CorrelationResult : cria
+
+  class PcaService {
+    --
+    +commonRatios(oilIds): QVector<QString>
+    +computePca(oilIds, preferredRatios): optional<PcaResult>
+  }
+  class PcaResult <<struct>> {
+    +oilIds: QVector<int>
+    +usedRatios: QVector<QString>
+    +scores: QVector<QVector<double>>
+    +explainedVarianceRatio: QVector<double>
+  }
+  PcaService ..> PcaResult : cria
+  PcaService ..> GeochemistryService : usa
+
+  enum LinkageMethod {
+    WardD2
+    Average
+    Complete
+    Single
+  }
+  class HierarchicalClusterService {
+    --
+    +commonRatios(oilIds): QVector<QString>
+    +computeClusters(oilIds, preferredRatios, method): optional<HierarchicalClusterResult>
+    +{static} cutTree(result, k): QVector<int>
+    +{static} findClosestPair(dist, active, bestA, bestB, bestDist): bool
+  }
+  HierarchicalClusterService ..> LinkageMethod : usa
+  class HierarchicalClusterResult <<struct>> {
+    +oilIds: QVector<int>
+    +usedRatios: QVector<QString>
+    +merges: QVector<ClusterMerge>
+  }
+  class ClusterMerge <<struct>> {
+    +left: int
+    +right: int
+    +height: double
+  }
+  HierarchicalClusterService ..> HierarchicalClusterResult : cria
+  HierarchicalClusterResult "1" -- "*" ClusterMerge : possui
+  HierarchicalClusterService ..> GeochemistryService : usa
+}
+
+package "Integração automática" {
+  class ChemStationReader {
+    --
+    +{static} read(pastaD): optional<Chromatogram>
+    +{static} readMetadata(pastaD): optional<ChromatogramRun>
+    +{static} yearFromFileName(arquivo): int
+    +{static} fractionFromName(amostra, metodo): QString
+  }
+  class Chromatogram <<struct>> {
+    +isFid: bool
+    +sampleName: QString
+    +method: QString
+    +fraction: QString
+    +time: QVector<double>
+    +channels: QMap<int, QVector<double>>
+  }
+  class ChromatogramRun <<struct>> {
+    +id: int
+    +oilId: int
+    +technique: QString
+    +fraction: QString
+    +fileName: QString
+    +sampleName: QString
+    +operatorName: QString
+    +acquiredAt: QDateTime
+    +analysisYear: int
+    +method: QString
+    +baselineDrift: optional<double>
+    +isSelected: bool
+    +trace: QByteArray
+  }
+  class FidPeakIntegrator {
+    --
+    +{static} integrate(cromatograma): IntegrationResult
+    +{static} baselineDrift(cromatograma): double
+  }
+  class MsPeakIntegrator {
+    --
+    +{static} integrate(cromatograma): IntegrationResult
+    -{static} checkAlkaneOrder(compostos, picos, avisos)
+  }
+  class IntegratedCompound <<struct>> {
+    +name: QString
+    +storedName: QString
+    +family: QString
+    +status: Quantified|NotDetected|NotIdentified
+    +peak: PeakFit
+  }
+  class ProfileReference {
+    --
+    +{static} msCompounds(fracao): QVector<MsReferenceCompound>
+    +{static} fidPeaks(): QVector<FidReferencePeak>
+  }
+  class BiomarkerRatioCatalog {
+    --
+    +{static} ratios(): QVector<BiomarkerRatio>
+    +{static} find(nome): BiomarkerRatio*
+    +{static} oilTypePurpose(): QString
+    +{static} estimateSuffix(): QString
+  }
+  class SampleNameNormalizer {
+    --
+    +{static} code(nomeNoEquipamento): QString
+    +{static} suggestedType(codigo): QString
+  }
+  class BatchImportWorker {
+    --
+    +run()
+    +cancel()
+    +report(): ImportReport
+    +progress(feito, total, rotulo)  {signal}
+    +finished()  {signal}
+  }
+  class ProfileIntegrationService {
+    -lastError: QString
+    --
+    +persist(relatorio, resumo, progresso): bool
+    +recalculateRatios(oilId): int
+    +refinedSignature(oilId): QString
+    -flagRefined(oilId, criada, resumo)
+    +getRuns(oilId): QVector<ChromatogramRun>
+    +selectedChromatogram(oilId, tecnica, fracao): optional<Chromatogram>
+    +operatorsByOil(): QHash<int, QStringList>
+    +availableOperators(): QStringList
+  }
+  class ChromatogramRunRepository {
+    --
+    +saveRun(run): bool
+    +getRunsByOil(oilId, comSinal): QVector<ChromatogramRun>
+    +clearSelection(oilId, tecnica, fracao): bool
+  }
+  class SampleGroup <<struct>> {
+    +id: int
+    +name: QString
+    +color: QString
+    +isReference: bool
+    +oilIds: QVector<int>
+  }
+  class SampleGroupService {
+    --
+    +getGroups(): QVector<SampleGroup>
+    +saveGroup(grupo): bool
+    +addPhoto(oilId, caminho, legenda): bool
+    +getPhotos(oilId): QVector<OilPhoto>
+  }
+  class SampleGroupRepository
+  BatchImportWorker ..> ChemStationReader : usa
+  BatchImportWorker ..> FidPeakIntegrator : usa
+  BatchImportWorker ..> MsPeakIntegrator : usa
+  BatchImportWorker ..> SampleNameNormalizer : usa
+  FidPeakIntegrator ..> ProfileReference : usa
+  MsPeakIntegrator ..> ProfileReference : usa
+  FidPeakIntegrator ..> IntegratedCompound : cria
+  MsPeakIntegrator ..> IntegratedCompound : cria
+  ProfileIntegrationService ..> BiomarkerRatioCatalog : usa
+  ProfileIntegrationService ..> ChromatogramRunRepository : usa
+  ProfileIntegrationService ..> GeochemistryRepository : usa
+  ProfileIntegrationService ..> OilService : usa
+  ChromatogramRunRepository ..> ChromatogramRun : persiste
+  SampleGroupService ..> SampleGroupRepository : usa
+  SampleGroupRepository ..> SampleGroup : persiste
+  class ReferenceOil <<struct>> {
+    +page: int
+    +country: QString
+    +basin: QString
+    +field: QString
+    +sourceRock: QString
+    +ratios: QHash<QString, double>
+    +name(): QString
+  }
+  class ReferenceLibrary {
+    --
+    +{static} oils(): QVector<ReferenceOil>
+    +{static} citation(): QString
+    +{static} comparableRatios(): QStringList
+  }
+  class ReferenceLibraryService {
+    --
+    +install(): LibraryInstallSummary
+    +{static} isLibraryOil(nome): bool
+  }
+  class OriginSearchService {
+    --
+    +search(oilId, referencias, minRazoes): OriginSearchResult
+    +{static} similarityRatios(): QStringList
+  }
+  ReferenceLibrary ..> ReferenceOil : cria
+  ReferenceLibraryService ..> ReferenceLibrary : usa
+  ReferenceLibraryService ..> OilService : usa
+  ReferenceLibraryService ..> GeochemistryService : usa
+  OriginSearchService ..> OilService : usa
+  OriginSearchService ..> GeochemistryService : usa
+  OriginSearchService ..> BiomarkerRatioCatalog : usa
+}
+
+package "Relatório" {
+  class ExportService {
+    -lastError: QString
+    --
+    +exportOilsToCSV(oils, path): bool
+    +exportOilsToPDF(oils, path): bool
+    +exportOilsToJSON(oils, path): bool
+    +exportComparisonReport(o1, o2, path): bool
+    +exportStatisticalReport(oils, path): bool
+    +formatOilAsText(oil): QString
+  }
+}
+
+package "Interface" {
+  ' Excecao pontual: uml/classes.puml normalmente so cobre
+  ' dominio/persistencia/negocio, nao a camada de interface (ver
+  ' comentarios no restante do codigo) - MapView/StaticMapView/
+  ' WebMapView/MapWidget entraram aqui a pedido explicito, Fase 6.
+  interface MapView {
+    +plotOils(oils): void
+    +highlightOil(oilId): void
+  }
+
+  class StaticMapView {
+    +plotOils(oils): void
+    +highlightOil(oilId): void
+    +oilClicked(oilId)  {signal}
+  }
+
+  class WebMapView {
+    +plotOils(oils): void
+    +highlightOil(oilId): void
+    +oilClicked(oilId)  {signal}
+  }
+
+  class MapWidget {
+    +refresh(): void
+  }
+
+  StaticMapView ..|> MapView
+  WebMapView ..|> MapView
+  MapWidget ..> StaticMapView : cria/usa
+  MapWidget ..> WebMapView : cria/usa (so com HAVE_WEBENGINE)
+}
+
+OilService ..> OilRepository : usa
+OilService ..> OilFilter : usa
+OilRepository ..> DatabaseManager : usa
+OilRepository ..> Oil : cria/retorna
+GeochemistryService ..> GeochemistryRepository : usa
+GeochemistryService ..> OilService : usa
+GeochemistryService ..> CompoundMeasurement : cria
+GeochemistryService ..> OilRatio : cria
+GeochemistryRepository ..> DatabaseManager : usa
+ClassificationRepository ..> DatabaseManager : usa
+ClassificationService ..> ClassificationRepository : usa
+CorrelationService ..> GeochemistryService : usa
+CorrelationService ..> OilService : usa
+Oil "1" -- "*" CompoundMeasurement : possui
+Oil "1" -- "*" OilRatio : possui
+Oil "1" -- "0..1" ClassificationResult : possui
+ComparisonService ..> Oil : usa
+StatisticsService ..> Oil : usa
+ClassificationService ..> Oil : usa
+ExportService ..> Oil : usa
+ExportService ..> ComparisonService : usa
+ExportService ..> StatisticsService : usa
+MapWidget ..> OilService : usa
+StaticMapView ..> Oil : usa
+WebMapView ..> Oil : usa
+
+@enduml

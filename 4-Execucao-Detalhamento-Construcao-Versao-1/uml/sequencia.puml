@@ -1,0 +1,25 @@
+@startuml
+skinparam backgroundColor white
+actor Usuário as user
+participant "widget:\nGeochemistryTableWidget" as widget
+participant "service:\nGeochemistryService" as service
+participant "repo:\nGeochemistryRepository" as repo
+participant "db:\nDatabaseManager" as db
+
+user -> widget : Ctrl+V (colar dados do Excel)
+widget -> widget : lê texto da área\nde transferência
+widget -> service : importFromClipboard(oilId, origem, texto)
+loop para cada linha colada
+  service -> service : parse da linha\n(composto, área)\n[trata vírgula decimal]
+  alt linha válida
+    service -> repo : saveCompound(measurement)
+    repo -> db : getDatabase()
+    repo -> repo : executa INSERT
+    repo --> service : true
+  else linha inválida
+    service -> service : registra erro,\nignora linha
+  end
+end
+service --> widget : nº de linhas importadas
+widget --> user : atualiza tabela\ne exibe resumo
+@enduml

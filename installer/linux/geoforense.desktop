@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=GeoForense
+Comment=Geoquimica forense do petroleo (LENEP/UENF)
+Exec=BDLGQF
+Icon=geoforense
+Categories=Science;
+Terminal=false
+StartupWMClass=BDLGQF

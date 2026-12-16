@@ -1,0 +1,367 @@
+name: Build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Qt6 and build tools
+        # qt6-tools-dev traz o Qt6LinguistToolsConfig.cmake (o que
+        # find_package(Qt6 ... LinguistTools) procura, CMakeLists.txt da
+        # Fase 11); qt6-tools-dev-tools traz lprodump (referenciado como
+        # IMPORTED_LOCATION alvo por aquele .cmake - sem ele o find_package
+        # passa mas falha logo depois, "arquivo nao existe", descoberto
+        # rodando de verdade contra jammy/22.04 no job package-linux
+        # abaixo, onde esse pacote NAO e dependencia transitiva de
+        # qt6-tools-dev como e' em noble/24.04); qt6-l10n-tools traz os
+        # binarios de verdade (lrelease/lupdate) que os alvos gerados por
+        # qt_add_translations() chamam no Build. Todos os 3 confirmados via
+        # packages.ubuntu.com pro release exato deste runner (noble/24.04)
+        # antes de assumir nome, mesmo cuidado ja registrado pro
+        # qt6-svg-dev/qt6-charts-dev.
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qt6-base-dev qt6-base-dev-tools libqt6sql6-sqlite qt6-charts-dev qt6-svg-dev qt6-tools-dev qt6-tools-dev-tools qt6-l10n-tools cmake build-essential libeigen3-dev
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        # -j SEM numero = paralelismo ilimitado (make tenta compilar TODOS
+        # os alvos prontos de uma vez, nao so um por core) - com o projeto
+        # tendo crescido bastante nesta sessao (varias classes novas
+        # exigindo MOC), build-linux morreu com SIGTERM (exit 143) em
+        # mocs_compilation.cpp.o, provavelmente OOM kill do runner por
+        # excesso de processos g++/moc simultaneos. -j$(nproc) limita ao
+        # numero real de cores disponiveis - ainda paralelo, sem
+        # paralelismo descontrolado.
+        run: cmake --build build --config Release -j$(nproc)
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
+        env:
+          QT_QPA_PLATFORM: offscreen
+
+  # Empacotamento Linux (Fase 7 - AppImage + .deb autocontidos), job
+  # separado de build-linux de proposito e fixado numa versao explicita de
+  # Ubuntu (nao ubuntu-latest) - ubuntu-latest muda de resolução ao longo
+  # do tempo (era 24.04 quando este job foi escrito) e sempre aponta pra
+  # versao mais nova disponivel, que tende a ter glibc mais nova que
+  # qualquer maquina-alvo razoavel. glibc e' compativel pra frente (um
+  # binario linkado contra uma versao roda em qualquer sistema com glibc
+  # igual ou mais nova), entao compilar numa base mais antiga e' o que
+  # deixa o pacote rodavel no maior numero de sistemas - nao o contrario.
+  #
+  # ubuntu-22.04 (jammy, glibc 2.35) escolhido depois de confirmar via apt
+  # que os pacotes Qt6 necessarios existem la (nomes diferentes dos usados
+  # em build-linux/ubuntu-latest: libqt6charts6-dev/libqt6svg6-dev em vez
+  # de qt6-charts-dev/qt6-svg-dev - esses ultimos so existem a partir do
+  # Ubuntu 24.04) e que o projeto compila de verdade contra a versao 6.2.4
+  # que o jammy fornece. Testado numa sessao anterior: o binario resultante
+  # so exige ate GLIBC_2.35, dentro do que qualquer Ubuntu 22.04+ ja tem.
+  package-linux:
+    needs: build-linux
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      # Confirma a versao real do runner no log em vez de assumir - já nos
+      # pegou de surpresa uma vez (ubuntu-latest silenciosamente virou uma
+      # versao mais nova de Ubuntu entre sessoes).
+      - name: Confirm runner Ubuntu version
+        run: cat /etc/os-release
+
+      - name: Install Qt6, build tools and OpenGL dev headers
+        # qt6-tools-dev/qt6-tools-dev-tools/qt6-l10n-tools: mesmo motivo do
+        # build-linux acima. Foi rodando de verdade contra ESTE job
+        # (jammy/22.04) que apareceu a falha real: qt6-tools-dev-tools nao
+        # e' dependencia transitiva de qt6-tools-dev aqui (e' em
+        # noble/24.04, por isso build-linux passou so com os 2 pacotes) -
+        # sem ele, find_package(Qt6 ... LinguistTools) passa mas
+        # Qt6LinguistToolsTargets.cmake falha logo depois procurando
+        # lprodump, que so existe dentro de qt6-tools-dev-tools. Mesmo nome
+        # de pacote em jammy e noble, mas checado (e agora listado
+        # explicito, sem depender de dependencia transitiva) separado
+        # porque este job roda numa base Ubuntu diferente.
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qt6-base-dev qt6-base-dev-tools libqt6sql6-sqlite libqt6charts6-dev libqt6svg6-dev libgl1-mesa-dev libglx-dev libopengl-dev qt6-tools-dev qt6-tools-dev-tools qt6-l10n-tools cmake build-essential libfuse2 file libeigen3-dev
+
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        # -j SEM numero = paralelismo ilimitado (make tenta compilar TODOS
+        # os alvos prontos de uma vez, nao so um por core) - com o projeto
+        # tendo crescido bastante nesta sessao (varias classes novas
+        # exigindo MOC), build-linux morreu com SIGTERM (exit 143) em
+        # mocs_compilation.cpp.o, provavelmente OOM kill do runner por
+        # excesso de processos g++/moc simultaneos. -j$(nproc) limita ao
+        # numero real de cores disponiveis - ainda paralelo, sem
+        # paralelismo descontrolado.
+        run: cmake --build build --config Release -j$(nproc)
+
+      - name: Extract version from CMakeLists.txt
+        id: version
+        run: |
+          VERSION=$(grep -oP 'project\(BDLGQF VERSION \K[0-9.]+' CMakeLists.txt)
+          echo "Versao extraida: $VERSION"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      # Baixa os binarios oficiais do linuxdeploy (nao versionados no
+      # repositorio - baixados a cada run, igual o Inno Setup no job
+      # Windows nao e' versionado).
+      - name: Download linuxdeploy tools
+        run: |
+          mkdir -p /tmp/linuxdeploy
+          curl -L -o /tmp/linuxdeploy/linuxdeploy-x86_64.AppImage https://github.com/linuxdeploy/linuxdeploy/releases/download/continuous/linuxdeploy-x86_64.AppImage
+          curl -L -o /tmp/linuxdeploy/linuxdeploy-plugin-qt-x86_64.AppImage https://github.com/linuxdeploy/linuxdeploy-plugin-qt/releases/download/continuous/linuxdeploy-plugin-qt-x86_64.AppImage
+          chmod +x /tmp/linuxdeploy/linuxdeploy-x86_64.AppImage /tmp/linuxdeploy/linuxdeploy-plugin-qt-x86_64.AppImage
+
+      # AppDir com .desktop/icone versionados em installer/linux/, mais Qt6
+      # (Charts/Sql/Svg) e plugins (platforms/sqldrivers/etc.) resolvidos
+      # automaticamente pelo plugin qt. QtWebEngine nao esta instalado
+      # neste job (mesmo escopo do build-linux atual - so qt6-charts-dev/
+      # qt6-svg-dev, sem WebEngine), entao o AppImage/.deb resultantes tem
+      # so o StaticMapView (mapa offline), igual o build de teste atual.
+      - name: Build AppImage
+        run: |
+          export QMAKE=/usr/bin/qmake6
+          mkdir -p /tmp/AppDir
+          /tmp/linuxdeploy/linuxdeploy-x86_64.AppImage \
+            --appdir=/tmp/AppDir \
+            --executable=build/bdlgqf-build/BDLGQF \
+            --desktop-file=installer/linux/geoforense.desktop \
+            --icon-file=installer/icone/geoforense.png \
+            --plugin qt
+          /tmp/linuxdeploy/linuxdeploy-x86_64.AppImage --appdir=/tmp/AppDir --output appimage
+          mv GeoForense-x86_64.AppImage "GeoForense-${{ steps.version.outputs.version }}-x86_64.AppImage"
+
+      # .deb via CPack (config em CMakeLists.txt da raiz) - BundleQtDeps.cmake
+      # roda ldd no binario ja instalado pra achar as bibliotecas de
+      # verdade, sem lista chutada.
+      - name: Build .deb
+        run: |
+          cd build
+          cpack -G DEB
+          mv geoforense-*.deb ..
+
+      - name: Verify both packages were produced
+        run: |
+          ls -la "GeoForense-${{ steps.version.outputs.version }}-x86_64.AppImage" geoforense-*.deb
+          file "GeoForense-${{ steps.version.outputs.version }}-x86_64.AppImage"
+
+      # Teste real num container limpo (docker ja vem nos runners hospedados
+      # do GitHub) - mesma metodologia usada manualmente numa sessao
+      # anterior: confirma no log de verdade (nao no codigo de saida) que o
+      # .deb nao puxa nenhum pacote Qt6 do sistema, que todo .so/plugin do
+      # pacote resolve via ldd, e que o binario abre de verdade com xvfb.
+      - name: Test .deb in a clean Ubuntu 24.04 container
+        run: |
+          docker run --rm -v "$PWD:/pkg" ubuntu:24.04 bash -c '
+            set -e
+            echo "=== pacotes qt6 ANTES da instalacao ==="
+            dpkg -l | grep -i qt6 || echo "nenhum"
+
+            apt-get update -qq
+            DEB=$(ls /pkg/geoforense-*.deb)
+            apt-get install -y "$DEB"
+
+            echo "=== pacotes qt6 DEPOIS da instalacao (deve continuar sem nenhum) ==="
+            dpkg -l | grep -i qt6 || echo "nenhum pacote qt6 foi puxado - autocontido confirmado"
+
+            apt-get install -y -qq xvfb libgl1-mesa-dri > /dev/null
+
+            echo "=== ldd exaustivo em cada .so/plugin/binario do pacote ==="
+            # LD_LIBRARY_PATH precisa apontar pro lib/ embutido, igual o
+            # wrapper /usr/bin/geoforense faz em producao - as
+            # bibliotecas nao tem rpath pra $ORIGIN (BundleQtDeps.cmake nao
+            # mexe em rpath de proposito, ver comentario la), entao sem
+            # isso o ldd reporta "not found" pra tudo que so existe dentro
+            # do proprio pacote, mesmo com tudo certo.
+            export LD_LIBRARY_PATH=/opt/geoforense/lib
+            FAIL=0
+            for f in $(find /opt/geoforense/lib -name "*.so*" -type f) $(find /opt/geoforense/plugins -name "*.so") /opt/geoforense/bin/BDLGQF; do
+              OUT=$(ldd "$f" 2>&1 | grep -i "not found" || true)
+              if [ -n "$OUT" ]; then
+                echo "FALHA em $f:"
+                echo "$OUT"
+                FAIL=1
+              fi
+            done
+            if [ "$FAIL" = "1" ]; then
+              echo "ERRO: pelo menos um .so/plugin tem dependencia faltando - ver acima"
+              exit 1
+            fi
+            echo "OK: zero dependencia faltando em todo o pacote"
+
+            echo "=== rodando o binario de verdade com display virtual (xvfb) ==="
+            xvfb-run -a timeout 12 geoforense > /tmp/app_stdout.log 2> /tmp/app_stderr.log &
+            APP_PID=$!
+            sleep 7
+            if kill -0 "$APP_PID" 2>/dev/null; then
+              echo "OK: processo ainda ativo apos 7s (nao crashou)"
+            else
+              echo "ERRO: processo terminou antes do esperado"
+              echo "--- stdout ---"; cat /tmp/app_stdout.log
+              echo "--- stderr ---"; cat /tmp/app_stderr.log
+              exit 1
+            fi
+            kill "$APP_PID" 2>/dev/null || true
+          '
+
+      - name: Upload AppImage artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: GeoForense-Linux-AppImage
+          path: GeoForense-*.AppImage
+          # 14 dias: instaladores de ~35 MB por push encheram a cota de
+          # artefatos do GitHub (71 guardados em out/2026, upload falhou).
+          retention-days: 14
+
+      - name: Upload .deb artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: GeoForense-Linux-deb
+          path: geoforense-*.deb
+          # 14 dias: instaladores de ~35 MB por push encheram a cota de
+          # artefatos do GitHub (71 guardados em out/2026, upload falhou).
+          retention-days: 14
+
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Qt6
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.7.3'
+          arch: 'win64_msvc2019_64'
+          modules: 'qtcharts'
+      - name: Setup MSVC dev environment
+        uses: ilammy/msvc-dev-cmd@v1
+      - name: Install Ninja
+        uses: seanmiddleditch/gha-setup-ninja@master
+
+      # Eigen3 (header-only, PcaService - Fase 10) - windows-latest nao tem
+      # um pacote de sistema equivalente ao libeigen3-dev do Linux pronto
+      # no runner. Como e' so headers (sem biblioteca pra compilar/linkar),
+      # basta baixar o tarball oficial da mesma versao instalada nos jobs
+      # Linux (3.4.0) e apontar EIGEN3_INCLUDE_DIR pra pasta extraida -
+      # ver fallback em src/CMakeLists.txt (usado tambem em desenvolvimento
+      # local sem apt/sudo).
+      - name: Download Eigen3 (header-only)
+        shell: pwsh
+        run: |
+          Invoke-WebRequest -Uri "https://gitlab.com/libeigen/eigen/-/archive/3.4.0/eigen-3.4.0.zip" -OutFile "eigen.zip"
+          Expand-Archive -Path "eigen.zip" -DestinationPath "."
+
+      - name: Configure
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DEIGEN3_INCLUDE_DIR="${{ github.workspace }}\eigen-3.4.0"
+      - name: Build
+        run: cmake --build build
+
+      # Empacotamento (Fase 7) - gera o instalador Windows como artefato
+      # da CI. windows-latest normalmente já vem com o Inno Setup
+      # pré-instalado em C:\Program Files (x86)\Inno Setup 6\ISCC.exe;
+      # este passo confirma isso antes de assumir, e só instala via
+      # choco se realmente não estiver lá.
+      - name: Verify Inno Setup is available
+        shell: pwsh
+        run: |
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (Test-Path $iscc) {
+            Write-Host "Inno Setup ja disponivel em $iscc"
+          } else {
+            Write-Host "Inno Setup nao encontrado em $iscc - instalando via choco"
+            choco install innosetup -y
+          }
+
+      # windeployqt varre as dependencias reais do BDLGQF.exe (Core/Gui/
+      # Widgets/Sql/Charts/Svg, plugin de plataforma qwindows.dll, plugin
+      # sqldrivers/qsqlite.dll etc.) e copia tudo junto - --compiler-runtime
+      # também traz as DLLs do runtime do MSVC, pra instalar numa máquina
+      # sem o redistributable. HAVE_WEBENGINE não está ativo neste job (o
+      # módulo qtwebengine não é instalado no passo "Install Qt6" acima -
+      # só qtcharts), então não há WebEngine pra empacotar aqui.
+      - name: Deploy Qt dependencies (windeployqt)
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist\GeoForense | Out-Null
+          Copy-Item build\bdlgqf-build\BDLGQF.exe dist\GeoForense\
+          windeployqt.exe --release --compiler-runtime dist\GeoForense\BDLGQF.exe
+
+      # Confirma de verdade (nao so pela ausencia de erro do windeployqt)
+      # que o Visual C++ Runtime foi trazido - --compiler-runtime e' o
+      # que faz o instalador funcionar numa maquina limpa, sem Visual
+      # Studio/redistributable instalado, entao vale conferir no log em
+      # vez de so assumir. Lista o conteudo de dist\GeoForense\ e
+      # falha explicitamente se nada relacionado ao VC++ Runtime aparecer.
+      #
+      # Descoberta rodando isso pela primeira vez: com esta versao do Qt/
+      # MSVC, --compiler-runtime NAO copia vcruntime140.dll/msvcp140.dll
+      # soltas - ele traz o instalador oficial vc_redist.x64.exe inteiro
+      # (~18 MB), forma atualmente recomendada pela Microsoft de
+      # distribuir esse runtime (copiar as DLLs soltas pra dentro do app
+      # e' desencorajado pelos termos de redistribuicao). O script .iss
+      # roda esse vc_redist.x64.exe silenciosamente durante a instalacao
+      # (ver [Run] em installer/windows/GeoForense.iss) em vez de so
+      # copiar as DLLs. Este passo aceita qualquer uma das duas formas.
+      - name: Verify Qt and VC++ runtime DLLs were deployed
+        shell: pwsh
+        run: |
+          Write-Host "=== Conteudo de dist\GeoForense\ (raiz) ==="
+          Get-ChildItem dist\GeoForense | Format-Table Name, Length -AutoSize | Out-String -Width 200 | Write-Host
+
+          Write-Host "=== Subpastas de plugins ==="
+          Get-ChildItem dist\GeoForense -Recurse -Directory | ForEach-Object { Write-Host $_.FullName }
+
+          Write-Host "=== Todos os arquivos (recursivo) ==="
+          Get-ChildItem dist\GeoForense -Recurse -File | ForEach-Object { Write-Host "$($_.FullName)  ($($_.Length) bytes)" }
+
+          $looseDlls = @("vcruntime140.dll", "msvcp140.dll")
+          $foundLooseDll = $false
+          foreach ($dll in $looseDlls) {
+            $found = Get-ChildItem dist\GeoForense -Filter $dll -Recurse -ErrorAction SilentlyContinue
+            if ($found) {
+              Write-Host "OK: $dll encontrado (solta) em $($found.FullName)"
+              $foundLooseDll = $true
+            } else {
+              Write-Host "$dll nao encontrado como DLL solta"
+            }
+          }
+
+          $vcRedist = Get-ChildItem dist\GeoForense -Filter "vc_redist*.exe" -Recurse -ErrorAction SilentlyContinue
+          if ($vcRedist) {
+            $sizeMb = [math]::Round($vcRedist.Length / 1MB, 1)
+            Write-Host "OK: instalador do VC++ Redistributable encontrado em $($vcRedist.FullName) ($sizeMb MB)"
+          }
+
+          if (-not $foundLooseDll -and -not $vcRedist) {
+            Write-Error "Nem DLLs soltas do VC++ Runtime (vcruntime140.dll/msvcp140.dll) nem um instalador vc_redist*.exe foram encontrados em dist\GeoForense\ - windeployqt --compiler-runtime nao trouxe o runtime esperado de nenhuma forma."
+            exit 1
+          }
+
+      # AppVersion do instalador vem do project(BDLGQF VERSION ...) do
+      # CMakeLists.txt da raiz - se um dia a versão mudar lá, o instalador
+      # acompanha sem precisar editar o .iss.
+      - name: Build Windows installer (Inno Setup)
+        shell: pwsh
+        run: |
+          $versionLine = Select-String -Path 'CMakeLists.txt' -Pattern 'project\(BDLGQF VERSION ([0-9.]+)'
+          $version = $versionLine.Matches[0].Groups[1].Value
+          Write-Host "Versao extraida do CMakeLists.txt: $version"
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "/DMyAppVersion=$version" installer\windows\GeoForense.iss
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+      - name: Upload Windows installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: GeoForense-Windows-Installer
+          path: dist\installer\*.exe
+          # 14 dias: instaladores de ~35 MB por push encheram a cota de
+          # artefatos do GitHub (71 guardados em out/2026, upload falhou).
+          retention-days: 14

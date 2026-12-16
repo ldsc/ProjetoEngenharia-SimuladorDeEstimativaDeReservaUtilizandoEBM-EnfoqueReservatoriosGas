@@ -1,0 +1,27 @@
+@startuml
+skinparam backgroundColor white
+interface MapView {
+  +plotOils(oils): void
+  +highlightOil(oilId): void
+}
+class StaticMapView {
+  -baseImage: QPixmap
+  +plotOils(oils): void
+  +highlightOil(oilId): void
+}
+class WebMapView {
+  -webView: QWebEngineView
+  +plotOils(oils): void
+  +highlightOil(oilId): void
+}
+StaticMapView ..|> MapView
+WebMapView ..|> MapView
+
+class GeochemistryTableWidget {
+  -oilId: int
+  -source: QString
+  --
+  +pasteFromClipboard(): void
+}
+GeochemistryTableWidget ..> GeochemistryService : usa
+@enduml

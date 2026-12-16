@@ -1,0 +1,73 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam backgroundColor white
+skinparam dpi 200
+
+actor "Usuário\n(Pesquisador/Aluno)" as user
+
+rectangle "BDLGQF" {
+  package "Gerenciamento de Amostras" {
+    usecase "Cadastrar Amostra\nde Óleo" as UC1
+    usecase "Consultar/Listar\nAmostras" as UC4
+    usecase "Pesquisar Amostras\ncom Filtros" as UC5
+    usecase "Editar Amostra\nde Óleo" as UC2
+    usecase "Excluir Amostra\nde Óleo" as UC3
+    usecase "Registrar Perfil\nGeoquímico" as UC13
+    usecase "Importar Pasta de\nCromatogramas" as UC15
+    usecase "Gerenciar Grupos\nde Amostras" as UC18
+  }
+  package "Análise" {
+    usecase "Comparar Amostras\nde Óleo" as UC6
+    usecase "Visualizar Análise\nEstatística" as UC7
+    usecase "Classificar Amostra\nde Óleo" as UC8
+    usecase "Visualizar Mapa\nde Origens" as UC12
+    usecase "Correlacionar Amostra\npor Biomarcadores" as UC14
+    usecase "Realizar Análise\nMultivariada" as UC16
+    usecase "Buscar Similaridade\ne Origem" as UC17
+    usecase "Visualizar Gráficos\ne Cromatogramas" as UC19
+  }
+  package "Relatórios e\nCompartilhamento" {
+    usecase "Gerar Relatório" as UC9
+    usecase "Exportar Banco\nde Dados" as UC10
+    usecase "Importar Banco\nde Dados" as UC11
+    usecase "Mesclar Banco\nExterno" as UC20
+  }
+}
+
+user --> UC1
+user --> UC2
+user --> UC3
+user --> UC4
+user --> UC5
+user --> UC6
+user --> UC7
+user --> UC8
+user --> UC9
+user --> UC10
+user --> UC11
+user --> UC12
+user --> UC13
+user --> UC14
+user --> UC15
+user --> UC16
+user --> UC17
+user --> UC18
+user --> UC19
+user --> UC20
+
+UC2 ..> UC4 : <<include>>
+UC3 ..> UC4 : <<include>>
+UC6 ..> UC4 : <<include>>
+UC8 ..> UC4 : <<include>>
+UC9 ..> UC4 : <<include>>
+UC12 ..> UC4 : <<include>>
+UC13 ..> UC4 : <<include>>
+UC14 ..> UC4 : <<include>>
+UC16 ..> UC4 : <<include>>
+UC17 ..> UC4 : <<include>>
+UC18 ..> UC4 : <<include>>
+UC19 ..> UC4 : <<include>>
+UC5 ..> UC4 : <<extend>>
+
+@enduml

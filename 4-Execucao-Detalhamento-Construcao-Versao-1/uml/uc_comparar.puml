@@ -1,0 +1,18 @@
+@startuml
+left to right direction
+skinparam backgroundColor white
+actor "Usuário" as user
+
+rectangle "BDLGQF" {
+  usecase "Comparar Amostras\nde Óleo" as UC6
+  usecase "Selecionar Duas ou\nMais Amostras" as UC6a
+  usecase "Calcular\nSimilaridade" as UC6b
+  usecase "Exibir Diferenças\nde Propriedades" as UC6c
+}
+
+user --> UC6
+UC6 ..> UC6a : <<include>>
+UC6 ..> UC6b : <<include>>
+UC6 ..> UC6c : <<include>>
+
+@enduml

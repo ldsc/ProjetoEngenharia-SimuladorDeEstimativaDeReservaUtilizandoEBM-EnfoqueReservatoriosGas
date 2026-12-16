@@ -1,0 +1,18 @@
+@startuml
+left to right direction
+skinparam backgroundColor white
+actor "Usuário" as user
+
+rectangle "BDLGQF" {
+  usecase "Classificar Amostra\nde Óleo" as UC8
+  usecase "Selecionar\nAmostra" as UC8a
+  usecase "Definir Critério de\nClassificação" as UC8b
+  usecase "Registrar\nClassificação" as UC8c
+}
+
+user --> UC8
+UC8 ..> UC8a : <<include>>
+UC8 ..> UC8b : <<include>>
+UC8 ..> UC8c : <<include>>
+
+@enduml

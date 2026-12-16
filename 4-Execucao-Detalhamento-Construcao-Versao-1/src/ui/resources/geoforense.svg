@@ -1,0 +1,12 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <!-- Icone do GeoForense: o simbolo do selo (cromatograma com dois picos
+       marcados em dourado) num quadrado azul-marinho, sem texto, legivel de
+       16 a 512 px em tema claro e escuro. Cores solidas (sem degrade) para
+       renderizar igual no Qt, no ImageMagick e nos instaladores. -->
+  <rect x="16" y="16" width="480" height="480" rx="96" fill="#0F4A73"/>
+  <circle cx="256" cy="256" r="190" fill="none" stroke="#C9971C" stroke-width="12"/>
+  <polyline points="112,352 148,350 158,306 168,350 182,348 194,206 206,348 220,350 230,322 240,350 250,348 262,132 274,348 288,350 300,246 312,348 326,350 336,296 346,350 360,348 370,286 380,350 400,352"
+            fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="262" cy="132" r="19" fill="#F0C14B"/>
+  <circle cx="194" cy="206" r="19" fill="#F0C14B"/>
+</svg>

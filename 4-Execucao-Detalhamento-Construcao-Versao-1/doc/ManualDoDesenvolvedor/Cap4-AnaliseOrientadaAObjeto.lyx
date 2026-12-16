@@ -1,0 +1,1598 @@
+#LyX 2.4 created this file. For more info see https://www.lyx.org/
+\lyxformat 620
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass book
+\begin_preamble
+\usepackage {graphicx}
+\usepackage {longtable}
+\usepackage {indentfirst}
+\renewenvironment{center}{\par\centering}{\par}
+\end_preamble
+\use_default_options false
+\master DocumentoMestre-GeoForense.lyx
+\maintain_unincluded_children no
+\language brazilian
+\language_package default
+\inputencoding utf8
+\fontencoding auto
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_roman_osf false
+\font_sans_osf false
+\font_typewriter_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\float_placement ph
+\paperfontsize 12
+\spacing onehalf
+\use_hyperref false
+\papersize a4
+\use_geometry true
+\use_package amsmath 1
+\use_package amssymb 1
+\use_package cancel 1
+\use_package esint 0
+\use_package mathdots 1
+\use_package mathtools 1
+\use_package mhchem 1
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 0
+\use_formatted_ref 0
+\use_minted 0
+\use_lineno 0
+\index Índice
+\shortcut idx
+\color #008000
+\end_index
+\paperwidth 210mm
+\paperheight 297mm
+\leftmargin 30mm
+\topmargin 25mm
+\rightmargin 20mm
+\bottommargin 20mm
+\secnumdepth 2
+\tocdepth 2
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle fancy
+\tablestyle default
+\tracking_changes false
+\output_changes false
+\change_bars false
+\postpone_fragile_content false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\docbook_table_output 0
+\docbook_mathml_prefix 1
+\end_header
+
+\begin_body
+
+\begin_layout Chapter
+AOO (Análise Orientada a Objeto)
+\end_layout
+
+\begin_layout Section
+Diagrama de classes
+\end_layout
+
+\begin_layout Standard
+Apresenta-se a seguir o diagrama de classes do sistema GeoForense, organizado segundo os pacotes definidos no Capítulo 3. O pacote Óleo contém a entidade de domínio e o serviço responsável por seu ciclo de vida; o pacote Persistência contém as classes de acesso ao banco de dados; o pacote Análise contém os serviços de comparação, estatística e classificação; e o pacote Relatório contém o serviço de exportação.
+\end_layout
+
+\begin_layout Standard
+Em relação à classificação, optou-se por um serviço de apoio à decisão (ClassificationService), que sugere uma categoria inicial a partir do grau API da amostra, mas cuja classificação final é sempre definida e registrada pelo próprio usuário — não havendo, nesta versão do sistema, classificação automática por aprendizado de máquina.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename imagens/diagrama_classes.png
+	height 80theight%
+	keepAspectRatio
+
+\end_inset
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:classes"
+
+\end_inset
+
+Diagrama de classes
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Dicionário de classes
+\end_layout
+
+\begin_layout Standard
+Descreve-se a seguir cada classe do diagrama, com seus respectivos atributos e métodos.
+\end_layout
+
+\begin_layout Standard
+Classe Oil: representa uma amostra de óleo armazenada no banco de dados, contendo suas propriedades geológicas e físico-químicas.
+\end_layout
+
+\begin_layout Itemize
+atributo id: identificador único da amostra no banco de dados.
+\end_layout
+
+\begin_layout Itemize
+atributo name: nome ou designação da amostra de óleo.
+\end_layout
+
+\begin_layout Itemize
+atributo country: país de origem da amostra.
+\end_layout
+
+\begin_layout Itemize
+atributo basin: bacia sedimentar onde a amostra foi coletada.
+\end_layout
+
+\begin_layout Itemize
+atributo formation: formação geológica de origem da amostra.
+\end_layout
+
+\begin_layout Itemize
+atributo type: tipo da amostra — um dos valores de validTypes(): "Natural", "Derramado", "Combustível", "Rocha geradora" ou "Outro" (os três últimos desde o schema v5, para as amostras da importação em lote de cromatogramas: extrato de rocha geradora, combustível/derivado e demais).
+\end_layout
+
+\begin_layout Itemize
+atributo status: estado de conservação da amostra — um dos valores de validStatuses(): "Fresco", "Biodegradado" ou "Pendente" (amostra ainda sem classificação manual; não é oferecido no cadastro de amostra nova).
+\end_layout
+
+\begin_layout Itemize
+atributo discoveryYear: ano de descoberta da amostra.
+\end_layout
+
+\begin_layout Itemize
+atributo depth: profundidade de ocorrência da amostra, em metros (quando disponível).
+\end_layout
+
+\begin_layout Itemize
+atributo apiGravity: grau API da amostra, medida de densidade do óleo (quando disponível).
+\end_layout
+
+\begin_layout Itemize
+atributo latitude, longitude: coordenadas geográficas do local de origem da amostra, utilizadas na visualização em mapa.
+\end_layout
+
+\begin_layout Itemize
+atributo fidImage, msImage: imagens de referência dos cromatogramas de FID e de massas, armazenadas como BLOB no banco de dados (não como caminho de arquivo externo, para manter o .db portátil).
+\end_layout
+
+\begin_layout Itemize
+atributo createdAt: data e hora de cadastro da amostra no sistema.
+\end_layout
+
+\begin_layout Itemize
+método isValid(): verifica se os dados obrigatórios da amostra são válidos — nome não vazio, e tipo e status dentro do domínio (comparação exata, com distinção de maiúsculas e minúsculas).
+\end_layout
+
+\begin_layout Itemize
+métodos validTypes()/validStatuses()/pendingStatus() (estáticos): fonte única dos valores de domínio de tipo e status, lida pelo formulário de cadastro/edição, pela restrição CHECK da tabela oils, pela validação da mesclagem de bancos e por isValid().
+\end_layout
+
+\begin_layout Itemize
+métodos isValidType(type)/isValidStatus(status) (estáticos): verificam se um valor pertence ao domínio correspondente.
+\end_layout
+
+\begin_layout Itemize
+método displayName(): retorna uma representação textual da amostra para exibição na interface.
+\end_layout
+
+\begin_layout Standard
+Classe OilFilter  «struct»: representa um conjunto de critérios utilizados para filtrar amostras de óleo armazenadas.
+\end_layout
+
+\begin_layout Itemize
+atributo country, type, status: filtram amostras pelos valores informados.
+\end_layout
+
+\begin_layout Itemize
+atributo minAPI, maxAPI: definem a faixa de grau API desejada, quando informados.
+\end_layout
+
+\begin_layout Itemize
+atributo minYear, maxYear: definem a faixa de ano de descoberta desejada, quando informados.
+\end_layout
+
+\begin_layout Itemize
+método isEmpty(): verifica se nenhum critério de filtro foi definido.
+\end_layout
+
+\begin_layout Standard
+Classe CompoundMeasurement  «struct»: representa a medição de um composto químico identificado em uma amostra de óleo, com sua abundância obtida por cromatografia; guarda também os dados brutos do pico reportados pelo instrumento, mesmo sem uso imediato pelo sistema.
+\end_layout
+
+\begin_layout Itemize
+atributo id: identificador único da medição no banco de dados.
+\end_layout
+
+\begin_layout Itemize
+atributo oilId: identifica a qual amostra a medição pertence.
+\end_layout
+
+\begin_layout Itemize
+atributo compoundName: nome do composto identificado (texto livre, já que o conjunto de compostos varia conforme a amostra e o grau de intemperismo).
+\end_layout
+
+\begin_layout Itemize
+atributo category: categoria opcional do composto (ex.: isoprenoide, n-alcano, esterano, hopano).
+\end_layout
+
+\begin_layout Itemize
+atributo source: origem da medição — "FID" ou "MS".
+\end_layout
+
+\begin_layout Itemize
+atributo area: abundância do composto, medida pela área do pico no cromatograma.
+\end_layout
+
+\begin_layout Itemize
+atributo retentionTime: tempo de retenção do composto no cromatograma, quando disponível.
+\end_layout
+
+\begin_layout Itemize
+atributo peakNumber, width, startTime, endTime: dados brutos do pico conforme reportados pelo instrumento (numeração, largura, início e fim do intervalo de integração) — armazenados para referência mesmo sem uso imediato nos cálculos atuais.
+\end_layout
+
+\begin_layout Standard
+Classe OilRatio  «struct»: representa uma razão diagnóstica de uma amostra, definida por uma fórmula em texto livre — não se limita a uma divisão simples entre dois compostos, permitindo notações da literatura como Ts/(Ts+Tm) — usada na geração de gráficos comparativos.
+\end_layout
+
+\begin_layout Itemize
+atributo id: identificador único da razão no banco de dados.
+\end_layout
+
+\begin_layout Itemize
+atributo oilId: identifica a qual amostra a razão pertence.
+\end_layout
+
+\begin_layout Itemize
+atributo name: nome da razão (ex.: "Pr/Ph").
+\end_layout
+
+\begin_layout Itemize
+atributo formula: expressão livre da razão, digitada pelo usuário (ex.: "Pr/Ph", "Ts/(Ts+Tm)") — referencia os nomes dos compostos cadastrados, sem se restringir a uma divisão simples entre dois deles.
+\end_layout
+
+\begin_layout Itemize
+atributo value: valor da razão, calculado automaticamente ou informado manualmente.
+\end_layout
+
+\begin_layout Itemize
+atributo isManual: indica se o valor foi sobrescrito manualmente pelo usuário.
+\end_layout
+
+\begin_layout Standard
+Classe GeochemistryService: representa o serviço responsável por gerenciar o perfil geoquímico das amostras — compostos identificados, razões diagnósticas e imagens de referência dos cromatogramas.
+\end_layout
+
+\begin_layout Itemize
+método addCompound()/importCompounds(): registram compostos manualmente ou em lote, a partir dos dados geoquímicos informados pelo usuário.
+\end_layout
+
+\begin_layout Itemize
+método addCompoundMeasurement(): registra uma medição completa de uma vez, incluindo os dados brutos do pico (peakNumber, width, startTime, endTime) — usado pela colagem em bloco do Excel na tela de perfil geoquímico; addCompound() delega para ele com os 5 campos principais.
+\end_layout
+
+\begin_layout Itemize
+método updateCompoundArea(id, área): corrige a área de um composto já gravado (correção manual de um pico da integração automática); área negativa ou não finita é recusada.
+\end_layout
+
+\begin_layout Itemize
+método getCompounds(oilId, origem): recupera os compostos medidos para uma amostra, filtrando por FID ou MS quando informado.
+\end_layout
+
+\begin_layout Itemize
+método calculateRatio(): calcula o valor de uma razão a partir de uma fórmula em texto livre, resolvendo os nomes de compostos referenciados na fórmula com as áreas já cadastradas para a amostra.
+\end_layout
+
+\begin_layout Itemize
+método registerRatio(): registra, a partir de uma fórmula em texto livre, uma razão diagnóstica para a amostra. O valor vem sempre calculado internamente por calculateRatio() — isManual fica só como metadado do registro (indica que a razão foi escolhida/confirmada manualmente pelo usuário, não que o número foi digitado à mão). Sobrescrita manual de verdade do valor usa registerManualRatio(), método dedicado (ver a seguir).
+\end_layout
+
+\begin_layout Itemize
+método registerManualRatio(): grava o valor recebido diretamente (isManual = true), sem tentar calcular via calculateRatio() — usado quando a razão já vem pronta de uma fonte externa (ex.: valores publicados em artigo científico), sem os compostos individuais cadastrados para recalcular.
+\end_layout
+
+\begin_layout Itemize
+método getRatios(oilId)/deleteRatio(id): recuperam as razões registradas para uma amostra ou removem uma delas.
+\end_layout
+
+\begin_layout Itemize
+método getSuggestedRatios(): retorna uma lista fixa de razões diagnósticas clássicas da literatura, usada apenas como sugestão de preenchimento rápido no campo formula — que continua livremente editável pelo usuário.
+\end_layout
+
+\begin_layout Itemize
+método setFidImage()/setMsImage(): associam as imagens de referência dos cromatogramas à amostra; como gravam direto no banco, sem passar pelo OilService, pedem em seguida que ele releia aquela amostra (reloadOil()), para que uma edição posterior na Biblioteca não sobrescreva a imagem recém-anexada com a versão antiga guardada em memória.
+\end_layout
+
+\begin_layout Standard
+Classe OilService: representa o serviço responsável por gerenciar o ciclo de vida das amostras de óleo, combinando um cache em memória com a persistência em banco de dados.
+\end_layout
+
+\begin_layout Itemize
+atributo repository: referência ao OilRepository utilizado para acesso ao banco de dados.
+\end_layout
+
+\begin_layout Itemize
+atributo oilsCache: coleção de amostras mantidas em memória para acesso rápido, referenciadas por ponteiro compartilhado (não ponteiro cru), para evitar referências penduradas quando o cache é recarregado.
+\end_layout
+
+\begin_layout Itemize
+atributo cacheLoaded: indica se o cache já foi carregado a partir do banco.
+\end_layout
+
+\begin_layout Itemize
+atributo cacheIndexById: índice que associa o identificador de cada amostra à sua posição no cache.
+\end_layout
+
+\begin_layout Itemize
+atributo lastError: armazena a última mensagem de erro ocorrida.
+\end_layout
+
+\begin_layout Itemize
+método loadCache()/refreshCache(): carregam ou recarregam o cache a partir do banco de dados.
+\end_layout
+
+\begin_layout Itemize
+método reloadOil(id): relê uma única amostra do banco e atualiza o objeto correspondente do cache no próprio lugar (as referências já guardadas pela interface passam a ver o dado novo), sem avisar as abas; usado quando um campo da amostra é gravado por outro serviço, como a imagem de cromatograma anexada pelo GeochemistryService.
+\end_layout
+
+\begin_layout Itemize
+método addOil()/updateOil()/deleteOil(): inserem, atualizam ou removem uma amostra, sincronizando banco de dados e cache.
+\end_layout
+
+\begin_layout Itemize
+método getOilById()/getAllOils(): recuperam uma ou todas as amostras a partir do cache, devolvendo um ponteiro compartilhado para cada amostra (não ponteiro cru), para que a referência continue válida mesmo depois de um refreshCache().
+\end_layout
+
+\begin_layout Itemize
+método searchOils(termo): busca amostras cujo texto corresponda ao termo informado, devolvendo ponteiros compartilhados pela mesma razão.
+\end_layout
+
+\begin_layout Itemize
+método getOilsFiltered(filtro): retorna as amostras que atendem aos critérios de um OilFilter, também como ponteiros compartilhados.
+\end_layout
+
+\begin_layout Itemize
+método getAvailableCountries(), getAvailableTypes(), getAvailableStatuses(), getAvailableBasins(), getAvailableFormations(): retornam os valores distintos presentes no cache, usados para popular filtros na interface.
+\end_layout
+
+\begin_layout Itemize
+método canonicalCountry(país): devolve a grafia canônica de um país digitado — ignora diferenças de maiúsculas, acentos e espaços, converte o sinônimo conhecido entre idiomas para a grafia do projeto (países em inglês, como "Brazil") e reaproveita a grafia de um país equivalente já cadastrado; aplicado por addOil() e updateOil() antes de gravar, para que a mesma nação não apareça em duas categorias nas estatísticas.
+\end_layout
+
+\begin_layout Itemize
+sinal oilsChanged(): emitido ao fim de addOil(), updateOil() e deleteOil() bem-sucedidos, depois de o cache já estar atualizado; a janela principal o conecta à atualização de todas as abas, que assim se atualizam sozinhas a cada mudança no banco.
+\end_layout
+
+\begin_layout Standard
+Classe DatabaseManager: representa o gerenciador da conexão com o banco de dados SQLite, implementado como uma instância única (singleton) compartilhada por toda a aplicação.
+\end_layout
+
+\begin_layout Itemize
+atributo database: representa a conexão ativa com o banco de dados SQLite.
+\end_layout
+
+\begin_layout Itemize
+atributo initialized: indica se o banco de dados foi inicializado com sucesso.
+\end_layout
+
+\begin_layout Itemize
+atributo lastError: armazena a última mensagem de erro ocorrida em uma operação.
+\end_layout
+
+\begin_layout Itemize
+atributo kCurrentSchemaVersion (constante estática): versão atual do schema do banco, guardada no arquivo via PRAGMA user_version — 1 é a baseline (schema já existente antes desta convenção); 2 acrescenta o índice UNIQUE (oil_id, formula) em oil_ratios; 3 acrescenta o índice em compound_measurements (oil_id); 4 acrescenta a restrição CHECK de domínio em oils.type e oils.status; 5 amplia esse domínio com os tipos Combustível, Rocha geradora e Outro e acrescenta as tabelas da importação de cromatogramas, dos grupos de amostras e das fotos (chromatogram_runs, sample_groups, sample_group_members e oil_photos).
+\end_layout
+
+\begin_layout Itemize
+método instance(): retorna a instância única do gerenciador.
+\end_layout
+
+\begin_layout Itemize
+método initialize(caminho): abre a conexão com o arquivo de banco de dados informado e cria as tabelas necessárias.
+\end_layout
+
+\begin_layout Itemize
+método close(): encerra a conexão com o banco de dados.
+\end_layout
+
+\begin_layout Itemize
+método getDatabase(): retorna a conexão ativa, para uso pelas classes de persistência.
+\end_layout
+
+\begin_layout Itemize
+método isConnected(): verifica se há uma conexão ativa com o banco.
+\end_layout
+
+\begin_layout Itemize
+método createTablesIfNotExist(): cria as tabelas do banco de dados caso ainda não existam.
+\end_layout
+
+\begin_layout Itemize
+método lastError(): retorna a mensagem de erro da última operação que falhou.
+\end_layout
+
+\begin_layout Itemize
+método migrateIfNeeded(database, errorMessage): lê a versão do schema (PRAGMA user_version) e aplica os passos de migração pendentes em sequência, cada um em transação própria; recusa abrir bancos criados por uma versão mais nova do que o programa entende.
+\end_layout
+
+\begin_layout Itemize
+método checkSchemaVersionReadOnly(database, errorMessage): mesma checagem de compatibilidade de migrateIfNeeded(), sem escrever nada — usada por conexões somente leitura a arquivos externos (MergeService).
+\end_layout
+
+\begin_layout Itemize
+método migrateV1ToV2(database, stepError): passo de migração da versão 1 para a 2 — remove razões duplicadas de oil_ratios (mantém a de id mais alto, isto é, o recálculo mais recente de cada par amostra/fórmula) e cria o índice UNIQUE (oil_id, formula), que passa a impedir a duplicata e serve de alvo do upsert de GeochemistryRepository::saveRatio().
+\end_layout
+
+\begin_layout Itemize
+método migrateV2ToV3(database, stepError): passo de migração da versão 2 para a 3 — cria o índice em compound_measurements (oil_id), coluna pela qual toda leitura de compostos filtra (consulta por amostra, cópia na mesclagem de bancos e exclusão em cascata); não altera nenhum dado.
+\end_layout
+
+\begin_layout Itemize
+método migrateV3ToV4(database, stepError): passo de migração da versão 3 para a 4 — reconstrói a tabela oils com a restrição CHECK de domínio em type e status (o SQLite não permite acrescentar restrição a tabela existente), preservando identificadores, registros filhos e a sequência de AUTOINCREMENT; recusa migrar, listando as amostras, se alguma já tiver tipo ou status fora do domínio — nenhum valor substituto é escolhido automaticamente.
+\end_layout
+
+\begin_layout Itemize
+passo de migração da versão 4 para a 5: reaproveita migrateV3ToV4(), já que oilsTableSql() lê o domínio atual de Oil::validTypes() e só o CHECK de type muda; as tabelas novas da versão 5 são criadas por createLabTables().
+\end_layout
+
+\begin_layout Itemize
+método oilsTableSql(tableName): gera a definição da tabela oils, com a restrição CHECK montada a partir de Oil::validTypes()/validStatuses() — usada na criação de banco novo e na reconstrução da migração 3 para 4.
+\end_layout
+
+\begin_layout Itemize
+método createLabTables(database): cria, se ainda não existirem, as tabelas da versão 5 (injeções de cromatograma, grupos de amostras e seus membros, fotos das amostras); roda depois da migração em todo banco aberto.
+\end_layout
+
+\begin_layout Itemize
+método enableForeignKeys(database): reativa as chaves estrangeiras a cada conexão aberta (o SQLite as mantém desligadas por padrão), para que a exclusão em cascata do schema funcione.
+\end_layout
+
+\begin_layout Itemize
+métodos lastUsedPath()/setLastUsedPath() (estáticos): lembram, entre execuções, o último banco aberto pelo usuário, usado na abertura seguinte quando nenhum --database é informado.
+\end_layout
+
+\begin_layout Itemize
+métodos skipFirstRunDialog()/setSkipFirstRunDialog() (estáticos): guardam a opção "Não perguntar novamente" do diálogo de primeira execução.
+\end_layout
+
+\begin_layout Standard
+Classe OilRepository: representa a camada de acesso a dados, responsável por converter operações sobre amostras de óleo em comandos SQL executados no banco de dados.
+\end_layout
+
+\begin_layout Itemize
+atributo lastError: armazena a última mensagem de erro ocorrida em uma operação.
+\end_layout
+
+\begin_layout Itemize
+método saveOil()/updateOil()/deleteOil(): inserem, atualizam ou removem uma amostra diretamente no banco de dados.
+\end_layout
+
+\begin_layout Itemize
+método getOilById()/getAllOils(): recuperam uma ou todas as amostras diretamente do banco de dados.
+\end_layout
+
+\begin_layout Itemize
+método getOilsByCountry()/getOilsByType(): recuperam amostras filtradas por país ou tipo.
+\end_layout
+
+\begin_layout Itemize
+método getTotalCount(): retorna o número total de amostras armazenadas.
+\end_layout
+
+\begin_layout Itemize
+método oilExists(id): verifica se uma amostra com o identificador informado existe no banco.
+\end_layout
+
+\begin_layout Standard
+Classe GeochemistryRepository: representa a camada de acesso a dados do perfil geoquímico, responsável por persistir compostos medidos e razões calculadas no banco de dados.
+\end_layout
+
+\begin_layout Itemize
+método saveCompound()/deleteCompound(): inserem ou removem uma medição de composto no banco de dados.
+\end_layout
+
+\begin_layout Itemize
+método updateCompoundArea(id, área): grava a área corrigida de um composto já existente.
+\end_layout
+
+\begin_layout Itemize
+método deleteCompoundsByCategory(oilId, origem, categorias): apaga os compostos de uma integração anterior da amostra (mesma origem e famílias), antes de gravar uma reintegração.
+\end_layout
+
+\begin_layout Itemize
+método getCompoundsByOil(oilId): recupera todas as medições de compostos de uma amostra.
+\end_layout
+
+\begin_layout Itemize
+método saveRatio()/deleteRatio(): inserem ou removem uma razão diagnóstica no banco de dados.
+\end_layout
+
+\begin_layout Itemize
+método getRatiosByOil(oilId): recupera todas as razões registradas para uma amostra.
+\end_layout
+
+\begin_layout Standard
+Classe ClassificationRepository: representa a camada de acesso a dados da classificação atribuída às amostras de óleo.
+\end_layout
+
+\begin_layout Itemize
+método saveClassification(oilId, categoria, notas, dataHora): grava a classificação de uma amostra, substituindo a anterior caso já exista (sem histórico).
+\end_layout
+
+\begin_layout Itemize
+método getClassification(oilId): recupera a classificação registrada para uma amostra, ou um resultado vazio caso ainda não tenha sido classificada.
+\end_layout
+
+\begin_layout Standard
+Classe DatabaseProfileManager: representa a camada de persistência responsável por registrar e gerenciar os perfis de banco de dados conhecidos (Fase 7) - cada perfil é um arquivo .db independente, aberto num processo separado.
+\end_layout
+
+\begin_layout Itemize
+atributo lastError: armazena a última mensagem de erro ocorrida em uma operação.
+\end_layout
+
+\begin_layout Itemize
+método criarPerfil(nome): cria um arquivo .db novo e vazio, com o schema já aplicado, numa conexão própria e independente, e registra o novo perfil.
+\end_layout
+
+\begin_layout Itemize
+método importarPerfil(caminhoOrigem, nome): copia um arquivo .db externo para dentro da pasta gerenciada pela aplicação e registra o perfil importado.
+\end_layout
+
+\begin_layout Itemize
+método exportarPerfil(id, caminhoDestino): copia o arquivo .db de um perfil gerenciado para o caminho de destino informado.
+\end_layout
+
+\begin_layout Itemize
+método removerPerfil(id, apagarArquivo): remove um perfil do registro, apagando também o arquivo .db caso solicitado.
+\end_layout
+
+\begin_layout Itemize
+método listarPerfis(): retorna todos os perfis registrados.
+\end_layout
+
+\begin_layout Itemize
+método registrarAcesso(id): atualiza lastAccessedAt para o instante atual quando o usuário abre o perfil pela tela de gerenciamento.
+\end_layout
+
+\begin_layout Standard
+Classe DatabaseProfile  «struct»: representa uma entrada do registro de perfis de banco de dados conhecidos.
+\end_layout
+
+\begin_layout Itemize
+atributo id: identificador único do perfil.
+\end_layout
+
+\begin_layout Itemize
+atributo name: nome de exibição do perfil.
+\end_layout
+
+\begin_layout Itemize
+atributo path: caminho absoluto do arquivo .db gerenciado.
+\end_layout
+
+\begin_layout Itemize
+atributo createdAt: data e hora de criação do perfil.
+\end_layout
+
+\begin_layout Itemize
+atributo lastAccessedAt: data e hora do último acesso ao perfil.
+\end_layout
+
+\begin_layout Standard
+Classe MergeService: representa o serviço responsável pela mesclagem seletiva de um banco de dados externo com o banco atual (Fase 7).
+\end_layout
+
+\begin_layout Itemize
+atributo lastError: armazena a última mensagem de erro ocorrida em uma operação.
+\end_layout
+
+\begin_layout Itemize
+método previewOils(caminhoExterno): lê o banco externo em modo somente leitura e retorna um resumo de cada amostra nele, sem alterar nada.
+\end_layout
+
+\begin_layout Itemize
+método mergeOils(caminhoExterno, idsEscolhidos): copia as amostras escolhidas — e toda a cascata de registros filhos (compostos, razões, classificação, imagens de cromatograma) — para o banco atual, numa única transação; reverte a mesclagem inteira em caso de falha.
+\end_layout
+
+\begin_layout Standard
+Classe MergeOilPreview  «struct»: representa o resumo de uma amostra num banco externo, usado para escolher o que mesclar.
+\end_layout
+
+\begin_layout Itemize
+atributo id: identificador da amostra no banco externo.
+\end_layout
+
+\begin_layout Itemize
+atributo name: nome da amostra.
+\end_layout
+
+\begin_layout Itemize
+atributo country: país de origem da amostra.
+\end_layout
+
+\begin_layout Itemize
+atributo basin: bacia sedimentar de origem da amostra.
+\end_layout
+
+\begin_layout Itemize
+atributo formation: formação geológica de origem da amostra.
+\end_layout
+
+\begin_layout Itemize
+atributo type: tipo da amostra.
+\end_layout
+
+\begin_layout Itemize
+atributo status: status da amostra.
+\end_layout
+
+\begin_layout Standard
+Classe MergeResult  «struct»: representa o resultado de uma chamada a MergeService::mergeOils().
+\end_layout
+
+\begin_layout Itemize
+atributo mergedCount: quantidade de amostras efetivamente mescladas no banco atual.
+\end_layout
+
+\begin_layout Itemize
+atributo renamed: mapa do nome original para o nome final, para as amostras renomeadas por conflito de nome.
+\end_layout
+
+\begin_layout Standard
+Classe ComparisonService: representa o serviço responsável pela comparação entre amostras de óleo.
+\end_layout
+
+\begin_layout Itemize
+método compareOils(óleo1, óleo2): compara duas amostras e retorna um ComparisonResult com o grau de similaridade e as diferenças encontradas.
+\end_layout
+
+\begin_layout Itemize
+método findSimilarOils(base, limite): retorna as amostras mais similares a uma amostra de referência, a partir do cache do OilService, como ponteiros compartilhados (mesma razão de OilService::getAllOils() - evitar referências penduradas).
+\end_layout
+
+\begin_layout Itemize
+método calculateSimilarityScore(óleo1, óleo2): calcula um índice numérico de similaridade entre duas amostras.
+\end_layout
+
+\begin_layout Itemize
+método calculatePropertyDifferences(óleo1, óleo2): calcula a diferença entre propriedades específicas (grau API, profundidade, ano) de duas amostras.
+\end_layout
+
+\begin_layout Standard
+Classe ComparisonResult  «struct»: representa o resultado de uma comparação entre duas amostras de óleo.
+\end_layout
+
+\begin_layout Itemize
+atributo similarity: grau de similaridade calculado entre as amostras.
+\end_layout
+
+\begin_layout Itemize
+atributo differences: mapa contendo a diferença calculada para cada propriedade comparada.
+\end_layout
+
+\begin_layout Itemize
+atributo classification: classificação textual do grau de similaridade (ex.: "Muito Similares").
+\end_layout
+
+\begin_layout Standard
+Classe StatisticsService: representa o serviço responsável pela análise estatística de um conjunto de amostras de óleo.
+\end_layout
+
+\begin_layout Itemize
+método calculateAPIGravityStats()/calculateDepthStats(): calculam média, desvio padrão, mínimo e máximo de grau API ou profundidade para um conjunto de amostras.
+\end_layout
+
+\begin_layout Itemize
+método getCountryDistribution(), getTypeDistribution(), getStatusDistribution(), getBasinDistribution(): calculam a distribuição de amostras por país, tipo, status ou bacia.
+\end_layout
+
+\begin_layout Itemize
+método generateStatisticalReport(): consolida as estatísticas calculadas em um relatório estruturado.
+\end_layout
+
+\begin_layout Standard
+Classe StatisticsData  «struct»: representa o resultado de um cálculo estatístico sobre um conjunto de amostras.
+\end_layout
+
+\begin_layout Itemize
+atributo mean: média dos valores analisados.
+\end_layout
+
+\begin_layout Itemize
+atributo stdDev: desvio padrão dos valores analisados.
+\end_layout
+
+\begin_layout Itemize
+atributo min, max: valores mínimo e máximo encontrados.
+\end_layout
+
+\begin_layout Itemize
+atributo count: quantidade de amostras consideradas no cálculo.
+\end_layout
+
+\begin_layout Standard
+Classe ClassificationService: representa o serviço responsável por apoiar a classificação das amostras de óleo, sendo a decisão final sempre tomada pelo usuário.
+\end_layout
+
+\begin_layout Itemize
+método getAvailableCategories(): retorna a lista de categorias de classificação disponíveis.
+\end_layout
+
+\begin_layout Itemize
+método suggestCategory(óleo): sugere uma categoria inicial com base no grau API da amostra, a título de apoio à decisão do usuário.
+\end_layout
+
+\begin_layout Itemize
+método classifyOil(id, categoria, notas): registra a classificação escolhida pelo usuário para uma amostra.
+\end_layout
+
+\begin_layout Itemize
+método getClassification(id): recupera a classificação registrada para uma amostra.
+\end_layout
+
+\begin_layout Standard
+Classe ClassificationResult  «struct»: representa a classificação atribuída a uma amostra de óleo.
+\end_layout
+
+\begin_layout Itemize
+atributo category: categoria atribuída à amostra.
+\end_layout
+
+\begin_layout Itemize
+atributo notes: observações registradas pelo usuário sobre a classificação.
+\end_layout
+
+\begin_layout Itemize
+atributo classifiedAt: data e hora em que a classificação foi registrada.
+\end_layout
+
+\begin_layout Standard
+Classe CorrelationService: representa o serviço responsável por correlacionar uma amostra de referência com as demais amostras do banco de dados, a partir da consistência (desvio padrão relativo) de biomarcadores escolhidos pelo usuário.
+\end_layout
+
+\begin_layout Itemize
+método findCorrelatedOils(baseOilId, biomarcadores, base, topN): calcula o desvio padrão relativo dos biomarcadores escolhidos entre a amostra de referência e cada amostra candidata, e retorna as topN amostras mais consistentes. Um biomarcador sem dado registrado numa candidata fica de fora apenas da média daquela candidata (e é listado em excludedBiomarkers); só a candidata sem nenhum biomarcador comparável sai do resultado.
+\end_layout
+
+\begin_layout Itemize
+método calculateRSD(valores): calcula o desvio padrão relativo de um conjunto de valores.
+\end_layout
+
+\begin_layout Itemize
+método valuesForOil(oilId, biomarcadores, base): devolve o valor de cada biomarcador escolhido para uma única amostra, usado pelo gráfico radar para desenhar a série da amostra de referência; biomarcador não calculável para a amostra fica de fora do resultado.
+\end_layout
+
+\begin_layout Standard
+Classe CorrelationResult  «struct»: representa o resultado da correlação de uma amostra candidata em relação à amostra de referência.
+\end_layout
+
+\begin_layout Itemize
+atributo oilId: identifica a amostra candidata.
+\end_layout
+
+\begin_layout Itemize
+atributo averageRSD: desvio padrão relativo médio entre os biomarcadores comparados.
+\end_layout
+
+\begin_layout Itemize
+atributo perBiomarkerRSD: desvio padrão relativo detalhado por biomarcador.
+\end_layout
+
+\begin_layout Itemize
+atributo perBiomarkerValue: valor de cada biomarcador na amostra candidata, desenhado no gráfico radar ao lado da amostra de referência.
+\end_layout
+
+\begin_layout Itemize
+atributo excludedBiomarkers: biomarcadores escolhidos pelo usuário que não foram encontrados nesta amostra candidata.
+\end_layout
+
+\begin_layout Standard
+Classe PcaService: representa o serviço responsável por realizar a Análise de Componentes Principais (PCA) sobre um conjunto de amostras, a partir das razões diagnósticas (OilRatio) já armazenadas. Cálculo sob demanda, sem repositório próprio - mesmo padrão de CorrelationService/ComparisonService.
+\end_layout
+
+\begin_layout Itemize
+método commonRatios(oilIds): razões (fórmulas) em comum entre TODAS as amostras informadas, ordem alfabética - usado pela tela (Fase 10, MultivariateAnalysisWidget) pra popular a lista de checkboxes de razões conforme a seleção de amostras muda, sem duplicar a interseção aqui.
+\end_layout
+
+\begin_layout Itemize
+método computePca(oilIds, preferredRatios): monta a matriz amostra × razão usando só as razões que todas as amostras selecionadas têm em comum (restrita ainda mais por preferredRatios, se informado - deixa o usuário desmarcar razões individuais da lista de comuns antes de calcular), padroniza cada coluna (média 0, desvio padrão amostral - N-1, mesma convenção de prcomp(scale.=TRUE) do R, validado contra o gabarito do laboratório), decompõe a matriz de covariância em autovalores/autovetores via Eigen, e retorna os escores de cada amostra nos componentes principais.
+\end_layout
+
+\begin_layout Standard
+Classe PcaResult  «struct»: representa o resultado de uma Análise de Componentes Principais sobre um conjunto de amostras.
+\end_layout
+
+\begin_layout Itemize
+atributo oilIds: amostras incluídas na análise, na mesma ordem de scores.
+\end_layout
+
+\begin_layout Itemize
+atributo usedRatios: razões (fórmulas) usadas como variáveis - só as que todas as amostras selecionadas têm em comum.
+\end_layout
+
+\begin_layout Itemize
+atributo scores: escore de cada amostra em cada componente principal (PC1, PC2, ...).
+\end_layout
+
+\begin_layout Itemize
+atributo explainedVarianceRatio: fração da variância total explicada por cada componente.
+\end_layout
+
+\begin_layout Standard
+Classe HierarchicalClusterService: representa o serviço responsável por realizar o agrupamento hierárquico aglomerativo (HCA) sobre um conjunto de amostras, a partir das razões diagnósticas (OilRatio) já armazenadas - distância euclidiana entre cada par na matriz padronizada, seguida da ligação escolhida (LinkageMethod: WardD2/Average/Complete/Single). Ward.D2 (recorrência de Lance-Williams sobre distâncias AO QUADRADO - distinção proposital do R entre "ward.D" e "ward.D2", confirmada linha a linha contra o código-fonte do R antes de implementar, não assumida; só "ward.D2" corresponde de fato ao critério de variância mínima de Ward, 1963) é o ÚNICO validado contra o gabarito do laboratório - Average/Complete/Single (Fase 10, tela) usam a mesma recorrência de Lance-Williams com coeficientes clássicos de livro-texto (Lance & Williams 1967), disponíveis na tela sem essa validação externa. Mesma padronização de PcaService (z-score, desvio padrão amostral - N-1) - os dois compartilham a lógica de interseção/padronização em vez de duplicá-la (MultivariateMatrixBuilder, utilitário sem entrada própria no dicionário - mesmo critério de ExpressionEvaluator/NumberParser).
+\end_layout
+
+\begin_layout Itemize
+método commonRatios(oilIds): razões em comum entre TODAS as amostras informadas - mesma interseção de PcaService::commonRatios().
+\end_layout
+
+\begin_layout Itemize
+método computeClusters(oilIds, preferredRatios, method): distância euclidiana entre cada par de amostras na matriz padronizada, seguida da ligação escolhida (method, padrão WardD2) - devolve a estrutura de fusão COMPLETA (todos os passos, não só o corte final), usada pra desenhar o dendrograma (DendrogramView, sub-aba "Dendrograma" da aba "Análise Multivariada").
+\end_layout
+
+\begin_layout Itemize
+método estático cutTree(result, k): corta a árvore de fusões em k clusters (equivalente ao cutree() do R), aplicando só as primeiras (n-k) fusões - devolve o rótulo de cluster de cada amostra; rótulos são arbitrários (permutação não importa, só a agregação em si).
+\end_layout
+
+\begin_layout Itemize
+método estático findClosestPair(dist, active, bestA, bestB, bestDist): busca, entre os grupos ainda ativos, o par de menor distância — a etapa de cada passo de computeClusters(); devolve falso quando nenhuma distância ativa é finita (NaN ou infinito), caso em que computeClusters() interrompe o agrupamento com mensagem de erro em vez de indexar um par inexistente.
+\end_layout
+
+\begin_layout Standard
+Classe HierarchicalClusterResult  «struct»: representa o resultado de um agrupamento hierárquico sobre um conjunto de amostras.
+\end_layout
+
+\begin_layout Itemize
+atributo oilIds: amostras incluídas, na ordem que corresponde aos índices de folha usados em ClusterMerge.
+\end_layout
+
+\begin_layout Itemize
+atributo usedRatios: razões (fórmulas) usadas como variáveis - mesma convenção de PcaResult::usedRatios.
+\end_layout
+
+\begin_layout Itemize
+atributo merges: as n-1 fusões, em ordem crescente de altura - estrutura completa do dendrograma.
+\end_layout
+
+\begin_layout Standard
+Classe ClusterMerge  «struct»: representa um passo de fusão do agrupamento hierárquico.
+\end_layout
+
+\begin_layout Itemize
+atributo left/right: identificadores das duas partes que se uniram nesta fusão (folha ou fusão anterior).
+\end_layout
+
+\begin_layout Itemize
+atributo height: distância (Ward.D2) em que a fusão ocorreu.
+\end_layout
+
+\begin_layout Standard
+Classe ExportService: representa o serviço responsável pela exportação de dados e relatórios do sistema.
+\end_layout
+
+\begin_layout Itemize
+atributo lastError: armazena a última mensagem de erro ocorrida em uma exportação.
+\end_layout
+
+\begin_layout Itemize
+método exportOilsToCSV()/exportOilsToPDF()/exportOilsToJSON(): exportam um conjunto de amostras nos formatos correspondentes.
+\end_layout
+
+\begin_layout Itemize
+método exportComparisonReport(): exporta um relatório de comparação entre duas amostras, usando o ComparisonService para calcular a similaridade, a classificação e as diferenças de propriedades exibidas.
+\end_layout
+
+\begin_layout Itemize
+método exportStatisticalReport(): exporta um relatório estatístico de um conjunto de amostras, usando o StatisticsService para calcular as estatísticas e distribuições exibidas.
+\end_layout
+
+\begin_layout Itemize
+método formatOilAsText(óleo): formata os dados de uma amostra como texto legível.
+\end_layout
+
+\begin_layout Standard
+Classe ChemStationReader: representa o leitor dos arquivos binários do equipamento (pastas .D do ChemStation): sinal do FID (FID1A.ch) e do GC-MS em SIM (DATA.MS), mais os metadados da injeção (amostra, operador, data, método), sem depender de Python.
+\end_layout
+
+\begin_layout Itemize
+método read(pasta): lê o cromatograma completo (tempo e intensidade de cada canal/íon), decidindo entre FID e GC-MS pelo arquivo presente na pasta; readFid()/readMs() leem diretamente o FID1A.ch ou o DATA.MS.
+\end_layout
+
+\begin_layout Itemize
+método readMetadata(pasta): lê só o cabeçalho, para listar e agrupar centenas de injeções rapidamente.
+\end_layout
+
+\begin_layout Itemize
+método yearFromFileName(arquivo): obtém o ano da análise pelo nome do arquivo na convenção do laboratório (ex.: OFAB5925.D é de 2025), já que o relógio dos equipamentos está atrasado; devolve 0 se o nome não seguir a convenção.
+\end_layout
+
+\begin_layout Itemize
+método fractionFromName(amostra, método): deduz a fração do GC-MS, F1 (saturados) ou F2 (aromáticos), pelo nome da amostra ou do método.
+\end_layout
+
+\begin_layout Standard
+Classe Chromatogram  «struct»: representa o cromatograma bruto lido de uma pasta .D pelo ChemStationReader, entrada da integração automática.
+\end_layout
+
+\begin_layout Itemize
+atributo isFid: indica se o sinal é de GC-FID (um canal só) ou de GC-MS em SIM (um canal por íon).
+\end_layout
+
+\begin_layout Itemize
+atributo sampleName, method: nome da amostra e método gravados pelo equipamento.
+\end_layout
+
+\begin_layout Itemize
+atributo fraction: fração do GC-MS, "F1" (saturados) ou "F2" (aromáticos); vazia no FID.
+\end_layout
+
+\begin_layout Itemize
+atributo time: eixo de tempo comum a todos os canais, em minutos.
+\end_layout
+
+\begin_layout Itemize
+atributo channels: intensidade de cada canal; no FID, um canal só (kFidChannel); no GC-MS, a chave é o íon (m/z nominal, ex.: 191).
+\end_layout
+
+\begin_layout Standard
+Classe ChromatogramRun  «struct»: representa uma injeção (pasta .D) registrada pela importação em lote, com os metadados gravados pelo próprio equipamento — para amostras antigas, sem planilha, é o único registro de quem analisou e quando.
+\end_layout
+
+\begin_layout Itemize
+atributo id, oilId: identificador da injeção e amostra a que pertence.
+\end_layout
+
+\begin_layout Itemize
+atributo technique, fraction: técnica ("FID" ou "MS") e fração ("F1"/"F2" no MS, vazia no FID).
+\end_layout
+
+\begin_layout Itemize
+atributo fileName, sourcePath, sampleName: nome da pasta .D, caminho de origem e nome da amostra no equipamento.
+\end_layout
+
+\begin_layout Itemize
+atributo operatorName, method, instrument: operador, método e equipamento registrados na injeção.
+\end_layout
+
+\begin_layout Itemize
+atributo acquiredAt: data e hora gravadas pelo equipamento, guardadas só como registro.
+\end_layout
+
+\begin_layout Itemize
+atributo analysisYear: ano da análise, tirado do nome do arquivo quando ele segue a convenção do laboratório, senão de acquiredAt.
+\end_layout
+
+\begin_layout Itemize
+atributo baselineDrift: deriva de linha de base medida, usada na escolha da melhor injeção.
+\end_layout
+
+\begin_layout Itemize
+atributo isSelected: indica a injeção escolhida da amostra para aquela técnica e fração.
+\end_layout
+
+\begin_layout Itemize
+atributo integratedAt, notes: data da integração e observações.
+\end_layout
+
+\begin_layout Itemize
+atributo trace: sinal comprimido do cromatograma, guardado só na injeção escolhida.
+\end_layout
+
+\begin_layout Standard
+Classe ChromatogramRunRepository: representa a camada de acesso a dados das injeções (tabela chromatogram_runs).
+\end_layout
+
+\begin_layout Itemize
+método saveRun(injeção): grava a injeção; reimportar a mesma pasta atualiza a linha existente em vez de duplicá-la.
+\end_layout
+
+\begin_layout Itemize
+método getRunsByOil(oilId, comSinal)/getAllRuns(): recuperam as injeções de uma amostra ou de todo o banco; sem comSinal, o sinal comprimido não é lido.
+\end_layout
+
+\begin_layout Itemize
+método clearSelection(oilId, técnica, fração): desmarca a injeção escolhida anterior antes de marcar a nova.
+\end_layout
+
+\begin_layout Itemize
+métodos beginBatch()/commitBatch()/rollbackBatch(): abrem, confirmam ou desfazem a transação única da gravação em lote.
+\end_layout
+
+\begin_layout Standard
+Classe FidPeakIntegrator: representa a integração automática do GC-FID (porte de quantificar_fid.py do artigo): n-alcanos, pristano, fitano e padrão interno procurados a ±0,08 min do tempo esperado, com linha de base vale a vale.
+\end_layout
+
+\begin_layout Itemize
+método integrate(cromatograma): devolve as áreas por composto (ou n.d. abaixo de S/N 10) e o envelope de resolvidos/UCM.
+\end_layout
+
+\begin_layout Itemize
+método baselineDrift(cromatograma): mede a deriva de linha de base, usada para escolher a melhor injeção e gerar alerta.
+\end_layout
+
+\begin_layout Standard
+Classe MsPeakIntegrator: representa a integração automática do GC-MS em SIM (porte de quantificar_ms.py), validada contra o script do artigo em 7.477 picos: alinhamento global e por grupo de íons, segunda passada pelas âncoras, colisão de picos e classificação em área/n.d./n.i.
+\end_layout
+
+\begin_layout Itemize
+método integrate(cromatograma): integra todos os biomarcadores da fração (F1 ou F2).
+\end_layout
+
+\begin_layout Itemize
+método checkAlkaneOrder(compostos, picos, avisos): confere a ordem nC18/Ph no m/z 85 pelos n-alcanos vizinhos (auditoria de 03/10/2026).
+\end_layout
+
+\begin_layout Standard
+Classe IntegratedCompound  «struct»: representa o resultado de um composto depois da integração automática e da classificação — é o que vira CompoundMeasurement no banco.
+\end_layout
+
+\begin_layout Itemize
+atributo name, storedName: nome interno do composto e nome gravado no banco (sem colisão entre íons e frações).
+\end_layout
+
+\begin_layout Itemize
+atributo family, fraction: família do biomarcador (gravada em CompoundMeasurement::category) e fração.
+\end_layout
+
+\begin_layout Itemize
+atributo status: Quantified (área válida), NotDetected ("n.d.": abaixo do limite de quantificação ou sem pico, gravado com área 0) ou NotIdentified ("n.i.": pico existe mas a identificação falhou; não vai para o banco).
+\end_layout
+
+\begin_layout Itemize
+atributo peak, hasPeak: dados do pico encontrado (tempos, área, altura, relação sinal/ruído) e se houve pico.
+\end_layout
+
+\begin_layout Itemize
+atributo note: observação da integração sobre o composto.
+\end_layout
+
+\begin_layout Standard
+Classe ProfileReference: representa as tabelas de referência da integração automática — tempos de retenção e janelas de integração de cada composto, copiados dos scripts do artigo —, como funções estáticas sem estado.
+\end_layout
+
+\begin_layout Itemize
+método msCompounds(fração): compostos do GC-MS da fração, com íon, tempo esperado, janela e família.
+\end_layout
+
+\begin_layout Itemize
+método fidPeaks()/fidFamily(pico): picos do GC-FID com tempo e janela, e a família de cada um.
+\end_layout
+
+\begin_layout Standard
+Classe SampleNameNormalizer: representa a conversão do nome digitado no equipamento no código da amostra, para juntar o FID e o GC-MS (F1 e F2) da mesma amostra numa entrada só da Biblioteca, como funções estáticas sem estado.
+\end_layout
+
+\begin_layout Itemize
+método code(nomeNoEquipamento): tira fração, sufixos e separadores; aplica a convenção de nomes do laboratório e dá o código do projeto aos óleos de referência conhecidos pelo nome curto; outros nomes ficam como estão, só sem os sufixos.
+\end_layout
+
+\begin_layout Itemize
+métodos isBlank()/isFullScan()/isRepetition(): identificam brancos e solvente, varreduras completas e repetições declaradas no nome, que a importação ignora ou trata à parte.
+\end_layout
+
+\begin_layout Itemize
+método suggestedType(código): tipo sugerido para uma amostra nova (óleo de referência: Natural; resíduo de praia: Derramado; senão Outro), que o usuário corrige na Biblioteca.
+\end_layout
+
+\begin_layout Itemize
+método basinForCode(código): bacia dos óleos de referência pelo prefixo do código.
+\end_layout
+
+\begin_layout Standard
+Classe BiomarkerRatioCatalog: representa o catálogo das 91 razões diagnósticas do artigo e das 6 do FID, com definição, íons e trabalhos que as usam, e as regras de n.d./n.i. em somas.
+\end_layout
+
+\begin_layout Itemize
+método ratios(): devolve todas as razões, agrupadas por finalidade.
+\end_layout
+
+\begin_layout Itemize
+método oilTypePurpose()/estimateSuffix(): finalidade cru × refinado e a marca de valor estimado com n.d. = 0 na soma.
+\end_layout
+
+\begin_layout Standard
+Classe BatchImportWorker: representa a leitura e integração de cromatogramas em outra thread — uma pasta inteira (com subpastas), ou as pastas .D e os arquivos do equipamento escolhidos na ficha da amostra — com progresso e cancelamento: ignora brancos e varreduras completas e escolhe a melhor injeção de cada amostra pela regra do artigo.
+\end_layout
+
+\begin_layout Itemize
+método run(): percorre as pastas .D, agrupa por amostra e integra as injeções escolhidas.
+\end_layout
+
+\begin_layout Itemize
+sinal progress(feito, total, rótulo): alimenta a barra de progresso.
+\end_layout
+
+\begin_layout Itemize
+método cancel(): pede a interrupção da leitura em andamento, verificada a cada pasta lida; o relatório fica marcado como cancelado.
+\end_layout
+
+\begin_layout Itemize
+método report() e sinal finished(): ao terminar, o relatório com as injeções lidas e integradas fica disponível para o ProfileIntegrationService gravar na thread principal.
+\end_layout
+
+\begin_layout Standard
+Classe ProfileIntegrationService: representa a gravação do resultado da importação em lote numa única transação: cria a amostra que não existe, registra cada injeção, substitui os compostos da técnica/fração e recalcula as razões do catálogo.
+\end_layout
+
+\begin_layout Itemize
+método persist(relatório, resumo, progresso): grava tudo numa única transação, preenche o resumo (amostras criadas e atualizadas, injeções, razões, avisos) e emite oilsChanged() uma vez só no fim, e não a cada amostra criada.
+\end_layout
+
+\begin_layout Itemize
+método recalculateRatios(oilId): recalcula as razões do catálogo a partir dos compostos, sem tocar nas razões digitadas pelo usuário.
+\end_layout
+
+\begin_layout Itemize
+método refinedSignature(oilId): indica perfil de óleo refinado/combustível (Ant/(Ant+P) > 0,05 e 2-MA/ΣMP > 0,04).
+\end_layout
+
+\begin_layout Itemize
+método getRuns(oilId)/getAllRuns(): devolvem as injeções registradas de uma amostra ou de todo o banco.
+\end_layout
+
+\begin_layout Itemize
+método selectedChromatogram(oilId, técnica, fração): devolve o sinal da injeção escolhida da amostra, desenhado na aba de cromatogramas.
+\end_layout
+
+\begin_layout Itemize
+métodos operatorsByOil()/latestYearByOil()/availableOperators(): operadores e ano de análise mais recente de cada amostra, a partir das injeções, mostrados na Biblioteca e no Dashboard.
+\end_layout
+
+\begin_layout Standard
+Classe SampleGroupService: representa os grupos de amostras usados em todos os gráficos (nome, cor, grupo de referência, membros) e as fotos de campo de cada amostra.
+\end_layout
+
+\begin_layout Itemize
+método getGroups()/saveGroup(grupo)/deleteGroup(id): listam, gravam ou removem grupos; saveGroup() grava também os membros, recusa nome repetido e dá cor padrão a grupo sem cor.
+\end_layout
+
+\begin_layout Itemize
+método defaultColor(n) (estático): cor sugerida para o n-ésimo grupo, seguindo a paleta das figuras do artigo (A verde, B azul, C vermelho, referência preta).
+\end_layout
+
+\begin_layout Itemize
+método groupByOil(): grupo de cada amostra (o primeiro, se ela estiver em mais de um), usado para colorir os gráficos.
+\end_layout
+
+\begin_layout Itemize
+método addPhoto(oilId, caminho, legenda): guarda a foto como BLOB, mantendo o banco portátil.
+\end_layout
+
+\begin_layout Itemize
+método traceTag(técnica, fração, canal), isTracePhoto(legenda) e photoForTrace(fotos, marca) (estáticos): a legenda de um perfil cromatográfico começa com a marca do sinal ("[FID]", "[F1 m/z 191]"); a grade de fotos da aba Cromatogramas mostra a foto do sinal escolhido e, numa amostra sem fotos marcadas, a primeira foto.
+\end_layout
+
+\begin_layout Itemize
+método getPhotos(oilId)/deletePhoto(id): listam ou removem as fotos de uma amostra.
+\end_layout
+
+\begin_layout Standard
+Classe SampleGroup  «struct»: representa um grupo de amostras definido pelo usuário (ex.: "Grupo A", "Referências Campos"), unidade de seleção e de cor de todos os gráficos.
+\end_layout
+
+\begin_layout Itemize
+atributo id, name: identificador e nome do grupo.
+\end_layout
+
+\begin_layout Itemize
+atributo color: cor do grupo nos gráficos.
+\end_layout
+
+\begin_layout Itemize
+atributo isReference: grupo de referência, desenhado em preto tracejado como os óleos de referência nas figuras do artigo.
+\end_layout
+
+\begin_layout Itemize
+atributo position: ordem do grupo nas listas.
+\end_layout
+
+\begin_layout Itemize
+atributo oilIds: amostras que pertencem ao grupo.
+\end_layout
+
+\begin_layout Itemize
+As fotos das amostras usam a struct OilPhoto (amostra, imagem em BLOB, legenda e data), mantida no mesmo arquivo.
+\end_layout
+
+\begin_layout Standard
+Classe SampleGroupRepository: representa a camada de acesso a dados dos grupos de amostras e de seus membros, e das fotos das amostras.
+\end_layout
+
+\begin_layout Itemize
+método saveGroup(grupo)/getAllGroups()/deleteGroup(id): gravam (substituindo a lista de membros), listam ou removem grupos.
+\end_layout
+
+\begin_layout Itemize
+método savePhoto(foto)/getPhotosByOil(oilId, comImagem)/deletePhoto(id): gravam, listam ou removem fotos; sem comImagem, as imagens não são lidas.
+\end_layout
+
+\begin_layout Standard
+Classe ReferenceLibrary: representa a biblioteca de referência embutida no programa: os 53 óleos das folhas da GeoMark no capítulo 18 do Biomarker Guide (Peters et al., 2005; biblioteca_geomark.csv) e as 65 amostras das tabelas com óleos individuais dos volumes 1 e 2 (biblioteca_tabelas.csv, com os valores como impressos numa coluna nome=valor), transcritos e conferidos, com as razões convertidas para os nomes do catálogo quando a definição é a mesma; as demais ficam com o nome da fonte (“GeoMark …” ou “Biomarker Guide …”). Das folhas vêm também profundidade, latitude e longitude, e de src/core/dados/perfis os perfis recortados do livro (ReferenceProfile: sinal, recurso e legenda).
+\end_layout
+
+\begin_layout Itemize
+método oils(): devolve os óleos de referência (país, bacia, campo, rocha geradora, propriedades e razões).
+\end_layout
+
+\begin_layout Itemize
+método comparableRatios(): razões que existem tanto nas folhas quanto nas amostras integradas.
+\end_layout
+
+\begin_layout Itemize
+métodos citation()/purpose(): referência bibliográfica da fonte e a finalidade gravada no nome das razões instaladas.
+\end_layout
+
+\begin_layout Standard
+Classe ReferenceOil  «struct»: representa um óleo da biblioteca de referência, como transcrito da sua folha no Biomarker Guide.
+\end_layout
+
+\begin_layout Itemize
+atributo page, figure: página e figura da folha de origem.
+\end_layout
+
+\begin_layout Itemize
+atributo country, basin, field, age, formation, sourceRock: país, bacia, campo, idade, reservatório e rocha geradora.
+\end_layout
+
+\begin_layout Itemize
+atributo legacyName, legacyFormation: nome e formação do registro antigo no banco, usados para corrigi-lo em vez de duplicá-lo.
+\end_layout
+
+\begin_layout Itemize
+atributo api, properties: grau API e demais propriedades da folha (enxofre, vanádio, níquel, frações, δ13C).
+\end_layout
+
+\begin_layout Itemize
+atributo ratios: razões diagnósticas, já com os nomes do catálogo de razões.
+\end_layout
+
+\begin_layout Itemize
+método name(): nome com que o óleo é gravado no banco, no formato "país - bacia, campo (Peters et al. 2005)".
+\end_layout
+
+\begin_layout Standard
+Classe ReferenceLibraryService: representa a instalação da biblioteca de referência no banco como amostras comuns, corrigindo os 20 óleos de Peters et al. (2005) importados antes com valores deslocados de uma folha, sem duplicar ao reaplicar.
+\end_layout
+
+\begin_layout Itemize
+método install(): cria ou corrige os óleos e substitui suas razões manuais; com o SampleGroupService, troca também as fotos de perfil da biblioteca, preservando as fotos do usuário.
+\end_layout
+
+\begin_layout Itemize
+método ensureInstalled(): chamado pela MainWindow ao abrir o banco; grava só os óleos que faltam ou que diferem da biblioteca embutida (dados, razões da biblioteca, perfis). Assim o programa sempre traz os óleos de referência, sem item de menu.
+\end_layout
+
+\begin_layout Itemize
+método isLibraryOil(nome) (estático): indica se uma amostra do banco é um dos óleos da biblioteca, usado pela busca de origem para marcar esses óleos no resultado.
+\end_layout
+
+\begin_layout Standard
+Classe OriginSearchService: representa a busca de similaridade e origem de uma amostra contra o banco inteiro, com o método de correlação do artigo: razões de similaridade padronizadas (z-score) e r de Pearson nas razões em comum.
+\end_layout
+
+\begin_layout Itemize
+método search(oilId, referências, mínimoDeRazões): ordena as amostras mais parecidas, calcula a faixa entre as referências e sugere uma origem compatível só quando a maioria dos vizinhos de bacia conhecida concorda.
+\end_layout
+
+\begin_layout Itemize
+método similarityRatios() (estático): lista das razões usadas na comparação de similaridade.
+\end_layout
+
+\begin_layout Standard
+Classe MapView  «interface»: representa a interface do mapa de origem das amostras, implementada pela versão offline e pela versão online do mapa; a escolha entre as duas é feita em tempo de execução, sem nunca abrir mão do caminho offline.
+\end_layout
+
+\begin_layout Itemize
+método plotOils(amostras): substitui o conjunto de pontos plotados; amostras com latitude e longitude ambas 0 são tratadas como sem localização e não aparecem no mapa.
+\end_layout
+
+\begin_layout Itemize
+método highlightOil(oilId): realça uma amostra já plotada, sem mudar quais pontos estão no mapa.
+\end_layout
+
+\begin_layout Standard
+Classe StaticMapView: representa o mapa offline, que é o padrão: desenha diretamente, sem imagem de mapa-mundi externa, um contorno simplificado dos continentes, uma grade a cada 30 graus e as amostras como pontos coloridos por tipo, em projeção equiretangular.
+\end_layout
+
+\begin_layout Itemize
+métodos plotOils()/highlightOil(): implementação de MapView.
+\end_layout
+
+\begin_layout Itemize
+sinal oilClicked(oilId): emitido quando o usuário clica num ponto, para abrir a ficha da amostra.
+\end_layout
+
+\begin_layout Standard
+Classe WebMapView: representa o mapa online opcional: uma página com Leaflet e mapas do OpenStreetMap, exibida num navegador embutido; precisa de internet e só é compilada quando o QtWebEngine está disponível.
+\end_layout
+
+\begin_layout Itemize
+métodos plotOils()/highlightOil(): implementação de MapView, aplicada à página por JavaScript depois que ela termina de carregar, sem recarregá-la.
+\end_layout
+
+\begin_layout Itemize
+sinal oilClicked(oilId): emitido quando o usuário clica num marcador.
+\end_layout
+
+\begin_layout Standard
+Classe MapWidget: representa a aba Mapa, que hospeda a implementação ativa de MapView: usa o mapa online quando ele existe e há conexão, senão o offline; um botão deixa o usuário trocar para o offline quando as duas opções existem.
+\end_layout
+
+\begin_layout Itemize
+método refresh(): recarrega os pontos a partir das amostras do OilService.
+\end_layout
+
+\begin_layout Section
+Diagrama de sequência
+\end_layout
+
+\begin_layout Standard
+Apresenta-se a seguir o diagrama de sequência para o caso de uso Registrar Perfil Geoquímico da Amostra, no qual o usuário informa os dados geoquímicos — compostos identificados e suas respectivas áreas — e o sistema interpreta e armazena as informações, tratando inconsistências de formato quando necessário.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename imagens/diagrama_sequencia_perfil.png
+	width 90text%
+
+\end_inset
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:sequencia_perfil"
+
+\end_inset
+
+Diagrama de sequência — Registrar Perfil Geoquímico
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Diagrama de colaboração
+\end_layout
+
+\begin_layout Standard
+O diagrama de colaboração a seguir apresenta a mesma interação descrita na Figura 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:sequencia_perfil"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+, sob uma perspectiva estrutural, com as mensagens trocadas entre os objetos numeradas na ordem de ocorrência.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename imagens/diagrama_colaboracao_perfil.png
+	width 90text%
+
+\end_inset
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:colaboracao_perfil"
+
+\end_inset
+
+Diagrama de colaboração — Registrar Perfil Geoquímico
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Diagrama de máquina de estado
+\end_layout
+
+\begin_layout Standard
+O diagrama a seguir descreve o ciclo de vida de uma amostra de óleo no sistema, do cadastro até a classificação. Os estados intermediários são inferidos a partir dos dados já registrados para a amostra — a existência de compostos geoquímicos associados caracteriza o estado Com Perfil Geoquímico, e a existência de uma classificação registrada caracteriza o estado Classificada — não constituindo um atributo armazenado à parte. A classificação pode ocorrer diretamente a partir do cadastro, sem depender do registro do perfil geoquímico.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename imagens/diagrama_estados_amostra.png
+	width 90text%
+
+\end_inset
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:estados_amostra"
+
+\end_inset
+
+Diagrama de máquina de estado — ciclo de vida da amostra
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Diagrama de atividades
+\end_layout
+
+\begin_layout Standard
+O diagrama de atividades a seguir detalha o fluxo de processamento dos dados geoquímicos informados pelo usuário, incluindo o tratamento de itens em formato inválido.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename imagens/diagrama_atividades_perfil.png
+	width 90text%
+
+\end_inset
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:atividades_perfil"
+
+\end_inset
+
+Diagrama de atividades — processamento do perfil geoquímico
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+
+\end_body
+\end_document

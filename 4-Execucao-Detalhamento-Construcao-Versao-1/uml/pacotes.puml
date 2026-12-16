@@ -1,0 +1,29 @@
+@startuml
+skinparam backgroundColor white
+skinparam packageStyle rectangle
+
+package "Interface" as Interface
+package "Análise" as Analise
+package "Relatório" as Relatorio
+package "Persistência" as Persistencia
+package "Óleo" as Oleo
+package "Integração automática" as Integracao
+
+Interface ..> Oleo
+Interface ..> Analise
+Interface ..> Relatorio
+Interface ..> Persistencia
+Interface ..> Integracao
+
+Analise ..> Oleo
+Analise ..> Persistencia
+
+Relatorio ..> Oleo
+Relatorio ..> Persistencia
+
+Persistencia ..> Oleo
+
+Integracao ..> Oleo
+Integracao ..> Persistencia
+
+@enduml
