@@ -233,7 +233,17 @@ jobs:
 
   build-windows:
     runs-on: windows-latest
+    # Os passos "run" rodam em C:\w (atalho curto para o workspace): o
+    # caminho real do runner fica longo demais para o MSVC quando o nome do
+    # repositorio e' extenso (D:\a\<repo>\<repo>\...).
+    defaults:
+      run:
+        working-directory: C:\w
     steps:
+      - name: Atalho curto para o workspace (C:\w)
+        shell: pwsh
+        working-directory: ${{ github.workspace }}
+        run: New-Item -ItemType Junction -Path C:\w -Target "${{ github.workspace }}" | Out-Null
       - name: Habilitar caminhos longos no Git
         run: git config --system core.longpaths true
       - uses: actions/checkout@v4
@@ -262,7 +272,7 @@ jobs:
           Expand-Archive -Path "eigen.zip" -DestinationPath "."
 
       - name: Configure
-        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DEIGEN3_INCLUDE_DIR="${{ github.workspace }}\eigen-3.4.0"
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DEIGEN3_INCLUDE_DIR="C:\w\eigen-3.4.0"
       - name: Build
         run: cmake --build build
 
