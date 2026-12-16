@@ -233,7 +233,7 @@ squaredDiffSum += diff * diff;
 \end_layout
 
 \begin_layout Standard
-// Desvio padrão populacional (divide por N, não N-1) - CONVENCOES.md
+// Desvio padrão populacional (divide por N, não N-1) - convencoes do projeto
 \end_layout
 
 \begin_layout Standard

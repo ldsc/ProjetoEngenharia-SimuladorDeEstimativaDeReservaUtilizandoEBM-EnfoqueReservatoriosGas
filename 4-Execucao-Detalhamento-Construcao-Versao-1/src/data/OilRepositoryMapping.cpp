@@ -1,6 +1,6 @@
 // Conversao Oil <-> linha SQL (bind na escrita, leitura na volta) para
 // OilRepository. Separado de OilRepository.cpp so por tamanho de arquivo
-// (CONVENCOES.md: ~150 linhas) - mesma classe, mesma responsabilidade de
+// (convencoes do projeto: ~150 linhas) - mesma classe, mesma responsabilidade de
 // persistencia de Oil, so a metade "mapeamento de campos" isolada da
 // metade "comandos SQL/CRUD".
 #include "OilRepository.h"

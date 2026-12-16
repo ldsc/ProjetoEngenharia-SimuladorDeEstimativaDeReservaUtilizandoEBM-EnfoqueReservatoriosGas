@@ -9,7 +9,7 @@ namespace {
 // Constantes de normalizacao pra transformar uma diferenca numerica em uma
 // "proximidade" de 0 a 1 - primeira aproximacao, ajustavel conforme
 // calibracao com amostras reais do laboratorio. Nao ha formula definida em
-// CONVENCOES.md/Planejamento.md/monografia, so "indice numerico de
+// convencoes do projeto/Planejamento.md/monografia, so "indice numerico de
 // similaridade" - a escolha do calculo em si e desta implementacao.
 constexpr double kApiGravityRange = 15.0;    // graus API
 constexpr double kDepthRange = 2000.0;       // metros

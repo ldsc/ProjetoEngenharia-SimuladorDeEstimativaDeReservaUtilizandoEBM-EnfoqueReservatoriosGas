@@ -1,5 +1,5 @@
 // Relatorios em PDF (QPrintSupport) para ExportService. Separado de
-// ExportService.cpp so por tamanho de arquivo (CONVENCOES.md: ~150 linhas) -
+// ExportService.cpp so por tamanho de arquivo (convencoes do projeto: ~150 linhas) -
 // mesma classe, so a metade "PDF/QTextDocument" isolada da metade
 // "CSV/JSON".
 //

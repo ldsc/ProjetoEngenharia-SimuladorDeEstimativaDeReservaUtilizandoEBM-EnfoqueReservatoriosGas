@@ -1,6 +1,6 @@
 // Resolucao de colisao de pico e classificacao final (area / n.d. / n.i.)
 // de MsPeakIntegrator. Separado de MsPeakIntegrator.cpp so por tamanho de
-// arquivo (CONVENCOES.md: ~150 linhas).
+// arquivo (convencoes do projeto: ~150 linhas).
 #include "MsPeakIntegrator.h"
 
 #include "SignalMath.h"

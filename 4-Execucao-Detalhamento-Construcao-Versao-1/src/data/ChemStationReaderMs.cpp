@@ -1,5 +1,5 @@
 // Leitura do DATA.MS (GC-MS) de ChemStationReader. Separado de
-// ChemStationReader.cpp so por tamanho de arquivo (CONVENCOES.md: ~150
+// ChemStationReader.cpp so por tamanho de arquivo (convencoes do projeto: ~150
 // linhas) - mesma classe, so a metade "espectrometro de massas".
 #include "ChemStationReader.h"
 

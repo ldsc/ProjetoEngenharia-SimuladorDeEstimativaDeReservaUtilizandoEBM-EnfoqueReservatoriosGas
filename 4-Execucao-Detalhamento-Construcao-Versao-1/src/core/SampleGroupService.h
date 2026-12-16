@@ -13,7 +13,7 @@ class SampleGroupRepository;
 
 // Grupos de amostras e fotos (schema v5) - a interface (aba Graficos,
 // Cromatogramas, Biblioteca) passa sempre por aqui, nunca pelo
-// repositorio (CONVENCOES.md). Paleta padrao dos grupos novos: as cores do
+// repositorio (convencoes do projeto). Paleta padrao dos grupos novos: as cores do
 // artigo (A verde, B azul, C vermelho; referencia preta).
 class SampleGroupService
 {

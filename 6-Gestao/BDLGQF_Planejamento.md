@@ -24,7 +24,7 @@ Documentação acadêmica: Capítulos 1-5 da monografia já fechados (introduç�
 
 - [x] Criar repositório no GitHub (privado)
 - [x] Instalar as ferramentas de desenvolvimento
-- [x] Criar `CONVENCOES.md` na raiz do repositório
+- [x] Criar `convencoes do projeto` na raiz do repositório
 - [x] Organizar documentação de referência na estrutura oficial do curso
 - [x] `CMakeLists.txt` inicial + esqueleto de pastas (`src/core`, `src/data`, `src/ui`, `src/utils`) — compilado e verificado
 - [x] Configurar CI no GitHub Actions com dois runners (`windows-latest`, `ubuntu-latest`) compilando o esqueleto vazio
@@ -338,7 +338,7 @@ Composto de nome livre (sem lista fixa — intemperismo varia por amostra). Raz�
   eixo e só interrompe a série do candidato faltante; PCA não aceita
   valor faltante). Padronização por coluna com desvio padrão AMOSTRAL
   (N-1, não populacional) - exceção deliberada e documentada à convenção
-  de desvio padrão populacional do resto do projeto (CONVENCOES.md), porque
+  de desvio padrão populacional do resto do projeto (convencoes do projeto), porque
   aqui o objetivo é reproduzir numericamente o `prcomp(scale.=TRUE)` do R
   (confirmado contra o script real, não assumido). Decomposição em
   autovalores/autovetores da matriz de covariância via
@@ -1011,10 +1011,10 @@ falta só o teste manual de clique já registrado na nota acima.
 
 ### Fase 12 — Remover citações à ferramenta de assistência de programação (só no final, após Fase 10/11)
 
-- [x] Arquivo de convenções renomeado para `CONVENCOES.md` (decisão do
+- [x] Arquivo de convenções renomeado para `convencoes do projeto` (decisão do
   Igor, 03/10/2026) - conteúdo igual; os comentários do código, os
   `CMakeLists.txt`, o Cap. 7 e este planejamento passam a citar
-  `CONVENCOES.md`. A configuração local da ferramenta saiu do
+  `convencoes do projeto`. A configuração local da ferramenta saiu do
   `.gitignore` (fica em `.git/info/exclude`, fora do repositório).
 - [x] README, comentários de código e `test/Leiame.txt` revisados - sem
   menção à ferramenta. A frase "conduzido com o auxílio de ..." saiu do
@@ -1547,7 +1547,7 @@ implementar agora — só pra não perder o detalhe até a hora certa.
   2 ilhas árticas canadenses grandes), ~345 pontos no total, embutidos
   como coordenadas literais no próprio código (`continentOutlines()`,
   `StaticMapView.cpp`) - sem asset externo, mantendo o banco portátil
-  (CONVENCOES.md). Preenchido com o tom `background` (o mesmo já usado
+  (convencoes do projeto). Preenchido com o tom `background` (o mesmo já usado
   pro fundo da janela contra os cards brancos) contra o `surface`
   usado como "oceano" - reaproveita tokens existentes do Bloco 6 em
   vez de inventar cor nova.

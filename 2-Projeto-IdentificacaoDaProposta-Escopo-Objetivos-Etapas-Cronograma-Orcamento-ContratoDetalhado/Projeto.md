@@ -141,7 +141,7 @@ conforme o projeto avança. Situação atual:
 
 | Fase | Descrição | Status |
 |---|---|---|
-| Fase 0 — Infraestrutura | Repositório no GitHub, `CONVENCOES.md`, estrutura de pastas da disciplina, esqueleto do `CMakeLists.txt` e CI no GitHub Actions (Linux + Windows) | Completa |
+| Fase 0 — Infraestrutura | Repositório no GitHub, `convencoes do projeto`, estrutura de pastas da disciplina, esqueleto do `CMakeLists.txt` e CI no GitHub Actions (Linux + Windows) | Completa |
 | Fase 1 — Núcleo do domínio | Entidade `Oil`, filtro de consulta, gerente de banco e repositório/serviço de amostras — a fundação sem dependências de UI | Completa |
 | Fase 2 — Primeira fatia vertical | Janela principal mínima e aba Biblioteca listando dados reais, provando que interface → serviço → repositório → banco fecha o ciclo; estilo visual aplicado | Completa |
 | Fase 3 — Serviços de análise | Comparação, estatística e classificação (manual, pelo usuário) de amostras, cada um com sua aba na interface | Completa |

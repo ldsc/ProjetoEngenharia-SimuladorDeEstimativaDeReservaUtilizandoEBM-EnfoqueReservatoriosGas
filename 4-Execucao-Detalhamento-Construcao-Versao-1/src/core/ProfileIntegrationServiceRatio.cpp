@@ -1,6 +1,6 @@
 // Recalculo das razoes do catalogo e consultas sobre as injecoes de
 // ProfileIntegrationService. Separado de ProfileIntegrationService.cpp so
-// por tamanho de arquivo (CONVENCOES.md: ~150 linhas).
+// por tamanho de arquivo (convencoes do projeto: ~150 linhas).
 #include "ProfileIntegrationService.h"
 #include "SampleNameNormalizer.h"
 

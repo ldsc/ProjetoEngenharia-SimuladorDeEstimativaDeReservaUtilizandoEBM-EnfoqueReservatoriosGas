@@ -1,5 +1,5 @@
 // refreshAllTabs() de MainWindow - separado de MainWindowMenuBar.cpp (onde
-// switchDatabase() vive) so por tamanho de arquivo (CONVENCOES.md: ~150
+// switchDatabase() vive) so por tamanho de arquivo (convencoes do projeto: ~150
 // linhas), mesmo padrao ja usado pelas outras divisoes desta classe
 // (MainWindowMenuBarLanguage.cpp etc.).
 #include "MainWindow.h"

@@ -38,7 +38,7 @@ class QPushButton;
 // diagrama formal - uml/classes.puml so cobre dominio/persistencia/
 // negocio, nao a camada de interface.
 //
-// IMPORTANTE (ver ClassificationService/CONVENCOES.md): a sugestao e so uma
+// IMPORTANTE (ver ClassificationService/convencoes do projeto): a sugestao e so uma
 // dica de apoio - nunca aplicada automaticamente. Quem decide e grava a
 // categoria final e sempre o usuario, pelo dropdown + botao Salvar.
 class ClassificationWidget : public QWidget

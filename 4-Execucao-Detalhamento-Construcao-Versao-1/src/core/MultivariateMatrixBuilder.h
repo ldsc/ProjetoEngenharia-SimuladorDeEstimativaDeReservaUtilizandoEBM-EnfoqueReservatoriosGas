@@ -50,7 +50,7 @@ public:
     // e com hclust() sobre dados escalados, confirmado contra o gabarito
     // do laboratório no PcaService antes de virar convenção compartilhada
     // aqui - exceção deliberada e documentada à convenção de desvio
-    // padrão populacional do resto do projeto, CONVENCOES.md, porque aqui o
+    // padrão populacional do resto do projeto, convencoes do projeto, porque aqui o
     // objetivo é reproduzir numericamente uma ferramenta externa).
     //
     // nullopt (com errorMessage preenchido, se não nulo) se alguma coluna

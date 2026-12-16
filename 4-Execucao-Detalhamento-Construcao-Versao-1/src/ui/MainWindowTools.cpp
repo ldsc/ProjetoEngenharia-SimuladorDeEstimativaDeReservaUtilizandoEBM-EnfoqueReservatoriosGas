@@ -1,6 +1,6 @@
 // Menu Ferramentas de MainWindow: busca de similaridade/origem e sugestao
 // do tipo das amostras "Outro". Separado
-// de MainWindowMenuBar.cpp so por tamanho de arquivo (CONVENCOES.md). A
+// de MainWindowMenuBar.cpp so por tamanho de arquivo (convencoes do projeto). A
 // biblioteca de referencia (Biomarker Guide) entra sozinha ao abrir o
 // banco - ver MainWindow::MainWindow.
 #include "MainWindow.h"

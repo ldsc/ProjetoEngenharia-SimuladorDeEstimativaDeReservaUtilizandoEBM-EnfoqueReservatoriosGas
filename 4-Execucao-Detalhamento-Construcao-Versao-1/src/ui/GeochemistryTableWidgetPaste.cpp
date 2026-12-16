@@ -1,5 +1,5 @@
 // Colagem em bloco (Ctrl+V) de GeochemistryTableWidget. Separado de
-// GeochemistryTableWidget.cpp so por tamanho de arquivo (CONVENCOES.md: ~150
+// GeochemistryTableWidget.cpp so por tamanho de arquivo (convencoes do projeto: ~150
 // linhas) - mesma classe, so a metade "colar do Excel" isolada do resto
 // (mesmo padrao de ExportServicePdf.cpp/OilRepositoryMapping.cpp).
 #include "GeochemistryTableWidget.h"

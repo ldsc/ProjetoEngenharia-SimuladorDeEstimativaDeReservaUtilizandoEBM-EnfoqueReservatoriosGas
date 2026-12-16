@@ -16,7 +16,7 @@ class OilRepository;
 // memoria com a persistencia via OilRepository. Dicionario de classes:
 // Capitulo 4 da monografia; estrutura: uml/classes.puml.
 //
-// Cache com std::shared_ptr<Oil>, nao Oil* cru (CONVENCOES.md) - e nao e so o
+// Cache com std::shared_ptr<Oil>, nao Oil* cru (convencoes do projeto) - e nao e so o
 // atributo interno oilsCache: os metodos publicos que devolvem amostras do
 // cache (getOilById/getAllOils/searchOils/getOilsFiltered) tambem devolvem
 // shared_ptr<Oil>, senao quem chama esses metodos (a interface) guardaria

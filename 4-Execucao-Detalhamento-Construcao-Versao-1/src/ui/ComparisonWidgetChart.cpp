@@ -1,5 +1,5 @@
 // Grafico de barras agrupado de ComparisonWidget (Fase 9) - separado de
-// ComparisonWidget.cpp so por tamanho de arquivo (CONVENCOES.md), mesma classe.
+// ComparisonWidget.cpp so por tamanho de arquivo (convencoes do projeto), mesma classe.
 #include "ComparisonWidget.h"
 
 #include "Oil.h"

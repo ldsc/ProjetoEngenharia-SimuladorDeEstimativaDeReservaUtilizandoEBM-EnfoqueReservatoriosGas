@@ -20,7 +20,7 @@ class QLabel;
 // "Nao mostrar novamente": grava false na mesma chave em onFinished(), que
 // roda ao fechar por qualquer botao (atalho, Comecar ou X da janela).
 //
-// Conteudo dividido em 3 arquivos so por tamanho (CONVENCOES.md ~150 linhas
+// Conteudo dividido em 3 arquivos so por tamanho (convencoes do projeto ~150 linhas
 // por arquivo, mesmo padrao de GeochemistryTableWidget):
 // - WelcomeDialog.cpp: cabecalho (selo/titulo/subtitulo), descricao,
 //   atalhos, checkbox + botao Comecar, onFinished().

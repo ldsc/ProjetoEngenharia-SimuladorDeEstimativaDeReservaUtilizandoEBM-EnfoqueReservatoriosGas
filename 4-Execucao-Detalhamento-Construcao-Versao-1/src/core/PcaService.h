@@ -56,7 +56,7 @@ public:
     // nao populacional - ver MultivariateMatrixBuilder.h: e' o que bate
     // com prcomp(scale.=TRUE) do R, confirmado contra o gabarito. Excecao
     // deliberada e documentada a convencao de desvio padrao populacional
-    // do resto do projeto - CONVENCOES.md - porque aqui o objetivo e'
+    // do resto do projeto - convencoes do projeto - porque aqui o objetivo e'
     // reproduzir numericamente uma ferramenta externa, nao calcular RSD
     // proprio). Decomposicao em autovalores/autovetores da matriz de
     // covariancia via Eigen::SelfAdjointEigenSolver.

@@ -42,7 +42,7 @@ QString DatabaseManager::oilsTableSql(const QString &tableName)
     // Campos fisicos opcionais (discovery_year, depth, api_gravity) ficam
     // sem NOT NULL de proposito - permitem NULL quando a amostra nao tem
     // essa informacao (Oil::depth/apiGravity sao optional<double> no C++).
-    // fid_image/ms_image sao BLOB, nunca caminho de arquivo (CONVENCOES.md).
+    // fid_image/ms_image sao BLOB, nunca caminho de arquivo (convencoes do projeto).
     // CHECK nomeado, pra mensagem do SQLite dizer qual campo falhou
     // ("CHECK constraint failed: oils_status_domain"). IN do SQLite compara
     // com caixa (colacao BINARY) - "fresco" nao passa, igual Oil::isValid().

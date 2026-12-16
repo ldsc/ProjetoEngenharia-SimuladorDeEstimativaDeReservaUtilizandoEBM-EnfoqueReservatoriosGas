@@ -28,7 +28,7 @@ StatisticsData StatisticsService::computeStats(const QVector<double> &values)
     // Desvio padrao populacional (divide por N, nao N-1): as amostras com
     // valor informado sao tratadas como "a populacao" analisada aqui, nao
     // como amostra estatistica de um universo maior. Escolha desta
-    // implementacao - nao ha formula definida em CONVENCOES.md/Planejamento.md/
+    // implementacao - nao ha formula definida em convencoes do projeto/Planejamento.md/
     // monografia, so "media, desvio padrao, minimo e maximo".
     stats.stdDev = std::sqrt(squaredDiffSum / values.size());
 

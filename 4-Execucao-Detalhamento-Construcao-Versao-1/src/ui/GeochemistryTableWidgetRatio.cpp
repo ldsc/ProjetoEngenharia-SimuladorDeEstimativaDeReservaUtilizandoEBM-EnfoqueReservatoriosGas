@@ -1,6 +1,6 @@
 // Secao de razoes (Fase 5, parte 2) de GeochemistryTableWidget. Separado
 // de GeochemistryTableWidget.cpp/Paste.cpp/Save.cpp so por tamanho de
-// arquivo (CONVENCOES.md: ~150 linhas) - mesma classe, so a metade "razoes"
+// arquivo (convencoes do projeto: ~150 linhas) - mesma classe, so a metade "razoes"
 // isolada do resto (mesmo padrao de ExportServicePdf.cpp/
 // OilRepositoryMapping.cpp).
 #include "GeochemistryTableWidget.h"

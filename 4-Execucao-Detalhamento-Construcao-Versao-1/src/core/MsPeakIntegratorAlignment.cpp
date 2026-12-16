@@ -1,6 +1,6 @@
 // Integracao de um pico e alinhamento de tempo (global e por grupo de
 // ions) de MsPeakIntegrator. Separado de MsPeakIntegrator.cpp so por
-// tamanho de arquivo (CONVENCOES.md: ~150 linhas).
+// tamanho de arquivo (convencoes do projeto: ~150 linhas).
 #include "MsPeakIntegrator.h"
 
 #include "SignalMath.h"

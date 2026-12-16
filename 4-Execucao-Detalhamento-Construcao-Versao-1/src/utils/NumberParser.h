@@ -5,7 +5,7 @@
 
 // Conversao texto -> numero aceitando virgula decimal brasileira
 // ("12450,5") - usado em qualquer campo geoquimico digitado ou colado
-// pelo usuario (CONVENCOES.md: "Parsing user-entered compound areas must
+// pelo usuario (convencoes do projeto: "Parsing user-entered compound areas must
 // handle Brazilian decimal comma"). Compartilhado entre
 // GeochemistryService::importCompounds() e GeochemistryTableWidget, pra
 // nao duplicar a regra em dois lugares.

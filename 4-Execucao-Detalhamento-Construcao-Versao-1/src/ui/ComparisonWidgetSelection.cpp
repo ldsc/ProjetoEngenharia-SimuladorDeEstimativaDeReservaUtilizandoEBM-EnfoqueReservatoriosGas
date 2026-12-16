@@ -1,6 +1,6 @@
 // Lista de amostras com checkbox de ComparisonWidget (populate/checked/
 // selecionar todos/limpar) - separado de ComparisonWidget.cpp so por
-// tamanho de arquivo (CONVENCOES.md), mesma classe. Mesmo padrao ja usado em
+// tamanho de arquivo (convencoes do projeto), mesma classe. Mesmo padrao ja usado em
 // MultivariateAnalysisWidgetPca.cpp pras mesmas 4 responsabilidades.
 #include "ComparisonWidget.h"
 

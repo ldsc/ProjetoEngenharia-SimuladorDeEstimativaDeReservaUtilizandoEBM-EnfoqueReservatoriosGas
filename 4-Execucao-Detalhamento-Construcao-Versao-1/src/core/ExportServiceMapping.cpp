@@ -1,5 +1,5 @@
 // Mapeamento Oil -> campos CSV/JSON para ExportService. Separado de
-// ExportService.cpp so por tamanho de arquivo (CONVENCOES.md: ~150 linhas) -
+// ExportService.cpp so por tamanho de arquivo (convencoes do projeto: ~150 linhas) -
 // mesma classe, mesma responsabilidade de exportacao, so a metade
 // "mapeamento de campos" isolada da metade "escrita do arquivo".
 #include "ExportService.h"
@@ -16,7 +16,7 @@ QStringList ExportService::exportColumns()
     //
     // CSV usa virgula como separador e ponto como decimal (RFC 4180/
     // padrao internacional) - decisao desta implementacao, nao "virgula
-    // decimal brasileira" (essa convencao do CONVENCOES.md e so pra parsing
+    // decimal brasileira" (essa convencao do convencoes do projeto e so pra parsing
     // de entrada do usuario em GeochemistryService, nao pra formato de
     // arquivo exportado aqui). Ajustar se o laboratorio precisar de outro
     // formato pro Excel.

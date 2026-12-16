@@ -1,6 +1,6 @@
 // Alinhamento pela serie de n-alcanos e indice de retencao de
 // FidPeakIntegrator. Separado de FidPeakIntegrator.cpp so por tamanho de
-// arquivo (CONVENCOES.md: ~150 linhas).
+// arquivo (convencoes do projeto: ~150 linhas).
 //
 // Por que: troca ou corte de coluna (e mudanca de fluxo) desloca todos os
 // tempos - nas corridas de 2014 do LabGeo, +0,3 a +0,5 min. O IS e'

@@ -38,7 +38,7 @@ public:
 
     // Cria as tabelas do banco (oils, compound_measurements, oil_ratios)
     // caso ainda nao existam. Schema completo desde a v1 - ver
-    // CONVENCOES.md/Planejamento.md: tabelas de perfil geoquimico e cascade
+    // convencoes do projeto/Planejamento.md: tabelas de perfil geoquimico e cascade
     // delete ja entram aqui, mesmo antes de existirem as classes C++
     // correspondentes.
     //

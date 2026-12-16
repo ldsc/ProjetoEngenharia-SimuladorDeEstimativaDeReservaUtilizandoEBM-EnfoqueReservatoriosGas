@@ -1,6 +1,6 @@
 // Escolha de arquivos do equipamento e modo "anexar a uma amostra" de
 // ImportChromatogramsDialog (ficha da amostra). Separado de
-// ImportChromatogramsDialog.cpp so por tamanho de arquivo (CONVENCOES.md).
+// ImportChromatogramsDialog.cpp so por tamanho de arquivo (convencoes do projeto).
 #include "ImportChromatogramsDialog.h"
 
 #include "BatchImportWorker.h"

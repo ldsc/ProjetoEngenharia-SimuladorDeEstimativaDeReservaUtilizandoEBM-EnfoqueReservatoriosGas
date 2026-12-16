@@ -1,6 +1,6 @@
 // Selecao de amostras/razoes + calculo do PCA de MultivariateAnalysisWidget
 // - separado de MultivariateAnalysisWidget.cpp so por tamanho de arquivo
-// (CONVENCOES.md), mesma classe (mesmo padrao de GeochemistryTableWidget*.cpp).
+// (convencoes do projeto), mesma classe (mesmo padrao de GeochemistryTableWidget*.cpp).
 #include "MultivariateAnalysisWidget.h"
 #include "MultivariateMatrixBuilder.h"
 

@@ -1,6 +1,6 @@
 // Area total, resolvidos (RES) e UCM do GC-FID, e a deriva de linha de
 // base - de FidPeakIntegrator. Separado de FidPeakIntegrator.cpp so por
-// tamanho de arquivo (CONVENCOES.md: ~150 linhas).
+// tamanho de arquivo (convencoes do projeto: ~150 linhas).
 #include "FidPeakIntegrator.h"
 
 #include "SignalMath.h"

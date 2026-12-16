@@ -1,5 +1,5 @@
 // Persistencia de OilRatio para GeochemistryRepository. Separado de
-// GeochemistryRepository.cpp so por tamanho de arquivo (CONVENCOES.md: ~150
+// GeochemistryRepository.cpp so por tamanho de arquivo (convencoes do projeto: ~150
 // linhas) - mesma classe, mesma responsabilidade de persistencia do
 // perfil geoquimico, so a metade "razoes" isolada da metade "compostos"
 // (mesmo padrao de OilRepository/OilRepositoryMapping).

@@ -1,6 +1,6 @@
 // Avaliacao de formulas de razao (evaluateFormula/calculateRatio) de
 // GeochemistryService. Separado de GeochemistryService.cpp so por
-// tamanho de arquivo (CONVENCOES.md: ~150 linhas) - mesma classe, so a
+// tamanho de arquivo (convencoes do projeto: ~150 linhas) - mesma classe, so a
 // metade "interpretar formula em texto" isolada do resto (mesmo padrao
 // de ExportServicePdf.cpp/OilRepositoryMapping.cpp). A aritmetica em si
 // (+, -, *, /, parenteses) fica em ExpressionEvaluator (src/utils/) -

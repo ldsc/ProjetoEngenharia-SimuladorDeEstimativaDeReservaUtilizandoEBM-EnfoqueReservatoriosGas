@@ -12,7 +12,7 @@ add_subdirectory(4-Execucao-Detalhamento-Construcao-Versao-1/src bdlgqf-build)
 
 # Testes automatizados (Capitulo 7 da monografia) - `ctest
 # --output-on-failure` a partir do diretorio de build, como ja documentado
-# em CONVENCOES.md. enable_testing() precisa ficar aqui, no CMakeLists de topo,
+# em convencoes do projeto. enable_testing() precisa ficar aqui, no CMakeLists de topo,
 # para o ctest enxergar os casos a partir da raiz do build.
 enable_testing()
 add_subdirectory(4-Execucao-Detalhamento-Construcao-Versao-1/test bdlgqf-test)

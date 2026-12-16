@@ -10,7 +10,7 @@
 //
 // Utilitario generico (nao especifico de geoquimica, por isso mora em
 // src/utils/, nao em src/core/) - escolha explicita no lugar de
-// QJSEngine pra nao puxar o modulo QtQml so por isso (CONVENCOES.md ja e
+// QJSEngine pra nao puxar o modulo QtQml so por isso (convencoes do projeto ja e
 // cauteloso com dependencias pesadas, ver racional do mapa).
 class ExpressionEvaluator
 {

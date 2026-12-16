@@ -2,7 +2,7 @@
 // contra o codigo: CorrelationService existia desde a Fase 5 mas nunca
 // tinha sido ligado a nenhuma tela) de GeochemistryTableWidget. Separado
 // de GeochemistryTableWidget.cpp/Paste.cpp/Save.cpp/Ratio.cpp so por
-// tamanho de arquivo (CONVENCOES.md) - mesma classe, so a metade "abre
+// tamanho de arquivo (convencoes do projeto) - mesma classe, so a metade "abre
 // CorrelationDialog pra amostra selecionada" isolada do resto.
 #include "CorrelationDialog.h"
 #include "GeochemistryTableWidget.h"

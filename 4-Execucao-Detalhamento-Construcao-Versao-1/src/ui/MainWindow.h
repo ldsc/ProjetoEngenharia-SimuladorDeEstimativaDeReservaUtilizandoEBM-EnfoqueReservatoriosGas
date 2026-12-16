@@ -53,7 +53,7 @@ public:
 
 private slots:
     // Ver MainWindowMenuBar.cpp - implementacao dos itens do menu,
-    // separada so por tamanho de arquivo (CONVENCOES.md: ~150 linhas).
+    // separada so por tamanho de arquivo (convencoes do projeto: ~150 linhas).
     void onNewDatabase();
     void onOpenDatabase();
     void onManageProfiles();
@@ -78,7 +78,7 @@ private:
     // MainWindowMenuBarLanguage.cpp (junto de switchLanguage() logo
     // abaixo), separada so por tamanho de arquivo (mesmo motivo que ja
     // tirou switchDatabase() etc. de MainWindow.cpp pra
-    // MainWindowMenuBar.cpp, CONVENCOES.md: ~150 linhas).
+    // MainWindowMenuBar.cpp, convencoes do projeto: ~150 linhas).
     void setupLanguageMenu(QMenu *settingsMenu);
 
     // Fecha a conexao atual, abre path como o novo banco, persiste path

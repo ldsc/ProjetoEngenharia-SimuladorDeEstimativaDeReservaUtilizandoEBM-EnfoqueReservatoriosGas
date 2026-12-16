@@ -1,6 +1,6 @@
 // Salvar/anexar imagens de GeochemistryTableWidget. Separado de
 // GeochemistryTableWidget.cpp/Paste.cpp so por tamanho de arquivo
-// (CONVENCOES.md: ~150 linhas) - mesma classe, so a metade "persistir" isolada
+// (convencoes do projeto: ~150 linhas) - mesma classe, so a metade "persistir" isolada
 // do resto (mesmo padrao de ExportServicePdf.cpp/OilRepositoryMapping.cpp).
 #include "GeochemistryTableWidget.h"
 

@@ -1,6 +1,6 @@
 // Metadados de uma injecao (readMetadata/yearFromFileName) de
 // ChemStationReader. Separado de ChemStationReader.cpp so por tamanho de
-// arquivo (CONVENCOES.md: ~150 linhas).
+// arquivo (convencoes do projeto: ~150 linhas).
 #include "ChemStationReader.h"
 
 #include <QDate>

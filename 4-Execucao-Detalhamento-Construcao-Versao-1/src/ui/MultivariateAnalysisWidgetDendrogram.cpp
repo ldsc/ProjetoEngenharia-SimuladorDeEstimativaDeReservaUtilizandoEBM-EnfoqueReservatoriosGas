@@ -1,6 +1,6 @@
 // Geracao do dendrograma de MultivariateAnalysisWidget - separado de
 // MultivariateAnalysisWidget.cpp/Pca.cpp so por tamanho de arquivo
-// (CONVENCOES.md), mesma classe (mesmo padrao de GeochemistryTableWidget*.cpp).
+// (convencoes do projeto), mesma classe (mesmo padrao de GeochemistryTableWidget*.cpp).
 #include "MultivariateAnalysisWidget.h"
 
 #include "DendrogramView.h"

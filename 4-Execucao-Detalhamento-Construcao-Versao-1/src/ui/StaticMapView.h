@@ -22,7 +22,7 @@ class QPainter;
 // de latitude/longitude, rotulos nos eixos (-180 a 180 / -90 a 90) e os
 // oleos como pontos coloridos por tipo (ThemeManager::colorForOilType).
 // Evita depender de um arquivo de imagem externo - problema de
-// licenca/portabilidade, contra a ideia do banco portatil (CONVENCOES.md);
+// licenca/portabilidade, contra a ideia do banco portatil (convencoes do projeto);
 // os contornos de continente vem embutidos como coordenadas no proprio
 // codigo (continentOutlines(), StaticMapView.cpp), nao um asset externo.
 //

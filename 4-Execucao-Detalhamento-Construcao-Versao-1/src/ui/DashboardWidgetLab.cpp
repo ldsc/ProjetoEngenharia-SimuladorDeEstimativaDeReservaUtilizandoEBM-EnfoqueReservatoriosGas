@@ -1,6 +1,6 @@
 // Secao "colecao do laboratorio" do Dashboard (injecoes importadas,
 // operadores, cobertura, analises por ano/operador, alertas). Separado de
-// DashboardWidget.cpp so por tamanho de arquivo (CONVENCOES.md: ~150 linhas).
+// DashboardWidget.cpp so por tamanho de arquivo (convencoes do projeto: ~150 linhas).
 #include "DashboardWidget.h"
 
 #include "DistributionChartView.h"

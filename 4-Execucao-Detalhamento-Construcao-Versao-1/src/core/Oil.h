@@ -11,12 +11,12 @@
 // suas propriedades geologicas e fisico-quimicas.
 //
 // Classe de dados pura (muitos getters/setters) - ver excecao ao limite de
-// 150 linhas em CONVENCOES.md. Dicionario de classes: Capitulo 4 da monografia.
+// 150 linhas em convencoes do projeto. Dicionario de classes: Capitulo 4 da monografia.
 //
 // Nota sobre fidImage/msImage: o Capitulo 4 descreve esses atributos como
 // "caminho das imagens de referencia dos cromatogramas" (fidImagePath/
 // msImagePath, QString). Isso foi atualizado aqui para QByteArray (BLOB),
-// por decisao de arquitetura registrada em CONVENCOES.md: imagens de FID/MS
+// por decisao de arquitetura registrada em convencoes do projeto: imagens de FID/MS
 // ficam embutidas no .db, nunca como caminho de arquivo externo, para o
 // banco permanecer portavel entre laboratorios.
 class Oil

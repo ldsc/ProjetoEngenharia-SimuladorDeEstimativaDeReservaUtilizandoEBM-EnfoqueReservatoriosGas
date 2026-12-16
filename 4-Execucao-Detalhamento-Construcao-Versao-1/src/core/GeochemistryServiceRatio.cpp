@@ -1,6 +1,6 @@
 // registerRatio/getRatios/getSuggestedRatios de GeochemistryService.
 // Separado de GeochemistryService.cpp/GeochemistryServiceFormula.cpp so
-// por tamanho de arquivo (CONVENCOES.md: ~150 linhas) - mesma classe, so a
+// por tamanho de arquivo (convencoes do projeto: ~150 linhas) - mesma classe, so a
 // metade "registro/consulta de razoes" isolada do resto (mesmo padrao de
 // ExportServicePdf.cpp/OilRepositoryMapping.cpp).
 #include "GeochemistryService.h"

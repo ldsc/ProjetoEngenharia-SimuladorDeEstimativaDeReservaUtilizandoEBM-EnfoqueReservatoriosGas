@@ -14,7 +14,7 @@ class Oil;
 //
 // Mapa hibrido (Planejamento.md, Fase 6): StaticMapView e o padrao
 // (offline, sem depender de imagem de mapa-mundi externa - problema de
-// licenca/portabilidade, contra a ideia do banco portatil, CONVENCOES.md);
+// licenca/portabilidade, contra a ideia do banco portatil, convencoes do projeto);
 // WebMapView (online, QtWebEngine, opcional) fica pra depois. A escolha
 // entre as duas e feita em tempo de execucao conforme conectividade,
 // nunca abrindo mao do caminho offline.

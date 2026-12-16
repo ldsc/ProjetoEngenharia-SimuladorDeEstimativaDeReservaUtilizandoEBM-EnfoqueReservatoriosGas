@@ -1,5 +1,5 @@
 // Menu bar de MainWindow (Fase 9). Separado de MainWindow.cpp so por
-// tamanho de arquivo (CONVENCOES.md: ~150 linhas) - mesma classe, so a
+// tamanho de arquivo (convencoes do projeto: ~150 linhas) - mesma classe, so a
 // metade "menus" isolada da metade "abas" (mesmo padrao de
 // ExportServicePdf.cpp/OilRepositoryMapping.cpp).
 #include <QDialog>

@@ -1,6 +1,6 @@
 // Tabelas do schema v5 (importacao de cromatogramas em lote, grupos de
 // amostras e fotos) de DatabaseManager. Separado de DatabaseManager.cpp
-// so por tamanho de arquivo (CONVENCOES.md: ~150 linhas).
+// so por tamanho de arquivo (convencoes do projeto: ~150 linhas).
 #include "DatabaseManager.h"
 
 #include <QDebug>

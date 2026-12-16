@@ -43,7 +43,7 @@ public:
 
 private:
     // Definidos em ExportServiceMapping.cpp - mesma classe, so separado
-    // por tamanho de arquivo (CONVENCOES.md: ~150 linhas), mesmo padrao de
+    // por tamanho de arquivo (convencoes do projeto: ~150 linhas), mesmo padrao de
     // OilRepository/OilRepositoryMapping.
     static QStringList oilToCsvFields(const Oil &oil);
     static QJsonObject oilToJson(const Oil &oil);

@@ -1,5 +1,5 @@
 // Submenu "Idioma" de MainWindow (Fase 11). Separado de
-// MainWindowMenuBar.cpp so por tamanho de arquivo (CONVENCOES.md: ~150 linhas)
+// MainWindowMenuBar.cpp so por tamanho de arquivo (convencoes do projeto: ~150 linhas)
 // - mesmo padrao ja usado ali mesmo (comentario no topo daquele arquivo).
 #include "MainWindow.h"
 

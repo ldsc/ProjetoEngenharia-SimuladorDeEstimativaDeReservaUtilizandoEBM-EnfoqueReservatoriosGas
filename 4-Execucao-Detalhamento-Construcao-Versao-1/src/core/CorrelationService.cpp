@@ -104,7 +104,7 @@ double CorrelationService::calculateRSD(const QVector<double> &values)
         squaredDiffSum += diff * diff;
     }
     // Desvio padrao populacional (divide por N, nao N-1) - mesma
-    // convencao de StatisticsService::computeStats (CONVENCOES.md).
+    // convencao de StatisticsService::computeStats (convencoes do projeto).
     const double stdDev = std::sqrt(squaredDiffSum / values.size());
 
     return (stdDev / mean) * 100.0;

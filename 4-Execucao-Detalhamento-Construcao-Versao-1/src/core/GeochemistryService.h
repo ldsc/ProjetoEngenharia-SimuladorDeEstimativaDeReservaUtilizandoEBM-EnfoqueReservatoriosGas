@@ -20,7 +20,7 @@ class OilService;
 // ClassificationService/ComparisonService). setFidImage/setMsImage usam
 // OilRepository diretamente: as imagens ja moram em Oil::fidImage/msImage
 // (BLOB, desde a Fase 1) - este servico so atualiza esses campos, nao cria
-// armazenamento proprio (CONVENCOES.md). Como essa escrita passa por fora do
+// armazenamento proprio (convencoes do projeto). Como essa escrita passa por fora do
 // OilService, cada anexo avisa oilService->reloadOil() em seguida - senao o
 // cache ficava com a imagem antiga e editar a amostra pela Biblioteca
 // apagava o cromatograma recem-anexado (mesma classe do achado C1).

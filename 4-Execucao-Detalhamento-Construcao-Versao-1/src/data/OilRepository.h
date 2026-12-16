@@ -15,7 +15,7 @@ class QSqlQuery;
 // Ownership: os Oil* retornados aqui (getOilById/getAllOils/...) sao
 // alocados com "new" - o chamador e responsavel por liberar. OilService
 // (proxima classe da Fase 1) e quem envolve isso em std::shared_ptr<Oil>
-// pro cache, conforme CONVENCOES.md; esta classe fica fiel ao Oil* que o
+// pro cache, conforme convencoes do projeto; esta classe fica fiel ao Oil* que o
 // uml/classes.puml declara.
 class OilRepository
 {

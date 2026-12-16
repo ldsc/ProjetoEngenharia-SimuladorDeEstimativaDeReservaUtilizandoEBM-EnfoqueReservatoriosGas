@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.16)
 
 # Testes automatizados (Capitulo 7 da monografia). Rodar com `ctest
 # --output-on-failure` a partir do diretorio de build, como ja documentado
-# em CONVENCOES.md.
+# em convencoes do projeto.
 #
 # Os testes compilam direto os .cpp de que precisam - o alvo BDLGQF e um
 # executavel unico, nao ha biblioteca para linkar.

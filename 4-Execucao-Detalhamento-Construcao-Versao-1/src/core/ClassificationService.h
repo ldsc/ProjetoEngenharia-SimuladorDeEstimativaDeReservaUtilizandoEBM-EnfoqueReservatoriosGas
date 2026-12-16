@@ -13,7 +13,7 @@ class ClassificationRepository;
 // do usuario. Dicionario de classes: Capitulo 4 da monografia; estrutura:
 // uml/classes.puml.
 //
-// IMPORTANTE (nao relitigar sem pedir explicitamente - ver CONVENCOES.md):
+// IMPORTANTE (nao relitigar sem pedir explicitamente - ver convencoes do projeto):
 // classificacao e manual. suggestCategory() so sugere, com base no grau
 // API da amostra, a titulo de apoio - nao decide nada e nao e machine
 // learning. Quem decide e registra a categoria final e o usuario, via

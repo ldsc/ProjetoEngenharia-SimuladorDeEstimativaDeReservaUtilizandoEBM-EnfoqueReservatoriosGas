@@ -1,5 +1,5 @@
 // Montagem e preenchimento dos cards da aba Classificacao - separado de
-// ClassificationWidget.cpp so por tamanho de arquivo (CONVENCOES.md: ~150
+// ClassificationWidget.cpp so por tamanho de arquivo (convencoes do projeto: ~150
 // linhas), mesmo padrao de GeochemistryTableWidgetRatio.cpp etc.
 #include "ClassificationWidget.h"
 

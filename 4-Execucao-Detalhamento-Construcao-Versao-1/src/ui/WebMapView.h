@@ -22,7 +22,7 @@ class QWebEngineView;
 // find_package(Qt6 COMPONENTS WebEngineWidgets) sem REQUIRED) -
 // QtWebEngine e a dependencia mais pesada do projeto (Chromium
 // embutido); sem ela instalada, o build usa so StaticMapView
-// (Planejamento.md/CONVENCOES.md - o offline nunca deixa de ser o padrao).
+// (Planejamento.md/convencoes do projeto - o offline nunca deixa de ser o padrao).
 class WebMapView : public QWidget, public MapView
 {
     Q_OBJECT

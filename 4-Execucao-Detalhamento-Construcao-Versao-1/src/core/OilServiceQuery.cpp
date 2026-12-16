@@ -1,6 +1,6 @@
 // Consultas de leitura sobre o cache (busca por termo, filtro por
 // OilFilter, valores distintos pra popular a interface). Separado de
-// OilService.cpp so por tamanho de arquivo (CONVENCOES.md: ~150 linhas) -
+// OilService.cpp so por tamanho de arquivo (convencoes do projeto: ~150 linhas) -
 // mesma classe, so a metade "cache/CRUD" isolada da metade "consulta em
 // memoria".
 #include "OilService.h"

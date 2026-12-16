@@ -2,7 +2,7 @@
 // cards - dados da amostra + classificacao atual, e sugestao em destaque +
 // decisao. Garante que a reorganizacao nao mudou as regras da aba:
 //   - a sugestao pelo grau API aparece, mas NUNCA e' aplicada sozinha no
-//     combo de categoria (ClassificationService/CONVENCOES.md);
+//     combo de categoria (ClassificationService/convencoes do projeto);
 //   - amostra ja classificada vem com categoria e notas pre-carregadas;
 //   - salvar grava categoria e notas (agora em varias linhas) e atualiza a
 //     "Classificacao atual" com a data.

@@ -1,6 +1,6 @@
 // Tabela lado a lado (amostras em coluna, 1 propriedade por linha) de
 // ComparisonWidget - separado de ComparisonWidget.cpp so por tamanho de
-// arquivo (CONVENCOES.md), mesma classe (mesmo padrao de
+// arquivo (convencoes do projeto), mesma classe (mesmo padrao de
 // ComparisonWidgetChart.cpp).
 #include "ComparisonWidget.h"
 
