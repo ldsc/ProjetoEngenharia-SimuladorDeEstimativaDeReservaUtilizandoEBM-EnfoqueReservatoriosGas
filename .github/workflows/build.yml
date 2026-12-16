@@ -234,6 +234,8 @@ jobs:
   build-windows:
     runs-on: windows-latest
     steps:
+      - name: Habilitar caminhos longos no Git
+        run: git config --system core.longpaths true
       - uses: actions/checkout@v4
       - name: Install Qt6
         uses: jurplel/install-qt-action@v4
